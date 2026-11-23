@@ -62,9 +62,9 @@
   .coursework { font-size: 10.5pt; color: #333; line-height: 1.24; }
 
   /* ── Skills ── */
-  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; font-size: 10.5pt; }
+  .skills-grid { display: grid; grid-template-columns: 1fr; gap: 1px 20px; font-size: 10.5pt; }
   .skill-row { display: flex; gap: 4px; }
-  .skill-label { font-weight: 600; white-space: nowrap; min-width: 88px; }
+  .skill-label { font-weight: 600; white-space: nowrap; min-width: 96px; }
   .skill-val { color: #333; }
 
   /* ── Experience ── */
@@ -92,7 +92,7 @@
 
   @media print {
     body { font-size: 11.0pt; }
-    .page { padding: 0.6in 0.6in; max-width: 100%; }
+    .page { padding: 0.5in 0.6in; max-width: 100%; }
     a { color: #1a56c4 !important; text-decoration: underline !important; }
     @page { margin: 0; size: letter; }
   }
@@ -120,7 +120,8 @@
            <span class="edu-date">GPA 3.XX</span>   (Galaxy > Orion Self-Service > unofficial transcript) -->
     </div>
     <div class="edu-school">The University of Texas at Dallas, Naveen Jindal School of Management, Richardson, TX</div>
-    <div class="edu-school"><strong>Activities:</strong> AI in Business Club &bull; UTD OCCM &bull; UTD Focus</div>
+    <div class="edu-school"><strong>Activities:</strong> AI in Business Club &nbsp;|&nbsp; <strong>Available:</strong> Summer 2027 internship, May&ndash;Aug</div>
+    <div class="edu-school"><strong>Relevant Coursework:</strong> Data Science for Business Applications, Database Analytics, Marketing Analytics, Business Analytics, Foundations of Business Intelligence, Quantitative Business Analysis, Supply Chain &amp; Operations Management, Managerial Methods in Decision Making, AI in Business, Object-Oriented Programming</div>
   </div>
 
   <!-- SKILLS -->
@@ -129,19 +130,19 @@
     <div class="skills-grid">
       <div class="skill-row">
         <span class="skill-label">Languages:</span>
-        <span class="skill-val">Python, SQL, R, TypeScript, HTML/JS/CSS</span>
+        <span class="skill-val">SQL, Python, TypeScript, HTML/JS/CSS, R (coursework)</span>
       </div>
       <div class="skill-row">
         <span class="skill-label">Libraries:</span>
-        <span class="skill-val">Pandas, NumPy, scikit-learn, statsmodels, HistGradientBoosting</span>
+        <span class="skill-val">Pandas, NumPy, scikit-learn</span>
       </div>
       <div class="skill-row">
         <span class="skill-label">Tools:</span>
-        <span class="skill-val">Tableau, Excel, SAS, Jupyter, Git, SQLite, Firebase, Firestore</span>
+        <span class="skill-val">Tableau, Excel, Jupyter, Git, SQLite, SAS (coursework)</span>
       </div>
       <div class="skill-row">
-        <span class="skill-label">Eligibility:</span>
-        <span class="skill-val">Eligible to work in the U.S. with no restrictions</span>
+        <span class="skill-label">Certifications:</span>
+        <span class="skill-val">Google Ads Certification &nbsp;|&nbsp; <strong>Eligibility:</strong> Eligible to work in the U.S. with no restrictions</span>
       </div>
       
     </div>
@@ -159,7 +160,15 @@
       <li>Launched <strong><a href="https://bizfalconai.com/clientfalcon">ClientFalcon</a></strong> for marketing agencies: ROAS and CAC by channel across an agency's full client book, ranked by an explainable account-health score.</li>
       <li>Engineered <strong><a href="https://bizfalconai.com/analyst">BizFalcon Analyst</a></strong>, the shared engine underneath both, which writes and runs Python in-browser across a client's full dataset, not a sample. Authored <strong>9 metric packs</strong> and <strong>11 guided statistical workflows</strong> covering hypothesis testing, regression, cohort and time-series analysis, every formula exposed for audit.</li>
       <li>Designed a recommendation layer that names the next action with <strong>projected dollar impact</strong> and required approval, then scores each against its realized result.</li>
-      <li>Built and operated the architecture end to end as <strong>sole engineer</strong>, briefly leading a three-person team: React, TypeScript, Firebase and Firestore, Pyodide, Stripe billing and Cloudflare DNS, with <strong>3,600+ automated tests</strong> passing under CI.</li>
+      <li>Built the product end to end as <strong>sole engineer</strong>, briefly leading a three-person team; <strong>3,600+ tests</strong> pass in CI.</li>
+    </ul>
+    <div class="exp-header">
+      <span><span class="exp-org">BioBand LLC</span> <span class="project-link"><a href="https://evergreen-band.vercel.app">evergreen-band.vercel.app</a></span>, <span class="exp-title">Product &amp; Market Research (Volunteer)</span></span>
+      <span class="exp-date">Oct 2026 – Present</span>
+    </div>
+    <ul class="bullets">
+      <li>Leading market research for <strong>Beside</strong>, a pre-launch safety band for adults 70+: alert-service and smartwatch pricing, drop-off data (<strong>64% of users remove theirs to shower</strong>) and a demand survey.</li>
+      <li>Built the family app's UI with <strong>two engineers</strong> on the BizFalcon stack (Next.js): wearer-controlled sharing, one-button check-ins and passwordless setup, on sample data until hardware exists.</li>
     </ul>
     <div class="exp-header">
       <span><span class="exp-org">YMCA Central Texas</span>, <span class="exp-title">Summer Camp Counselor</span></span>
@@ -181,20 +190,8 @@
       </div>
       <div class="project-stack">Python, scikit-learn, Pandas, RFM segmentation, market-basket analysis</div>
       <ul class="bullets">
-        <li>Analyzed <strong>802,712 transactions</strong> across 41 countries and £17.45M, segmenting customers into four tiers with K-means RFM and training a random-forest churn model that scored <strong>0.796 ROC-AUC out of sample against a 55.3% base rate</strong>.</li>
-        <li>Sized the retention campaign with a <strong>precision-at-k curve</strong> showing the top 100 contacts are 90% true churners, and a cost model identifying contact capacity as the binding constraint. Generated Apriori rules with a top pair lift of 24x for cross-sell.</li>
-      </ul>
-    </div>
-
-    <div class="project">
-      <div class="project-header">
-        <span class="project-name">NBA Game Outcome Prediction Model</span>
-        <span class="project-link"><a href="https://siddharthdeepak.bizfalconai.com/nba_dashboard.html">Live Dashboard</a>, <a href="https://github.com/siddeepak2023/nba-intelligence">GitHub</a></span>
-      </div>
-      <div class="project-stack">Python, HistGradientBoosting, Optuna, SQLite, nba_api</div>
-      <ul class="bullets">
-        <li>Trained a gradient-boosted classifier on <strong>10,624 real NBA games</strong> across 9 seasons and validated it on the fully held-out 2024-25 season, reaching <strong>66.4% accuracy against a 54.4% always-home baseline</strong> with calibrated probabilities and TimeSeriesSplit.</li>
-        <li>Ran a <strong>feature ablation</strong> to test whether the model's complexity earned its keep: Elo differential alone reached 0.710 AUC and the remaining 70 features added <strong>0.015, inside the 0.021 spread across folds</strong>. Retested on <strong>1,230 unseen games</strong> from 2025-26, isolating calibration as where the model adds value over a closed-form Elo.</li>
+        <li>Analyzed <strong>802,712 transactions</strong> (41 countries, £17.45M): K-means RFM segmentation into four tiers and a random-forest churn model scoring <strong>0.796 ROC-AUC out of sample against a 55.3% base rate</strong>.</li>
+        <li>Sized the retention campaign with a <strong>precision-at-k curve</strong> showing the top 100 contacts are 90% true churners, and a cost model identifying contact capacity as the binding constraint. Top Apriori cross-sell lift: 24x.</li>
       </ul>
     </div>
 
@@ -205,8 +202,20 @@
       </div>
       <div class="project-stack">Python, SQL, Pandas, Tableau, Excel</div>
       <ul class="bullets">
-        <li>Analyzed <strong>96,478 e-commerce orders</strong> across 9 source tables, joining them into a star schema and querying in SQL with CTEs and window functions. Health and Beauty led revenue at R$1.4M of R$15.4M.</li>
-        <li>Modeled review scores with a logistic regression controlling for state, category and freight: each day of delay raised the odds of a low review <strong>8.5%, or 1.78x over a one-week slip</strong> (OR 1.085/day, n=95,824).</li>
+        <li>Found that each day of delivery delay raised the odds of a low review <strong>8.5%, or 1.78x over a one-week slip</strong> (OR 1.085/day, n=95,824), using a logistic regression controlling for state, category and freight.</li>
+        <li>Joined <strong>96,478 e-commerce orders</strong> across 9 source tables into a star schema and queried it in SQL with CTEs and window functions. Health and Beauty led revenue at R$1.4M of R$15.4M.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">NBA Game Outcome Prediction Model</span>
+        <span class="project-link"><a href="https://siddharthdeepak.bizfalconai.com/nba_dashboard.html">Live Dashboard</a>, <a href="https://github.com/siddeepak2023/nba-intelligence">GitHub</a></span>
+      </div>
+      <div class="project-stack">Python, scikit-learn (gradient boosting), SQLite, nba_api</div>
+      <ul class="bullets">
+        <li>Trained a gradient-boosted classifier on <strong>10,624 real NBA games</strong> across 9 seasons, validated on the held-out 2024-25 season: <strong>66.4% accuracy against a 54.4% always-home baseline</strong>, with calibrated probabilities.</li>
+        <li>Ran a <strong>feature ablation</strong>: Elo alone reached 0.710 AUC; 70 more features added <strong>0.015, inside the 0.021 fold spread</strong>.</li>
       </ul>
     </div>
 
