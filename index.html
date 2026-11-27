@@ -112,6 +112,7 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
 
 /* corner brackets */
 .frame{position:relative}
+.shot-hero{width:100%;height:auto;display:block;border:1px solid var(--line-soft)}
 .frame i{position:absolute;width:14px;height:14px;border:0 solid var(--fg);opacity:.6}
 .frame i:nth-child(1){top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
 .frame i:nth-child(2){top:-1px;right:-1px;border-top-width:1px;border-right-width:1px}
@@ -374,7 +375,7 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
   <div class="wrap hero-in">
     <span class="chip hero-chip rv">Open to internships · analytics, data &amp; software</span>
     <h1 class="rv d1">From raw data to <span class="ser sig">shipped product</span>.</h1>
-    <p class="hero-sub rv d2" data-dock>Senior in Business Analytics &amp; AI at UT Dallas, focused on <strong>data and business-analyst work</strong>. I turn raw data into decisions — <strong>SQL</strong>, statistics, and <strong>ML on real datasets</strong>, each project below ending in a quantified business call. Along the way I founded and shipped <strong>BizFalcon AI</strong> solo — a live analytics SaaS where I build <strong>agentic AI that recommends the next move and waits for approval</strong>.</p>
+    <p class="hero-sub rv d2" data-dock>Senior in Business Analytics &amp; AI at UT Dallas, focused on <strong>data and business-analyst work</strong>. I turn raw data into decisions — <strong>SQL</strong>, statistics, and <strong>ML on real datasets</strong>, each project below ending in a quantified business call. Along the way I founded and shipped <strong>BizFalcon AI</strong> solo — a pre-launch analytics SaaS where I build <strong>agentic AI that recommends the next move and waits for approval</strong>.</p>
     <div class="hero-ctas rv d3">
       <a href="#projects" class="btn btn--primary">View my projects →</a>
       <a href="Siddharth_Deepak_Resume.pdf" target="_blank" class="btn btn--ghost">Résumé ↗</a>
@@ -396,7 +397,7 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
 
       <article class="prod prod--hero rv">
         <div>
-          <div class="prod-idx"><span>01 · Founder — shipped SaaS</span><span class="sig">Live</span></div>
+          <div class="prod-idx"><span>01 · Founder &amp; analytics lead</span><span class="sig">Pre-launch</span></div>
           <h3>BizFalcon AI</h3>
           <p>A SaaS company I founded and built solo, end to end: <strong>React + TypeScript frontends</strong>, a <strong>Firebase backend</strong> (Auth, Firestore, Cloud Functions), <strong>Stripe billing</strong>, CI, and production deploys. Two paid products sit on one engine: <strong>ProfitFalcon</strong> for e-commerce unit economics, and <strong>ClientFalcon</strong> for the agencies running other people’s accounts. A fourth, <strong>Fledge</strong>, does the same for creator analytics. Underneath all of them, <strong>BizFalcon Analyst</strong> is the shared engine and the free way in — it writes and runs Python on your full dataset in the browser, every number computed rather than estimated, with the formula behind each figure one click away. On top sits an <strong>agentic layer</strong>: deterministic AI playbooks that watch business data, recommend the exact next move with projected $ impact, wait for human approval, then score every decision against what actually happened in a ledger. <strong>The direction</strong> — turn hours of manual analysis into reviewed, one-click actions, cutting the analyst bottleneck for teams too lean to hire one.</p>
           <div class="prod-chips">
@@ -419,8 +420,29 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
         </div>
       </article>
 
+      <article class="prod prod--hero rv">
+        <div>
+          <div class="prod-idx"><span>02 · Business analyst &amp; full-stack engineer</span><span class="sig">Pre-launch</span></div>
+          <h3>Beside by BioBand</h3>
+          <p>A safety band for adults 70+, built by a <strong>four-person pre-launch team</strong>: an electrical engineer, a biomedical engineer, a product manager, and me on business analysis, UX and software. I led the market research: alert-service and smartwatch pricing, drop-off data (<strong>64% of users take theirs off to shower</strong>), a demand survey and a <strong>four-tier refundable-deposit price test</strong>. I designed and built the landing site and the family app end to end as <strong>sole engineer</strong>: wearer-controlled sharing, one-button check-ins and passwordless pairing, running on sample data until hardware exists. I also wrote the band spec and prototyped its fall and worn-or-not detection logic for the hardware team.</p>
+          <div class="prod-chips">
+            <span class="chip chip--sig">Team of four · pre-launch</span>
+            <span class="chip">Market research · price test</span>
+            <span class="chip">Sole engineer</span>
+            <span class="chip">Wearer-controlled sharing</span>
+          </div>
+          <p class="stack-line"><b>Next.js</b> · <b>TypeScript</b> · <b>Firebase</b> · <b>Vercel</b></p>
+          <div class="prod-links">
+            <a href="https://besideband.vercel.app" target="_blank" class="prod-link prod-link--sig">Live site</a>
+          </div>
+        </div>
+        <div class="frame"><i></i><i></i><i></i><i></i>
+          <img class="shot-hero" src="cards/beside.jpg" alt="Beside landing page: a concept render of the band next to the headline 'Independence, with someone always close.'" loading="lazy" decoding="async">
+        </div>
+      </article>
+
       <article class="prod rv">
-        <div class="prod-idx"><span>02 · Customer analytics</span><span>Segmentation</span></div>
+        <div class="prod-idx"><span>03 · Customer analytics</span><span>Segmentation</span></div>
         <h3>Retail Customer Intelligence</h3>
         <p>Customer analytics on <strong>802,712 real transactions</strong> (41 countries, £17.45M). K-means RFM segmentation into 4 tiers; a churn model scored <strong>out-of-sample</strong> at <strong>0.796 ROC-AUC against a 55.3% base rate</strong>. The retention call list is sized with a <strong>precision@k curve</strong> — top 100 are 90% real churners — and a cost model that shows capacity, not contact cost, is the binding constraint. Apriori rules lift 24×.</p>
         <div class="mini">
@@ -435,7 +457,7 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
       </article>
 
       <article class="prod rv d1">
-        <div class="prod-idx"><span>03 · SQL</span><span>Business intelligence</span></div>
+        <div class="prod-idx"><span>04 · SQL</span><span>Business intelligence</span></div>
         <h3>Olist E-Commerce Analysis</h3>
         <p>End-to-end BI on <strong>96,478 real Brazilian e-commerce orders</strong> — 9 source tables joined into a star-schema flat table, then analysed in SQLite with CTEs and window functions. Health &amp; Beauty leads at R$1.4M of R$15.4M; at <strong>order grain</strong>, deliveries past 21 days average <strong>3.01★ against 4.41★</strong> for sub-7-day ones. A logistic regression controlling for state, category and freight puts a one-week delivery slip at <strong>1.78× the odds of a ≤3-star review</strong> (OR 1.085/day, CI 1.083–1.088, n=95,824) — the adjusted effect is <em>stronger</em> than the raw one, so confounders were masking it. Published as a live Tableau dashboard.</p>
         <div class="mini">
@@ -451,7 +473,7 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
       </article>
 
       <article class="prod rv d1">
-        <div class="prod-idx"><span>04 · Predictive ML</span><span>Calibrated</span></div>
+        <div class="prod-idx"><span>05 · Predictive ML</span><span>Calibrated</span></div>
         <h3>NBA Game Outcome Model</h3>
         <p>A model trained on <strong>10,624 real games</strong> across nine seasons, then tested on a season it had never seen: <strong>66.4% accuracy against 54.4% for always picking the home team</strong>. It only ever trains on earlier games to predict later ones, so no future information leaks in, and the output is tuned so a stated ‘70% chance’ happens about 70% of the time. Then I checked whether the features earned their place: <strong>one team-strength rating nearly matches all 71 on its own</strong>, and the difference is smaller than the model’s own run-to-run variation — so the extra 70 improve the honesty of the probabilities, not the picks. A further test on the following season, 1,230 games chosen after every design decision was already made, held up and reached the same conclusion. Games from the 2020 bubble are down-weighted, because home advantage measurably collapsed that year.</p>
         <div class="mini">
@@ -466,7 +488,7 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
       </article>
 
       <article class="prod rv">
-        <div class="prod-idx"><span>05 · Data viz</span><span>WebGL</span></div>
+        <div class="prod-idx"><span>06 · Data viz</span><span>WebGL</span></div>
         <h3>Cosmos Deep Field</h3>
         <p>An interactive 3D map where <strong>every point is a real object someone measured</strong> — <strong>10,202,358</strong> in the catalogue: <strong>6,786,069</strong> Gaia DR3 stars, <strong>2,656,968</strong> SDSS and 2MRS galaxies, <strong>752,910</strong> SDSS quasars and <strong>6,411</strong> NASA exoplanet host stars, plus the cosmic web as <strong>260,178 filament segments</strong> (Tempel et al. 2014). Nothing is generated or decorative. Five sky-survey APIs feed a Python pipeline; Astropy turns parallax or redshift into 3D positions. Each point is quantized to <strong>8 bytes</strong> and streamed through an <strong>octree LOD</strong> drawing about <strong>1.8M per frame</strong>. Layers sit on their own shells, so distances <em>between</em> them are presentational. The public build streams <strong>4,616,289</strong> of those points — the full 6.79M Gaia tier is a 54&nbsp;MB file that is not committed, so the viewer ships a 1.2M-star tier in its place. Fly it with WASD.</p>
         <div class="mini">
