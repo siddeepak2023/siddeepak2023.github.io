@@ -7,58 +7,58 @@
 <meta name="claude:search" content="A light-mode supply chain analytics project page for a home-improvement retail DC network: an animated ASCII lane board of inbound purchase orders flowing to import, rapid deployment, flatbed and bulk DCs, then tables of POs projected to arrive after stock runs out, a daily supplier call plan with draft messages, bar charts by category and DC, a monthly on-time trend and backtest results. Mono labels, white cards on a faint grid, teal data and red risk. Similar to an inbound PO risk dashboard, vendor scorecard or analyst portfolio case study.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#16181b;--mute:#5c6066;--line:#dcdfe0;--line2:#c9cdcf;
+:root{color-scheme:light;--bg:#fbfaf7;--card:#fbfaf7;--ink:#16181b;--mute:#5c6066;--line:#dcdfe0;--line2:#c9cdcf;
 --data:#0f6b5a;--data2:#d7ebe5;--risk:#c4392b;--risk2:#f7dfdb;--track:#eceeec;
---mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+--mono:"IBM Plex Sans",system-ui,sans-serif;--code:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;
-background:var(--bg) radial-gradient(circle,#c9cdcf 1px,transparent 1.2px) 0 0/22px 22px}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums;background:var(--bg)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 @media(max-width:600px){.wrap{padding:0 14px}}
 .mono,.k{font-family:var(--mono)}
-.k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;font:600 15px var(--mono);letter-spacing:.02em}
-.brand i{width:10px;height:10px;background:var(--risk);display:inline-block}
-.brand span{font-weight:400;color:var(--mute);font-size:12.5px}
-.tabs{display:flex;border:1px solid var(--line2);background:var(--card)}
-.tabs button{font:500 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
-.tabs button:first-child{border:0}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.k{font-size:13px;color:var(--mute);margin:0}
+nav{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:26px 0 0;border-bottom:1px solid var(--line2)}
+.brand{display:flex;flex-direction:column;gap:2px;margin-inline-end:auto;padding-bottom:12px;font:600 21px/1.2 var(--serif);color:var(--ink);text-decoration:none}
+.brand i{display:none}
+.brand span{font:400 13px var(--sans);color:var(--mute)}
+.tabs{display:flex;gap:22px}
+.tabs button{font:500 14px var(--sans);min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--data);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line2);box-shadow:0 1px 0 rgba(22,24,27,.04),0 12px 32px -24px rgba(22,24,27,.25)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);margin-top:6px}
+.card{background:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
 @media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero>div{padding:clamp(20px,3.4vw,40px)}
-.hero .board{background:#101214;color:#d8dcd8;border-inline-start:1px solid var(--line2);display:flex;flex-direction:column;gap:10px}
-@media(max-width:920px){.hero .board{border:0;border-top:1px solid var(--line2)}}
-h1{font-weight:600;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 14px}
+.hero>div{padding:0}
+.hero .board{color:var(--ink);border-inline-start:1px solid var(--line2);padding-inline-start:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:10px}
+@media(max-width:920px){.hero .board{border:0;border-top:1px solid var(--line2);padding:20px 0 0}}
+h1{font:600 clamp(32px,4.2vw,50px)/1.06 var(--serif);letter-spacing:-.015em;margin:10px 0 16px}
 .lede{color:var(--mute);font-size:16px;max-width:54ch;margin:0}
-.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px dashed var(--line2)}
-.big b{font:600 clamp(44px,6vw,68px)/1 var(--mono);letter-spacing:-.04em;color:var(--risk)}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line2)}
+.big b{font:600 clamp(44px,6vw,64px)/1 var(--serif);letter-spacing:-.02em;color:var(--risk)}
 .big span{color:var(--mute);font-size:14px;max-width:24ch}
-pre#ascii{margin:auto 0;font:13px/2.15 var(--mono);white-space:pre;overflow:hidden;color:#8d948f}
-pre#ascii .dc{color:#f2f4f0}pre#ascii .ok{color:#3fae93}pre#ascii .bad{color:#ff6a55}pre#ascii .v{color:#f2f4f0}
-.board .k{color:#8d948f}.legend{font:11.5px var(--mono);color:#8d948f;display:flex;gap:16px;flex-wrap:wrap}
-.legend b{font-weight:400}.legend .ok{color:#3fae93}.legend .bad{color:#ff6a55}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:0}
-.figs div{padding:16px 18px;border-inline-start:1px solid var(--line)}
+pre#ascii{margin:auto 0;font:13px/2.15 var(--code);white-space:pre;overflow:hidden;color:#a3a8a4}
+pre#ascii .dc{color:var(--ink)}pre#ascii .ok{color:var(--data)}pre#ascii .bad{color:var(--risk)}pre#ascii .v{color:var(--ink)}
+.board .k{color:var(--mute)}.legend{font:12.5px var(--sans);color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
+.legend b{font-weight:400}.legend .ok{color:var(--data)}.legend .bad{color:var(--risk)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line2)}
+.figs div{padding:14px 18px 16px;border-inline-start:1px solid var(--line)}
+.figs div:first-child{padding-inline-start:0}
 .figs div:first-child{border:0}
-.figs b{display:block;font:600 26px/1.15 var(--mono);letter-spacing:-.03em}
+.figs b{display:block;font:600 26px/1.15 var(--serif);letter-spacing:-.01em}
 .figs span{font-size:13px;color:var(--mute)}
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
-section{margin-top:28px}
-section.card,.grid2>.card{padding:clamp(18px,2.6vw,30px)}
+section{margin-top:clamp(44px,6vw,72px)}
+section.card,.grid2>.card{padding:22px 0 0;border-top:1px solid var(--ink)}
 .sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
-.sh .k:first-child{color:var(--risk)}
+.sh>.k:first-child{display:none}
 .sh .k:last-child{margin-inline-start:auto}
-h2{font-weight:600;font-size:clamp(21px,2.4vw,26px);line-height:1.15;letter-spacing:-.015em;margin:0}
-.note{font-size:13.5px;color:var(--mute);margin:6px 0 16px;max-width:76ch}
+h2{font:600 clamp(22px,2.5vw,28px)/1.18 var(--serif);letter-spacing:-.01em;margin:0}
+.note{font-size:14px;color:var(--mute);margin:8px 0 18px;max-width:72ch}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:start;font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:9px 12px 9px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+th{text-align:start;font:500 12.5px var(--sans);color:var(--mute);padding:9px 12px 9px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
 td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:end;white-space:nowrap}
 td.n{font-family:var(--mono);font-size:13.5px}
@@ -67,10 +67,10 @@ td .sub{display:block;font:12px var(--mono);color:var(--mute);margin-top:2px}
 .pill{display:inline-block;font:600 12.5px var(--mono);padding:1px 7px}
 .pill.hot{background:var(--risk2);color:#9b2418}.pill.warm{background:#f6ecd5;color:#7a5410}
 details summary{cursor:pointer;color:var(--data);font:500 12px var(--mono);margin-top:3px}
-details pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin:8px 0 2px}
-.more{font:500 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;min-height:42px;margin-top:16px;padding:0 16px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+details pre{white-space:pre-wrap;font:12.5px/1.6 var(--code);background:#fff;border:1px solid var(--line);padding:12px 14px;margin:8px 0 2px}
+.more{font:500 14px var(--sans);min-height:42px;margin-top:16px;padding:0 16px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .more:hover{background:var(--ink);color:#fff}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;background:none;border:0;box-shadow:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,72px) 48px;background:none;border:0;box-shadow:none}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .grid2>.card{margin:0}
 .rows{display:grid;gap:10px;margin-top:4px}
@@ -93,7 +93,7 @@ details pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);background:var(--bg
 @media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 .steps div{border-bottom:1px solid var(--line);padding:14px 16px 14px 0}
-.steps i{font:500 11px var(--mono);color:var(--risk);font-style:normal;display:block}
+.steps i{display:none}
 .steps b{display:block;font-weight:600;margin:2px 0}
 .steps span{color:var(--mute);font-size:13.5px}
 .about p{max-width:70ch;font-size:15.5px}
@@ -101,16 +101,16 @@ details pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);background:var(--bg
 @media(max-width:760px){.net{grid-template-columns:minmax(0,1fr)}}
 .net div{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 .net b{font:600 12.5px var(--mono);color:var(--ink);margin-inline-end:6px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags span{font:12px var(--mono);padding:4px 9px;border:1px solid var(--line2);background:var(--bg)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px;color:var(--mute);font-size:14px}
+.tags span:not(:last-child)::after{content:","}
 a{color:var(--data)}
-footer{padding:40px 0 48px;color:var(--mute);font-size:13px}
+footer{margin-top:clamp(44px,6vw,72px);padding:22px 0 48px;border-top:1px solid var(--line2);color:var(--mute);font-size:13px}
 footer p{max-width:86ch;margin:4px 0}
-#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font:12px/1.45 var(--mono);padding:7px 10px;opacity:0;max-width:280px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font:12.5px/1.45 var(--sans);padding:7px 10px;opacity:0;max-width:280px}
 [hidden]{display:none!important}
 @media(max-width:600px){
  .row,.res .row{grid-template-columns:minmax(0,1fr) 5.4em}.row .track{grid-column:1/-1;order:3}
- table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em}.stack td:empty{display:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font:12px var(--sans)}.stack td:empty{display:none}
  .stat{grid-template-columns:minmax(0,1fr)}
  pre#ascii{font-size:10.5px}
 }
@@ -120,7 +120,7 @@ footer p{max-width:86ch;margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-<nav><div class="brand"><i></i>PROMISE TRACKER<span>/ inbound PO risk</span></div><div class="tabs" id="tabs" role="group" aria-label="Dataset"></div></nav>
+<nav><a class="brand" href="https://siddharthdeepak.bizfalconai.com/">Promise Tracker<span>Supply chain analytics project by Siddharth Deepak</span></a><div class="tabs" id="tabs" role="group" aria-label="Dataset"></div></nav>
 
 <div class="card">
  <div class="hero">
@@ -136,13 +136,13 @@ footer p{max-width:86ch;margin:4px 0}
     <div class="legend"><b class="ok">▪ on track</b><b class="bad" id="badlab">■ at risk of arriving after stock-out</b></div>
   </div>
  </div>
- <div class="figs" id="figs" style="border-top:1px solid var(--line2)"></div>
+ <div class="figs" id="figs"></div>
 </div>
 
 <div id="hdwrap" hidden>
 <section class="card">
   <div class="sh"><span class="k">01</span><h2>Inventory days follow supply-chain pressure, about a year later</h2><span class="k" id="hdrange"></span></div>
-  <p class="note">Top: Home Depot's days of inventory, trailing twelve months (365 ÷ inventory turns), from its 10-Q and 10-K filings. Bottom: the New York Fed's Global Supply Chain Pressure Index, in standard deviations from normal. Two charts on one time axis, not one chart with two scales.</p>
+  <p class="note">Top: Home Depot's days of inventory, trailing twelve months (365 ÷ inventory turns), from its 10-Q and 10-K filings. Bottom: the New York Fed's Global Supply Chain Pressure Index, in standard deviations from normal.</p>
   <svg id="hdA" class="hdc" role="img" aria-label="Home Depot days of inventory by quarter"></svg>
   <svg id="hdB" class="hdc hdcs" role="img" aria-label="Global supply chain pressure index by quarter"></svg>
   <p class="note" id="hdread"></p>
@@ -233,6 +233,7 @@ footer p{max-width:86ch;margin:4px 0}
 <footer>
   <p id="credit"></p>
   <p>A personal project by Siddharth Deepak, developed independently using only public and synthetic data. It is not affiliated with or endorsed by The Home Depot.</p>
+  <p><a href="https://siddharthdeepak.bizfalconai.com/">Siddharth Deepak, portfolio</a></p>
 </footer>
 </div>
 <div id="tip" role="status"></div>
