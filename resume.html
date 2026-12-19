@@ -192,13 +192,13 @@
 
     <div class="project">
       <div class="project-header">
-        <span class="project-name">Promise Tracker: Late Purchase Order Prediction</span>
-        <span class="project-link">Dec 2026, code walkthrough on request</span>
+        <span class="project-name">Promise Tracker: Supply Chain Risk Analytics</span>
+        <span class="project-link">Dec 2026, <a href="https://siddharthdeepak.bizfalconai.com/supply-chain/">Live Site</a></span>
       </div>
-      <div class="project-stack">Python, scikit-learn, SHAP, OR-Tools, SQL, Tableau</div>
+      <div class="project-stack">Python, scikit-learn, survival analysis, OR-Tools, SQL, Tableau, SEC EDGAR</div>
       <ul class="bullets">
-        <li>Predicted late purchase orders on <strong>USAID supply chain data</strong>; over 23 monthly backtest snapshots, the top-10 follow-up list caught <strong>14.9% of late order value vs. 2.0%</strong> for a due-soonest rule.</li>
-        <li>Scheduled follow-ups under a daily limit with OR-Tools; grouping orders by supplier reached <strong>86% of late value in time vs. 14.5%</strong> per order. Built SQL scorecard views and a Tableau dashboard.</li>
+        <li>Linked <strong>The Home Depot's SEC filings</strong> to NY Fed supply-chain pressure and BTS port data: each added inventory day ties up <strong>~$314M</strong>, and inventory days peaked 5 quarters after pressure.</li>
+        <li>Predicted late POs and stock-out risk (gradient boosting, survival model), then scheduled supplier follow-ups with OR-Tools; batching by supplier reached <strong>86% of late value in time vs. 14.5%</strong> on USAID data.</li>
       </ul>
     </div>
 
