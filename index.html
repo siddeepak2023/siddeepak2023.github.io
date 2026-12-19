@@ -18,44 +18,55 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23F0EFEB' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("sd-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <style>
 /* ── Tokens. Matte mono: black/white/grey, colour only where it carries meaning. ── */
 :root,[data-theme="dark"]{
   --bg:#0A0A0B; --card:#121214; --card2:#17171A;
+  --accent:#4fd18b; --loss:#ef5a48;
   --fg:#F0EFEB; --mut:#B3B2AD; --dim:#7E7D79;
   --line:rgba(240,239,235,.13); --line-soft:rgba(240,239,235,.07);
   --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#EBEBE8; --card:#F4F4F2; --card2:#FAFAF8;
+  --bg:#F7F7F5; --card:#FFFFFF; --card2:#F3F3F1;
+  --accent:#1f7a4d; --loss:#c4402f;
   --fg:#121213; --mut:#4A4A47; --dim:#76766F;
   --line:rgba(18,18,19,.14); --line-soft:rgba(18,18,19,.08);
   --btn-bg:#121213; --btn-fg:#F4F4F2;
   color-scheme:light;
 }
-/* Ink cards stay dark in both themes. */
+/* Gradient panels (BizFalcon 12-19): follow the theme. Light = option B, dark = #161618 with
+   the same three lights in light/steel tints. Matte: hairline edge, no shadow, no blur. */
 .ink{
-  --fg:#F0EFEB; --mut:#B3B2AD; --dim:#8A8984;
-  --line:rgba(240,239,235,.14); --line-soft:rgba(240,239,235,.08);
-  --card:#17171A; --card2:#1C1C1F;
-  --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
-  color:var(--fg);
-  background-color:#0E0E10;
+  background-color:#161618;
   background-image:
-    radial-gradient(90% 55% at 50% 112%,rgba(240,239,235,.30),rgba(196,204,214,.16) 30%,rgba(140,156,176,.09) 50%,transparent 68%),
-    radial-gradient(60% 80% at 88% 0%,rgba(150,170,190,.18),transparent 62%),
-    radial-gradient(40% 50% at 6% 98%,rgba(240,239,235,.10),transparent 65%);
-  border-radius:clamp(22px,3vw,40px);
-  border:1px solid rgba(240,239,235,.08);
+    radial-gradient(90% 60% at 50% 112%,rgba(240,239,235,.16),rgba(240,239,235,.06) 35%,transparent 68%),
+    radial-gradient(60% 80% at 88% 0%,rgba(150,170,195,.20),transparent 62%),
+    radial-gradient(40% 50% at 6% 98%,rgba(240,239,235,.06),transparent 65%);
+  border-radius:clamp(24px,3vw,44px);
+  border:1px solid rgba(240,239,235,.07);
   position:relative; overflow:clip;
 }
+[data-theme="light"] .ink{
+  background-color:#dfe0e3;
+  background-image:
+    radial-gradient(90% 60% at 50% 112%,#fff,rgba(255,255,255,.6) 35%,transparent 68%),
+    radial-gradient(60% 80% at 88% 0%,rgba(90,110,142,.38),transparent 62%),
+    radial-gradient(40% 50% at 6% 98%,rgba(18,18,19,.10),transparent 65%);
+  border-color:rgba(18,18,19,.06);
+}
+/* A panel that spans the page, 1.2vw in from each side; content keeps the .wrap measure. */
+.panel{margin:0 1.2vw}
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s ease,color .3s ease}
+body{background:var(--bg);color:var(--fg);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s ease,color .3s ease}
+/* Room light: a steel wash top right, a soft light low left. Fixed, so it reads as light, not pattern. */
+body{background-image:radial-gradient(70% 60% at 92% 0%,rgba(150,170,195,.09),transparent 70%),radial-gradient(55% 55% at 0% 100%,rgba(243,242,238,.045),transparent 70%);background-attachment:fixed}
+[data-theme="light"] body{background-image:radial-gradient(70% 60% at 92% 0%,rgba(130,148,172,.13),transparent 70%),radial-gradient(55% 55% at 0% 100%,rgba(160,166,176,.10),transparent 70%)}
 ::selection{background:var(--fg);color:var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -67,13 +78,14 @@ img{display:block;max-width:100%}
 .skip:focus{left:12px}
 
 /* Type */
-h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02}
-h1 .t2,h2 .t2{color:var(--dim);display:block}
-.ser{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.label{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.04}
+h1,.sec-head h2,.next h2,.contact h2{letter-spacing:-.025em}
+h1 .t2,h2 .t2{color:var(--accent);display:block}
+/* Captions and source lines: plain small sans, sentence case. */
+.label{font-size:13px;font-weight:400;color:var(--mut);display:flex;align-items:center;gap:10px}
 .label b{color:var(--fg);font-weight:500}
 .label .n{color:var(--fg)}
-.src{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);line-height:1.7}
+.src{font-size:13px;color:var(--mut);line-height:1.6}
 .src a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .src a:hover{color:var(--fg)}
 
@@ -94,7 +106,7 @@ h1 .t2,h2 .t2{color:var(--dim);display:block}
 .nav.scrolled{border-bottom-color:var(--line-soft)}
 .nav-in{max-width:1200px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;gap:36px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
-.brand .mk{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500}
+.brand .mk{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-family:"Newsreader",Georgia,serif;font-size:14px;font-weight:600;letter-spacing:-.02em}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-size:14px;color:var(--mut);transition:color .2s ease}
 .nav-links a:hover{color:var(--fg)}
@@ -106,23 +118,12 @@ h1 .t2,h2 .t2{color:var(--dim);display:block}
 .nav .btn{padding:10px 18px;min-height:42px;font-size:14px}
 
 /* Hero */
-.hero{padding:104px 0 0;position:relative}
-/* Hero panel: matte, gradient lit from the foot, hairline edge. No shadow, no blur. */
-.hero-card{position:relative;overflow:clip;border-radius:clamp(22px,3vw,40px);padding:clamp(34px,5.5vw,84px) clamp(24px,4.5vw,64px);
-  border:1px solid rgba(240,239,235,.08);background-color:#0E0E10;
-  background-image:
-    radial-gradient(90% 60% at 50% 115%,rgba(240,239,235,.22),rgba(196,204,214,.11) 32%,rgba(140,156,176,.06) 52%,transparent 70%),
-    radial-gradient(55% 75% at 92% 0%,rgba(150,170,190,.13),transparent 62%),
-    radial-gradient(40% 50% at 4% 100%,rgba(240,239,235,.07),transparent 65%)}
-[data-theme="light"] .hero-card{border-color:rgba(18,18,19,.08);background-color:#F1F1EE;
-  background-image:
-    radial-gradient(90% 60% at 50% 115%,rgba(255,255,255,.95),rgba(255,255,255,.55) 35%,transparent 70%),
-    radial-gradient(55% 75% at 92% 0%,rgba(150,160,172,.16),transparent 62%),
-    radial-gradient(40% 50% at 4% 100%,rgba(255,255,255,.6),transparent 65%)}
+.hero{padding:calc(66px + 1.2vw) 0 0;position:relative}
+.hero-card{padding-block:clamp(40px,5vw,72px)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero .label{margin-bottom:30px}
-.hero .dot{width:7px;height:7px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 4px var(--line-soft)}
-.hero h1{font-size:clamp(2.3rem,4.2vw,4rem)}
+.hero .label{margin-bottom:26px;font-size:14px}
+.hero .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.hero h1{font-size:clamp(2.4rem,4.4vw,4.2rem)}
 .nw{white-space:nowrap}
 @media (max-width:560px){.nw{white-space:normal}}
 .hero-sub{max-width:56ch;color:var(--mut);font-size:18.5px;line-height:1.6;margin:30px 0 38px}
@@ -137,24 +138,23 @@ canvas[data-ascii]{color:var(--fg);font-family:"JetBrains Mono",ui-monospace,mon
 .strip-in{display:flex;align-items:center;gap:28px;padding-block:22px}
 .strip .label{flex:none}
 .tools{display:flex;gap:0;flex-wrap:wrap;row-gap:10px}
-.tools span{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mut);padding:0 18px;border-left:1px solid var(--line-soft);white-space:nowrap}
+.tools span{font-size:14px;color:var(--mut);padding:0 18px;border-left:1px solid var(--line-soft);white-space:nowrap}
 .tools span:first-child{border-left:0;padding-left:0}
 
 /* Sections */
 section{padding:130px 0 0}
-.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-bottom:56px}
-.sec-head .label{margin-bottom:22px}
-.sec-head h2{font-size:clamp(2.2rem,4.6vw,3.9rem);max-width:17ch}
-.sec-head p{color:var(--mut);max-width:44ch;font-size:16.5px}
+.sec-head{display:grid;grid-template-columns:1fr;justify-items:start;gap:18px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2.2rem,4.4vw,3.7rem);max-width:20ch}
+.sec-head p{color:var(--mut);max-width:58ch;font-size:17px}
 
 /* "Next" — the internship card */
-.next{padding:clamp(36px,5vw,72px)}
+.next{padding-block:clamp(40px,5vw,72px)}
 .next-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,72px);align-items:end}
-.next h2{font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:15ch;margin:24px 0 26px}
+.next h2{font-size:clamp(2.1rem,4.4vw,3.7rem);max-width:15ch;margin:0 0 24px}
 .next p{color:var(--mut);max-width:50ch}
 .facts{border-top:1px solid var(--line)}
 .facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
-.facts dt{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.facts dt{font-size:13px;color:var(--mut);padding-top:2px}
 .facts dd{text-align:right;color:var(--fg)}
 .next-art{width:190px;height:130px;margin:0 0 22px auto}
 .next-art{position:relative}
@@ -163,19 +163,18 @@ section{padding:130px 0 0}
 /* Build cards */
 .build{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .card{background:var(--card);border:1px solid var(--line-soft);border-radius:clamp(20px,2.4vw,32px);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;min-width:0;position:relative}
-.ink.card{border-color:rgba(240,239,235,.08)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
 .glyph{width:160px;height:96px;flex:none;margin:-6px 0 0 -4px}
 .glyph{position:relative}
 .glyph canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.status{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--mut);white-space:nowrap}
-.status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-right:7px;vertical-align:1px}
+.status{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut);white-space:nowrap}
+.status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
 .card h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:6px}
-.role{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);margin-bottom:18px;letter-spacing:.02em}
+.role{font-size:14px;color:var(--mut);margin-bottom:18px}
 .card p:not([class]){color:var(--mut);font-size:16px}
 .card p:not([class]) + p:not([class]){margin-top:12px}
 .card p strong{color:var(--fg);font-weight:500}
-.stack{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);margin-top:22px;line-height:1.9}
+.stack{font-size:13px;color:var(--mut);margin-top:22px;line-height:1.7}
 .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px}
 .shot{margin-top:28px;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);background:var(--card2)}
 .shot img{width:100%;height:auto}
@@ -187,20 +186,22 @@ section{padding:130px 0 0}
 .grow{flex:1}
 
 /* Stat block */
-.stat{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+/* The rule over a stat is a line of dots; the figure is filled with a 3px dot grid. */
+.stat{padding-top:22px;margin-top:28px;background:radial-gradient(circle,var(--fg) 1px,transparent 1.3px) 0 0/4px 4px repeat-x}
 .stat-row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.big{font-size:clamp(2.8rem,5vw,4.4rem);font-weight:500;letter-spacing:-.045em;line-height:1}
-.vs{font-size:clamp(1.3rem,2vw,1.7rem);color:var(--dim);letter-spacing:-.02em}
+.big{font-family:"Newsreader",Georgia,serif;font-size:clamp(3.2rem,6vw,5rem);font-weight:700;letter-spacing:-.02em;line-height:1;color:transparent;
+  background:radial-gradient(circle,var(--fg) 1px,transparent 1.3px) 0 0/3px 3px;-webkit-background-clip:text;background-clip:text;padding-bottom:.06em}
+.vs{font-size:clamp(1.2rem,1.8vw,1.5rem);color:var(--mut)}
 .stat-cap{color:var(--mut);font-size:15px;margin:12px 0 10px;max-width:48ch}
 .stat + .stat{margin-top:22px}
 
 /* Skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sk{border-top:1px solid var(--line);padding-top:24px}
-.sk h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.sk{padding-top:24px;background:radial-gradient(circle,var(--fg) 1px,transparent 1.3px) 0 0/4px 4px repeat-x}
+.sk h3{font-size:24px;margin-bottom:6px}
 .sk .note{color:var(--dim);font-size:14px;margin-bottom:18px}
 .sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.sk li{font-family:"JetBrains Mono",monospace;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--fg)}
+.sk li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--fg)}
 
 /* About */
 .about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:start}
@@ -210,11 +211,11 @@ section{padding:130px 0 0}
 .edu dl{margin-top:20px}
 .edu .facts dd{max-width:60%}
 .course{margin-top:22px;color:var(--mut);font-size:14.5px;line-height:1.75}
-.course b{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.course b{display:block;font-size:13px;font-weight:600;color:var(--fg);margin-bottom:4px}
 
 /* Contact */
-.contact{padding:clamp(40px,6vw,88px);margin-bottom:28px}
-.contact h2{font-size:clamp(2.6rem,6.4vw,5.6rem);margin:24px 0 34px}
+.contact{padding-block:clamp(48px,6vw,88px);margin-bottom:1.2vw}
+.contact h2{font-size:clamp(2.6rem,6vw,5.2rem);margin:0 0 34px}
 .contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 .mail{font-size:clamp(1.25rem,2.4vw,1.9rem);letter-spacing:-.02em;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .2s ease}
 .mail:hover{border-color:var(--fg)}
@@ -227,7 +228,7 @@ footer{padding:28px 0 44px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
 
-@media(min-width:981px){.hero-card.hero-grid{grid-template-columns:minmax(0,630px) minmax(0,1fr);gap:40px}.hero-art .art-frame{width:114%}}
+@media(min-width:981px){.hero-card .hero-grid{grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:40px}.hero-art .art-frame{width:110%}}
 
 /* Responsive */
 @media(max-width:980px){
@@ -254,6 +255,8 @@ footer{padding:28px 0 44px}
   .facts div{flex-direction:column;gap:2px}
   .facts dd{text-align:left}
   .edu .facts dd{max-width:none}
+  .card-top{flex-wrap:wrap}
+  .status{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -287,9 +290,9 @@ footer{padding:28px 0 44px}
 <main id="main">
 
 <header class="hero" id="top">
-  <div class="wrap"><div class="hero-card hero-grid">
+  <div class="ink panel hero-card"><div class="wrap hero-grid">
     <div>
-      <p class="label rv"><span class="dot" aria-hidden="true"></span><span data-scramble>Open to full-time roles · Jan 2028</span></p>
+      <p class="label rv"><span class="dot" aria-hidden="true"></span><span>Open to full-time roles from January 2028</span></p>
       <h1 class="rv">Siddharth Deepak. <span class="t2"><span class="nw">Business analytics &amp;&nbsp;AI,</span> <span class="nw">UT Dallas.</span></span></h1>
       <p class="hero-sub rv">Senior in the Naveen Jindal School of Management, graduating December 2027, and incoming <strong>Supply Chain Analytics Intern</strong> at <strong>The Home Depot</strong> for summer 2027. Alongside coursework I founded a profit-analytics software company, lead business analysis and software for a four-person health-wearable team, and complete end-to-end analyses of public data in SQL, Python and Tableau.</p>
       <div class="ctas rv">
@@ -318,11 +321,10 @@ footer{padding:28px 0 44px}
 
 <!-- 01 · Internship -->
 <section id="next">
-  <div class="wrap">
-    <div class="ink next rv">
+  <div class="ink panel next rv">
+    <div class="wrap">
       <div class="next-grid">
         <div>
-          <p class="label"><span class="n">01</span> · <span data-scramble>Experience</span></p>
           <h2>Summer 2027 <span class="t2">at The Home Depot.</span></h2>
           <p>An eleven-week, on-site internship with the supply chain analytics team in Atlanta. In preparation I built <a class="lnk" href="#promise">Promise Tracker</a>, an independent project that predicts late purchase orders and prioritizes supplier follow-up.</p>
         </div>
@@ -331,7 +333,7 @@ footer{padding:28px 0 44px}
         <dl class="facts">
           <div><dt>Role</dt><dd>Supply Chain Analytics Intern</dd></div>
           <div><dt>Company</dt><dd>The Home Depot</dd></div>
-          <div><dt>Where</dt><dd>Atlanta, GA · on site</dd></div>
+          <div><dt>Where</dt><dd>Atlanta, GA, on site</dd></div>
           <div><dt>When</dt><dd>May 17 – Jul 31, 2027</dd></div>
         </dl>
         </div>
@@ -345,7 +347,6 @@ footer{padding:28px 0 44px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="label rv"><span class="n">02</span> · <span data-scramble>Projects</span></p>
         <h2 class="rv">Products and applied work, <span class="t2">from design to deployment.</span></h2>
       </div>
       <p class="rv">A company I founded, a team hardware product and a supply chain decision tool. Each is functioning software built for real users.</p>
@@ -360,10 +361,10 @@ footer{padding:28px 0 44px}
             <span class="status"><i aria-hidden="true"></i>Live</span>
           </div>
           <h3>BizFalcon AI</h3>
-          <p class="role">Founder · May 2026 – present</p>
+          <p class="role">Founder, May 2026 – present</p>
           <p>Profit-analytics software for e-commerce brands and the marketing agencies that manage their advertising. Customers upload the sales and ad-platform exports they already have, and the product identifies which products, discounts and campaigns cost more than they return.</p>
           <p>Two products: <strong>ClientFalcon</strong> for agencies and <strong>ProfitFalcon</strong> for brands. I designed and engineered both end to end, including the front end, back end, billing and the analysis engine that runs on each customer's data. The company is live and early-stage.</p>
-          <p class="stack">React · TypeScript · Firebase · Python (Pyodide) · Stripe · LLM APIs</p>
+          <p class="stack">React, TypeScript, Firebase, Python (Pyodide), Stripe, LLM APIs</p>
           <div class="links">
             <a href="https://bizfalconai.com" target="_blank" rel="noopener" class="lnk">bizfalconai.com <span class="arrow" aria-hidden="true">→</span></a>
             <a href="https://bizfalconai.com/clientfalcon" target="_blank" rel="noopener" class="lnk lnk--mut">ClientFalcon</a>
@@ -373,25 +374,25 @@ footer{padding:28px 0 44px}
         <div class="shot"><img src="cards/bizfalcon.jpg" width="1440" height="900" alt="The BizFalcon AI homepage: the headline 'Stop reporting revenue. Start finding profit.' next to a falcon drawn in dots." loading="lazy" decoding="async"></div>
       </article>
 
-      <article class="card ink c-7 rv" id="promise">
+      <article class="card c-7 rv" id="promise">
         <div class="card-top">
           <div class="glyph"><canvas data-ascii="clock" aria-hidden="true"></canvas></div>
-          <span class="status">Dec 2026 · independent project</span>
+          <span class="status">Dec 2026, independent project</span>
         </div>
         <h3>Promise Tracker</h3>
-        <p class="role">Supply chain analytics · Python</p>
+        <p class="role">Supply chain analytics, Python</p>
         <p>Measures how supply-chain disruption appears in The Home Depot's inventory, using its SEC filings, the New York Fed's supply-chain pressure index and U.S. port statistics. It then models the purchase-order level: which orders will arrive late, which delays will cause stock-outs, and which suppliers to contact first under a daily limit.</p>
         <div class="stat">
           <div class="stat-row"><span class="big">$314M</span><span class="vs">per day</span></div>
           <p class="stat-cap">Working capital tied up by each additional day of inventory at Home Depot's current scale. Inventory days peaked at 89.9 in fiscal Q1 2023, five quarters after global supply-chain pressure peaked.</p>
-          <p class="src">Home Depot 10-Q and 10-K filings via SEC EDGAR · NY Fed GSCPI · Bureau of Transportation Statistics</p>
+          <p class="src">Home Depot 10-Q and 10-K filings via SEC EDGAR, NY Fed GSCPI, Bureau of Transportation Statistics</p>
         </div>
         <div class="stat">
           <div class="stat-row"><span class="big">86%</span><span class="vs">vs 14.5%</span></div>
           <p class="stat-cap">Late order value followed up before its due date when orders are batched by supplier, versus one message per order. Batching contributed more than the model itself.</p>
-          <p class="src">Walk-forward backtest · 23 monthly snapshots · USAID Supply Chain Management System shipment data</p>
+          <p class="src">Walk-forward backtest, 23 monthly snapshots, USAID Supply Chain Management System shipment data</p>
         </div>
-        <p class="stack">Python · pandas · scikit-learn · survival analysis · OR-Tools · SQL · Tableau</p>
+        <p class="stack">Python, pandas, scikit-learn, survival analysis, OR-Tools, SQL, Tableau</p>
         <div class="links">
           <a href="supply-chain/" class="lnk">Live project site <span class="arrow" aria-hidden="true">→</span></a>
         </div>
@@ -404,10 +405,10 @@ footer{padding:28px 0 44px}
           <span class="status">Pre-launch</span>
         </div>
         <h3>Beside by BioBand</h3>
-        <p class="role">Business Analyst &amp; Full-Stack Engineer · Oct 2026 – present</p>
+        <p class="role">Business Analyst &amp; Full-Stack Engineer, Oct 2026 – present</p>
         <p>A safety wearable for adults over 70, developed by a four-person team: an electrical engineer, a biomedical engineer, a product manager and myself.</p>
         <p>I led market research (competitor pricing, a demand survey and a price test), built the website and family app as the team's sole software engineer, wrote the device specification and prototyped fall-detection logic for the hardware team.</p>
-        <p class="stack">Next.js · TypeScript · Firebase · Vercel</p>
+        <p class="stack">Next.js, TypeScript, Firebase, Vercel</p>
         <div class="links"><a href="https://besideband.vercel.app" target="_blank" rel="noopener" class="lnk">besideband.vercel.app <span class="arrow" aria-hidden="true">→</span></a></div>
         <div class="grow"></div>
         <div class="shot"><img src="cards/beside.jpg" alt="The Beside website: a render of the band next to the headline 'Independence, with someone always close.'" loading="lazy" decoding="async"></div>
@@ -422,7 +423,6 @@ footer{padding:28px 0 44px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="label rv"><span class="n">03</span> · <span data-scramble>Analysis</span></p>
         <h2 class="rv">Public datasets, <span class="t2">measured against a baseline.</span></h2>
       </div>
       <p class="rv">Each analysis begins with a public dataset and ends with a recommendation a business could act on. Every figure links to its live dashboard and source code.</p>
@@ -440,11 +440,11 @@ footer{padding:28px 0 44px}
         <div class="stat">
           <div class="stat-row"><span class="big">90%</span><span class="vs">of the top 100</span></div>
           <p class="stat-cap">Precision among the 100 customers ranked most likely to churn. The model scored 0.796 ROC-AUC on 1,047 held-out customers, against a 55.3% base rate.</p>
-          <p class="src">802,712 transactions · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">UCI Online Retail II</a></p>
+          <p class="src">802,712 transactions, <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">UCI Online Retail II</a></p>
         </div>
         <div class="grow"></div>
         <div class="shot"><img class="th-light" src="cards/retail-light.png" alt="Precision at k from the retail dashboard: 90% of the top 100 contacts are real churners, falling toward the 55.3% base rate as the list grows." loading="lazy" decoding="async"><img class="th-dark" src="cards/retail-dark.png" alt="" loading="lazy" decoding="async"></div>
-        <p class="stack">Python · pandas · scikit-learn · K-means · Apriori</p>
+        <p class="stack">Python, pandas, scikit-learn, K-means, Apriori</p>
         <div class="links">
           <a href="retail_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
           <a href="https://github.com/siddeepak2023/siddeepak2023.github.io/tree/main/retail-customer-intelligence" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
@@ -454,18 +454,18 @@ footer{padding:28px 0 44px}
       <article class="card c-6 rv">
         <div class="card-top">
           <div class="glyph"><canvas data-ascii="star" aria-hidden="true"></canvas></div>
-          <span class="status">SQL · BI</span>
+          <span class="status">SQL, BI</span>
         </div>
         <h3>Olist E-Commerce Analysis</h3>
         <p>Joined nine tables of Brazilian e-commerce orders in SQL to identify what drives negative reviews. Late delivery is a significant driver, and the effect holds after controlling for state, product category and freight cost.</p>
         <div class="stat">
           <div class="stat-row"><span class="big">1.78×</span><span class="vs">odds</span></div>
           <p class="stat-cap">Odds of a review of 3 stars or lower for each additional week of delivery delay (logistic regression, n = 95,824). Orders over 21 days averaged 3.01★, against 4.41★ for orders under 7 days.</p>
-          <p class="src">96,478 orders · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist public dataset, Kaggle</a></p>
+          <p class="src">96,478 orders, <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist public dataset, Kaggle</a></p>
         </div>
         <div class="grow"></div>
         <div class="shot"><img src="cards/olist-light.png" alt="Delivery time against average rating from the Olist dashboard: 4.41 stars under 7 days, falling to 3.01 stars past 21 days." loading="lazy" decoding="async"></div>
-        <p class="stack">SQL (CTEs, window functions) · Python · Tableau · Excel</p>
+        <p class="stack">SQL (CTEs, window functions), Python, Tableau, Excel</p>
         <div class="links">
           <a href="olist_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
           <a href="https://public.tableau.com/views/OlistE-CommercePerformanceAnalysis2016-2018/OlistE-CommercePerformanceAnalysis20162018" target="_blank" rel="noopener" class="lnk lnk--mut">Tableau</a>
@@ -483,18 +483,18 @@ footer{padding:28px 0 44px}
         <div class="stat">
           <div class="stat-row"><span class="big">66.4%</span><span class="vs">vs 54.4%</span></div>
           <p class="stat-cap">Accuracy on the held-out 2024-25 season (1,230 games), versus always picking the home team.</p>
-          <p class="src">10,624 games, nine seasons · public NBA stats via nba_api</p>
+          <p class="src">10,624 games, nine seasons, public NBA stats via nba_api</p>
         </div>
         <div class="grow"></div>
         <div class="shot"><img class="th-light" src="cards/nba-light.png" alt="Holdout AUC by feature set from the NBA dashboard: one team-strength rating alone nearly matches all 71 features." loading="lazy" decoding="async"><img class="th-dark" src="cards/nba-dark.png" alt="" loading="lazy" decoding="async"></div>
-        <p class="stack">Python · gradient boosting · Optuna · SQLite</p>
+        <p class="stack">Python, gradient boosting, Optuna, SQLite</p>
         <div class="links">
           <a href="nba_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
           <a href="https://github.com/siddeepak2023/nba-intelligence" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
         </div>
       </article>
 
-      <article class="card ink c-6 rv">
+      <article class="card c-6 rv">
         <div class="card-top">
           <div class="glyph"><canvas data-ascii="spiral" aria-hidden="true"></canvas></div>
           <span class="status">Data visualization</span>
@@ -504,11 +504,11 @@ footer{padding:28px 0 44px}
         <div class="stat">
           <div class="stat-row"><span class="big">4.6M</span><span class="vs">objects</span></div>
           <p class="stat-cap">Measured objects streamed to the browser (4,616,289). Navigate with WASD.</p>
-          <p class="src">Gaia DR3 · SDSS DR17 · 2MRS · NASA Exoplanet Archive</p>
+          <p class="src">Gaia DR3, SDSS DR17, 2MRS, NASA Exoplanet Archive</p>
         </div>
         <div class="grow"></div>
         <div class="shot"><img src="cards/cosmos-dark.jpg" alt="A frame from the Cosmos viewer: stars and quasars around a bright core, crossed by blue filaments of the cosmic web." loading="lazy" decoding="async"></div>
-        <p class="stack">Python · Astropy · Three.js · WebGL</p>
+        <p class="stack">Python, Astropy, Three.js, WebGL</p>
         <div class="links">
           <a href="cosmos/" target="_blank" rel="noopener" class="lnk">Explore <span class="arrow" aria-hidden="true">→</span></a>
           <a href="https://github.com/siddeepak2023/universe-data-visualization-dashboard" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
@@ -524,7 +524,6 @@ footer{padding:28px 0 44px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="label rv"><span class="n">04</span> · <span data-scramble>Skills</span></p>
         <h2 class="rv">Technical skills, <span class="t2">by depth of use.</span></h2>
       </div>
     </div>
@@ -553,7 +552,6 @@ footer{padding:28px 0 44px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="label rv"><span class="n">05</span> · <span data-scramble>About</span></p>
         <h2 class="rv">Background <span class="t2">and approach.</span></h2>
       </div>
     </div>
@@ -571,7 +569,7 @@ footer{padding:28px 0 44px}
           <div><dt>Focus</dt><dd>Marketing &amp; AI</dd></div>
           <div><dt>School</dt><dd>UT Dallas, Jindal School of Management</dd></div>
           <div><dt>Graduating</dt><dd>December 2027</dd></div>
-          <div><dt>Activities</dt><dd>AI in Business Club · Google Ads certified</dd></div>
+          <div><dt>Activities</dt><dd>AI in Business Club, Google Ads certified</dd></div>
         </dl>
         <p class="course"><b>Relevant coursework</b>Data Science for Business Applications, Database Analytics, Marketing Analytics, Business Analytics, Foundations of Business Intelligence, Quantitative Business Analysis, Supply Chain &amp; Operations Management, AI in Business</p>
         <p class="course"><b>Spring 2027</b>Data Visualization, Digital Prospecting, AI-Driven Content Creation &amp; Campaign Management</p>
@@ -582,9 +580,8 @@ footer{padding:28px 0 44px}
 
 <!-- Contact -->
 <section id="contact">
-  <div class="wrap">
-    <div class="ink contact rv">
-      <p class="label"><span data-scramble>Contact</span></p>
+  <div class="ink panel contact rv">
+    <div class="wrap">
       <h2>Open to full-time roles. <span class="t2">Contact me by email.</span></h2>
       <div class="contact-row">
         <a class="mail" href="mailto:sid.deepak2023@gmail.com">sid.deepak2023@gmail.com</a>
@@ -603,7 +600,7 @@ footer{padding:28px 0 44px}
 <footer>
   <div class="wrap foot">
     <span class="src">© 2026 Siddharth Deepak</span>
-    <span class="src">Leander, TX · Richardson, TX</span>
+    <span class="src">Leander, TX, Richardson, TX</span>
   </div>
 </footer>
 
@@ -618,10 +615,10 @@ document.getElementById("themeToggle").addEventListener("click",function(){
   var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
   root.setAttribute("data-theme",next);
   try{localStorage.setItem("sd-theme",next);}catch(e){}
-  document.querySelector('meta[name="theme-color"]').setAttribute("content",next==="dark"?"#0A0A0B":"#EBEBE8");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",next==="dark"?"#0A0A0B":"#F7F7F5");
   redrawAll();
 });
-if(root.getAttribute("data-theme")==="light")document.querySelector('meta[name="theme-color"]').setAttribute("content","#EBEBE8");
+if(root.getAttribute("data-theme")==="light")document.querySelector('meta[name="theme-color"]').setAttribute("content","#F7F7F5");
 
 /* Light/dark chart screenshots */
 var themeImgCss=document.createElement("style");
@@ -711,8 +708,7 @@ function AsciiPiece(cv){
   function sample(){
     var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return false;
     // cols from data-cols, or one character per ~5.8px on big pieces, ~2.6px on small glyphs
-    cols=+cv.getAttribute("data-cols")||Math.max(24,Math.round(W/(W>240?5.8:2.6)));
-    cw=W/cols;ch=cw/ASPECT;rows=Math.max(1,Math.round(H/ch));
+    cols=Math.max(12,Math.round(W/4));cw=W/cols;ch=cw;rows=Math.max(1,Math.round(H/ch));
     var big=document.createElement("canvas");big.width=Math.round(W*2);big.height=Math.round(H*2);
     var bg=big.getContext("2d");bg.fillStyle="#000";bg.fillRect(0,0,big.width,big.height);bg.scale(2,2);draw(bg,W,H);
     var sm=document.createElement("canvas");sm.width=cols;sm.height=rows;
@@ -733,16 +729,15 @@ function AsciiPiece(cv){
   }
   function paint(now){
     if(!ready)return;
-    var st=getComputedStyle(cv),last=RAMP.length-1,t=now*.001;
-    g.clearRect(0,0,box.clientWidth,box.clientHeight);
-    g.fillStyle=st.color;g.font="500 "+(ch*.92)+"px "+st.fontFamily;g.textBaseline="top";
+    var st=getComputedStyle(cv),r=Math.min(1.25,cw*.34);
+    g.clearRect(0,0,box.clientWidth,box.clientHeight);g.fillStyle=st.color;
     for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
-      var i=y*cols+x,b=tone[i];if(b<=.02)continue;
-      if(heat>0){var dd=Math.hypot(x*cw+cw/2-px,y*ch+ch/2-py)/(cw*9);if(dd<1)b=clamp01(b+(1-dd)*(1-dd)*.45*heat);}
-      var k=Math.round(b*last),s=seed[i];
-      if(reveal<1&&s>reveal){if(s-reveal>.25)continue;k=1+(((s*997+t*30)|0)%last);}
-      if(k<=0)continue;
-      g.globalAlpha=.35+.65*b;g.fillText(RAMP[k],x*cw,y*ch);
+      var i=y*cols+x,b=tone[i];
+      if(heat>0){var dd=Math.hypot(x*cw+cw/2-px,y*ch+ch/2-py)/(cw*7);if(dd<1)b=clamp01(b+(1-dd)*(1-dd)*.5*heat);}
+      if(b<.22)continue;
+      var s=seed[i],a=.3+.7*b;
+      if(reveal<1){if(s>reveal)continue;a*=clamp01((reveal-s)/.15);}
+      g.globalAlpha=a;g.beginPath();g.arc(x*cw+cw/2,y*ch+ch/2,r,0,6.2832);g.fill();
     }
     g.globalAlpha=1;
   }
