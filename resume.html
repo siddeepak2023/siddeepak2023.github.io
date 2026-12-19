@@ -92,7 +92,7 @@
 
   @media print {
     body { font-size: 11.0pt; }
-    .page { padding: 0.5in 0.6in; max-width: 100%; }
+    .page { padding: 0.45in 0.6in 0.35in; max-width: 100%; }
     a { color: #1a56c4 !important; text-decoration: underline !important; }
     @page { margin: 0; size: letter; }
   }
@@ -156,9 +156,6 @@
       <span><span class="exp-org">The Home Depot</span>, <span class="exp-title">Supply Chain Analytics Intern (Incoming)</span>, Atlanta, GA</span>
       <span class="exp-date">May 2027 – Jul 2027</span>
     </div>
-    <ul class="bullets">
-      <li>Accepted an 11-week summer internship on the supply chain analytics team.</li>
-    </ul>
     <div class="exp-header">
       <span><span class="exp-org">BizFalcon AI</span> <span class="project-link"><a href="https://bizfalconai.com">bizfalconai.com</a></span>, <span class="exp-title">Founder &amp; Analytics Lead</span></span>
       <span class="exp-date">May 2026 – Present</span>
@@ -167,7 +164,7 @@
       <li>Launched <strong><a href="https://bizfalconai.com/profitfalcon">ProfitFalcon</a></strong> for e-commerce brands: contribution margin by SKU, LTV/CAC by cohort, discount leakage by promo code and reorder timing from sell-through rates.</li>
       <li>Launched <strong><a href="https://bizfalconai.com/clientfalcon">ClientFalcon</a></strong> for marketing agencies: ROAS and CAC by channel across an agency's full client book, ranked by an explainable account-health score.</li>
       <li>Engineered <strong><a href="https://bizfalconai.com/analyst">BizFalcon Analyst</a></strong>, the shared engine that runs Python in-browser on a client's full dataset; authored <strong>9 metric packs</strong> and <strong>11 statistical workflows</strong> (hypothesis testing, regression, cohort, time series).</li>
-      <li>Designed a recommendation layer that names the next action with <strong>projected dollar impact</strong> and required approval, then scores each against its realized result.</li>
+      <li>Designed recommendations that carry <strong>projected dollar impact</strong>, need approval, and are scored against results.</li>
       <li>Built the product end to end as <strong>sole engineer</strong>, briefly leading a three-person team; <strong>3,600+ tests</strong> pass in CI.</li>
     </ul>
     <div class="exp-header">
@@ -185,7 +182,7 @@
       <span class="exp-date">May 2021 – Aug 2025</span>
     </div>
     <ul class="bullets">
-      <li>Led groups of 15 to 25 campers across four summers, trained incoming counselors through a shadowing program, and earned Counselor of the Week five times and Rookie Counselor of the Year.</li>
+      <li>Led groups of 15 to 25 campers for four summers and trained new counselors; Rookie Counselor of the Year.</li>
     </ul>
   </div>
 
@@ -195,13 +192,25 @@
 
     <div class="project">
       <div class="project-header">
+        <span class="project-name">Promise Tracker: Late Purchase Order Prediction</span>
+        <span class="project-link">Dec 2026, code walkthrough on request</span>
+      </div>
+      <div class="project-stack">Python, scikit-learn, SHAP, OR-Tools, SQL, Tableau</div>
+      <ul class="bullets">
+        <li>Predicted late purchase orders on <strong>USAID supply chain data</strong>; over 23 monthly backtest snapshots, the top-10 follow-up list caught <strong>14.9% of late order value vs. 2.0%</strong> for a due-soonest rule.</li>
+        <li>Scheduled follow-ups under a daily limit with OR-Tools; grouping orders by supplier reached <strong>86% of late value in time vs. 14.5%</strong> per order. Built SQL scorecard views and a Tableau dashboard.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
         <span class="project-name">Retail Customer Intelligence Platform</span>
         <span class="project-link"><a href="https://siddharthdeepak.bizfalconai.com/retail_dashboard.html">Live Dashboard</a>, <a href="https://github.com/siddeepak2023/retail-customer-intelligence">GitHub</a></span>
       </div>
       <div class="project-stack">Python, scikit-learn, Pandas, RFM segmentation, market-basket analysis</div>
       <ul class="bullets">
         <li>Analyzed <strong>802,712 transactions</strong> (41 countries, £17.45M): K-means RFM segmentation into four tiers and a random-forest churn model scoring <strong>0.796 ROC-AUC out of sample against a 55.3% base rate</strong>.</li>
-        <li>Sized the retention campaign with a <strong>precision-at-k curve</strong> showing the top 100 contacts are 90% true churners, and a cost model identifying contact capacity as the binding constraint. Top Apriori cross-sell lift: 24x.</li>
+        <li>Sized the retention list with a <strong>precision-at-k curve</strong>: the top 100 contacts are 90% true churners.</li>
       </ul>
     </div>
 
@@ -212,8 +221,8 @@
       </div>
       <div class="project-stack">Python, SQL, Pandas, Tableau, Excel</div>
       <ul class="bullets">
-        <li>Found that each day of delivery delay raised the odds of a low review <strong>8.5%, or 1.78x over a one-week slip</strong> (OR 1.085/day, n=95,824), using a logistic regression controlling for state, category and freight.</li>
-        <li>Joined <strong>96,478 e-commerce orders</strong> across 9 source tables into a star schema and queried it in SQL with CTEs and window functions. Health and Beauty led revenue at R$1.4M of R$15.4M.</li>
+        <li>Found each day of late delivery raised low-review odds <strong>8.5% (1.78x per week)</strong>, net of state, category, freight.</li>
+        <li>Joined <strong>96,478 orders</strong> across 9 tables into a star schema and queried it in SQL with CTEs and window functions.</li>
       </ul>
     </div>
 
