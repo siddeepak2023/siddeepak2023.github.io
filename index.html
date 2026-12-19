@@ -1,513 +1,507 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
-<title>Siddharth Deepak — Business Analytics & AI</title>
-<meta name="description" content="Business Analytics & AI senior at UT Dallas and founder of BizFalcon AI. SQL, machine learning, BI dashboards, and a shipped AI SaaS suite — with measurable business impact.">
+<meta name="theme-color" content="#0A0A0B">
+<title>Siddharth Deepak — Business Analytics &amp; AI</title>
+<meta name="description" content="Business Analytics & AI student at UT Dallas and incoming Supply Chain Analytics intern at The Home Depot. Projects in SQL, Python, machine learning and Tableau, plus the software I build.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siddharthdeepak.bizfalconai.com/">
 <meta property="og:title" content="Siddharth Deepak — Business Analytics & AI">
-<meta property="og:description" content="Business Analytics & AI student at UT Dallas. SQL, statistics and ML projects on real data, plus BizFalcon AI and Beside by BioBand.">
+<meta property="og:description" content="UT Dallas Business Analytics & AI student, incoming Supply Chain Analytics intern at The Home Depot. Analysis on public data and software I've built.">
 <meta property="og:image" content="https://siddharthdeepak.bizfalconai.com/cards/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Siddharth Deepak's portfolio: From raw data to shipped product.">
+<meta property="og:image:alt" content="Siddharth Deepak's portfolio">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238E2A22'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23F0EFEB' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("sd-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("sd-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <style>
-/* ============ TOKENS — DUSK Instrument, same system as bizfalconai.com ============ */
-:root, [data-theme="light"]{
-  --bg:#F8F7F3;
-  --bg2:#F2F2EF;
-  --fg:#111110;
-  --mut:#5C5C57;
-  --line:rgba(17,17,16,.16);
-  --line-soft:rgba(17,17,16,.08);
-  --signal:#8E2A22;
-  --signal-ink:#FFFFFF;
-  --card:#FFFFFF;
-  --grain:.04;
-  --dot:rgba(17,17,16,.18);
-  color-scheme:light;
-}
-[data-theme="dark"]{
-  --bg:#0A0A0B;
-  --bg2:#0F0F11;
-  --fg:#EDECE8;
-  --mut:#8F8F89;
-  --line:rgba(237,236,232,.14);
-  --line-soft:rgba(237,236,232,.07);
-  --signal:#B0453B;
-  --signal-ink:#FFFFFF;
-  --card:#0D0D0F;
-  --grain:.055;
-  --dot:rgba(237,236,232,.16);
+/* ── Tokens. Matte mono: black/white/grey, colour only where it carries meaning. ── */
+:root,[data-theme="dark"]{
+  --bg:#0A0A0B; --card:#121214; --card2:#17171A;
+  --fg:#F0EFEB; --mut:#B3B2AD; --dim:#7E7D79;
+  --line:rgba(240,239,235,.13); --line-soft:rgba(240,239,235,.07);
+  --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
+  --ascii:240,239,235;
   color-scheme:dark;
 }
-
-/* ============ BASE ============ */
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:url('textures/halftone-ink.png') repeat fixed 0 0/720px 720px,var(--bg);
+[data-theme="light"]{
+  --bg:#EBEBE8; --card:#F4F4F2; --card2:#FAFAF8;
+  --fg:#121213; --mut:#4A4A47; --dim:#76766F;
+  --line:rgba(18,18,19,.14); --line-soft:rgba(18,18,19,.08);
+  --btn-bg:#121213; --btn-fg:#F4F4F2;
+  --ascii:18,18,19;
+  color-scheme:light;
+}
+/* Ink cards stay dark in both themes. */
+.ink{
+  --fg:#F0EFEB; --mut:#B3B2AD; --dim:#8A8984;
+  --line:rgba(240,239,235,.14); --line-soft:rgba(240,239,235,.08);
+  --card:#17171A; --card2:#1C1C1F;
+  --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
+  --ascii:240,239,235;
   color:var(--fg);
-  font-family:"Hanken Grotesk",system-ui,sans-serif;
-  font-size:17px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-  transition:background .35s ease,color .35s ease;
+  background-color:#0E0E10;
+  background-image:
+    radial-gradient(90% 55% at 50% 112%,rgba(240,239,235,.30),rgba(196,204,214,.16) 30%,rgba(140,156,176,.09) 50%,transparent 68%),
+    radial-gradient(60% 80% at 88% 0%,rgba(150,170,190,.18),transparent 62%),
+    radial-gradient(40% 50% at 6% 98%,rgba(240,239,235,.10),transparent 65%);
+  border-radius:clamp(22px,3vw,40px);
+  border:1px solid rgba(240,239,235,.08);
+  position:relative; overflow:clip;
 }
-[data-theme="dark"] body{background:url('textures/halftone-bone.png') repeat fixed 0 0/720px 720px,var(--bg)}
-body::after{
-  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;
-  opacity:var(--grain);
-  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="300" height="300" filter="url(%23n)"/></svg>');
-  background-size:300px 300px;
-  mix-blend-mode:overlay;
-}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s ease,color .3s ease}
 ::selection{background:var(--fg);color:var(--bg)}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:4px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--btn-bg);color:var(--btn-fg);padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:12px}
 
-h1,h2,h3{font-family:"Instrument Sans","Hanken Grotesk",sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.05}
-.mono{font-family:"JetBrains Mono",monospace}
+/* Type */
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02}
+h1 .t2,h2 .t2{color:var(--dim);display:block}
+.ser{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.label{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px}
+.label b{color:var(--fg);font-weight:500}
+.label .n{color:var(--fg)}
+.src{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);line-height:1.7}
+.src a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.src a:hover{color:var(--fg)}
 
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;min-width:0}
-section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;padding:13px 22px;min-height:46px;border-radius:999px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.btn--solid{background:var(--btn-bg);color:var(--btn-fg)}
+.btn--solid:hover{transform:translateY(-1px)}
+.btn--line{border:1px solid var(--line);color:var(--fg)}
+.btn--line:hover{border-color:var(--fg)}
+.arrow{transition:transform .2s ease}
+.btn:hover .arrow,.lnk:hover .arrow{transform:translateX(3px)}
+.lnk{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s ease}
+.lnk:hover{border-color:var(--fg)}
+.lnk--mut{color:var(--mut)}
 
-/* eyebrow + chips */
-.eyebrow{
-  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--mut);
-  display:flex;align-items:center;gap:10px;margin-bottom:22px;
-}
-.eyebrow::before{content:"";display:block;width:22px;height:1px;background:var(--signal)}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:500;
-  letter-spacing:.14em;text-transform:uppercase;
-  background:transparent;color:var(--fg);border:1px solid var(--line);
-  padding:5px 10px;
-}
-.chip .pulse{width:6px;height:6px;background:var(--signal)}
-.chip--sig{color:var(--signal)}
-
-/* buttons — Instrument Sans interactive voice (editorial pass) */
-.btn{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:"Instrument Sans","Hanken Grotesk",sans-serif;
-  font-size:14.5px;font-weight:600;letter-spacing:.005em;
-  padding:14px 24px;min-height:44px;cursor:pointer;
-  transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.btn--primary{background:var(--fg);color:var(--bg)}
-.btn--primary:hover{background:var(--fg);color:var(--bg);box-shadow:inset 0 -2px 0 var(--signal)}
-.btn--ghost{border:1px solid var(--line);color:var(--fg)}
-.btn--ghost:hover{border-color:var(--signal);color:var(--signal)}
-
-/* scroll reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.rv.on{opacity:1;transform:none}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
-
-/* corner brackets */
-.frame{position:relative}
-.shot-hero{width:100%;height:auto;display:block;border:1px solid var(--line-soft)}
-.frame i{position:absolute;width:14px;height:14px;border:0 solid var(--fg);opacity:.6}
-.frame i:nth-child(1){top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
-.frame i:nth-child(2){top:-1px;right:-1px;border-top-width:1px;border-right-width:1px}
-.frame i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:1px;border-left-width:1px}
-.frame i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
-
-/* ============ NAV ============ */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  border-bottom:1px solid var(--line-soft);
-  background:color-mix(in srgb,var(--bg) 82%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-}
-.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:32px}
-.brand{display:flex;align-items:center;gap:11px;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.01em}
-.brand .mk{width:28px;height:28px;background:var(--signal);color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700}
-.nav-links{display:flex;gap:28px;margin-left:12px}
-.nav-links a{
-  font-family:"Instrument Sans","Hanken Grotesk",sans-serif;
-  font-size:13.5px;font-weight:500;letter-spacing:.01em;
-  color:var(--mut);transition:color .2s ease;
-}
-.nav-links a:hover{color:var(--signal)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
-.theme-btn{
-  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);transition:border-color .2s ease,color .2s ease;
-}
-.theme-btn:hover{border-color:var(--signal);color:var(--signal)}
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease,background-color .3s ease}
+.nav.scrolled{border-bottom-color:var(--line-soft)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;gap:36px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
+.brand .mk{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:14px;color:var(--mut);transition:color .2s ease}
+.nav-links a:hover{color:var(--fg)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.theme-btn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .2s ease}
+.theme-btn:hover{border-color:var(--fg)}
 .theme-btn svg{width:16px;height:16px}
-[data-theme="light"] .icon-sun{display:none}
-[data-theme="dark"] .icon-moon{display:none}
-.nav .btn{padding:11px 20px;min-height:0}
+[data-theme="dark"] .i-moon,[data-theme="light"] .i-sun{display:none}
+.nav .btn{padding:10px 18px;min-height:42px;font-size:14px}
 
-/* ============ HERO ============ */
-.hero{min-height:100svh;padding:0;border-top:none;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hero-canvas{position:absolute;left:0;right:0;bottom:0;height:82%;width:100%;display:block;pointer-events:none}
-.hero-canvas--follow{position:fixed;top:0;left:0;bottom:auto;width:100%;height:100vh;z-index:-1}
-.hero-in{position:relative;z-index:2;padding-top:150px}
-.hero-chip{margin-bottom:30px;display:inline-flex}
-.hero h1{font-size:clamp(2.9rem,7vw,5.4rem);max-width:15ch}
-.hero h1 .sig{color:var(--signal)}
-.hero h1 .ser{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.hero-sub{max-width:54ch;color:var(--mut);font-size:18px;margin:28px 0 40px}
-.hero-sub strong{color:var(--fg);font-weight:600}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+/* Hero */
+.hero{padding:150px 0 0;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .label{margin-bottom:30px}
+.hero .dot{width:7px;height:7px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 4px var(--line-soft)}
+.hero h1{font-size:clamp(2.7rem,5.7vw,5.2rem);max-width:14ch}
+.hero-sub{max-width:56ch;color:var(--mut);font-size:18.5px;line-height:1.6;margin:30px 0 38px}
+.hero-sub strong{color:var(--fg);font-weight:500}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.art-frame{position:relative;aspect-ratio:1/1;width:100%}
+.art-frame canvas{width:100%;height:100%;display:block}
+.tick{position:absolute;width:14px;height:14px;border:0 solid var(--dim)}
+.tick:nth-of-type(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.tick:nth-of-type(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.tick:nth-of-type(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.tick:nth-of-type(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.art-cap{position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:space-between}
 
-/* telemetry side rails */
-.rail{
-  position:absolute;top:170px;z-index:2;
-  font-family:"JetBrains Mono",monospace;font-size:9.5px;line-height:2.1;
-  letter-spacing:.08em;color:var(--mut);text-transform:uppercase;
-}
-.rail b{color:var(--fg);font-weight:500}
-.rail .sig{color:var(--signal)}
-.rail--l{left:24px}
-.rail--r{right:24px;text-align:right}
-.rail hr{border:none;border-top:1px solid var(--line-soft);margin:10px 0}
-@media(max-width:1500px){.rail{display:none}}
+/* Tool strip under the hero */
+.strip{margin-top:110px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.strip-in{display:flex;align-items:center;gap:28px;padding-block:22px}
+.strip .label{flex:none}
+.tools{display:flex;gap:0;flex-wrap:wrap;row-gap:10px}
+.tools span{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mut);padding:0 18px;border-left:1px solid var(--line-soft);white-space:nowrap}
+.tools span:first-child{border-left:0;padding-left:0}
 
-/* ============ SECTION HEADERS ============ */
-.sec-head{margin-bottom:70px;max-width:640px}
-.sec-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
-.sec-row .sec-head{margin-bottom:70px}
-.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:18px}
-.sec-head p{color:var(--mut)}
-.art{display:block}
-.art--sphere{width:190px;height:190px;flex:none;align-self:center}
-.art--inline{width:360px;height:200px;flex:none;align-self:center}
-/* bust (face) + oort (particle sphere): PF proportions, NO fade mask, scaled up */
-.art--bust{width:320px;height:253px;flex:none;align-self:center}
-/* oort now sits in the Skills sec-row (flex), so it needs fixed square dims */
-.art--oort{width:260px;height:260px;flex:none;align-self:center}
-.art--diamond{width:360px;height:200px;flex:none;align-self:center}
-@media(max-width:920px){.art--sphere,.art--inline,.art--bust,.art--diamond,.art--oort{display:none}}
-.art--sphere,.art--hero,.art--inline,.art--dome{
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
-  mask-composite:intersect}
+/* Sections */
+section{padding:130px 0 0}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-bottom:56px}
+.sec-head .label{margin-bottom:22px}
+.sec-head h2{font-size:clamp(2.2rem,4.6vw,3.9rem);max-width:17ch}
+.sec-head p{color:var(--mut);max-width:44ch;font-size:16.5px}
 
-/* ============ WORK GRID ============ */
-.dotbg{background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:26px 26px}
-.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.prod-grid > *{min-width:0}
-.prod{
-  border:1px solid var(--line);background:var(--card);padding:34px;
-  position:relative;transition:border-color .25s ease;
-  display:flex;flex-direction:column;min-width:0;
-}
-.prod > *{min-width:0}
-.mini,.mini-canvas{min-width:0}
-.prod:hover{border-color:var(--fg)}
-.prod--hero{grid-column:1 / -1;display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
-.prod-idx{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:14px;margin-bottom:26px}
-.prod-idx .sig{color:var(--signal)}
-.prod h3{font-size:26px;margin-bottom:12px}
-.prod p{color:var(--mut);font-size:15.5px}
-.prod p strong{color:var(--fg);font-weight:600}
-.prod-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.stack-line{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:18px;line-height:2.2}
-.stack-line b{color:var(--fg);font-weight:500}
-.prod-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:24px}
-.prod-link{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--fg);transition:color .2s ease;
-}
-.prod-link::after{content:"→";transition:transform .2s ease}
-.prod-link:hover{color:var(--signal)}
-.prod-link:hover::after{transform:translateX(4px)}
-.prod-link--sig{color:var(--signal)}
+/* "Next" — the internship card */
+.next{padding:clamp(36px,5vw,72px)}
+.next-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,72px);align-items:end}
+.next h2{font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:15ch;margin:24px 0 26px}
+.next p{color:var(--mut);max-width:50ch}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
+.facts dt{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.facts dd{text-align:right;color:var(--fg)}
+.next-art{width:150px;height:110px;margin:0 0 22px auto}
+.next-art canvas{width:100%;height:100%;display:block}
 
-/* card mini charts — instrument readouts */
-.mini{margin-top:26px;border:1px solid var(--line-soft);background:var(--bg);padding:14px 14px 10px;flex:1;display:flex;flex-direction:column;min-height:150px}
-.mini-canvas{position:relative;flex:1;min-height:96px}
-/* Card minis are real screenshots of the artifact each card's headline claim comes
-   from — the precision@k panel, the ablation chart, the delivery/rating panel, a live
-   frame from the viewer. Captured by tools/capture-cards.mjs, not hand-drawn.
-   Retail and NBA ship light and dark variants because their dashboards theme; Olist
-   has no theme switch and Cosmos is dark by construction, so those are single-variant
-   and simply sit on the card background. The dark shots have to drive Dash.applyTheme
-   rather than rely on prefers-color-scheme — a flip rebuilds the charts against a
-   separate validated palette, so a headless dark context alone still yields a light
-   chart. */
-.mini-shot{overflow:hidden;border:1px solid var(--line-soft);background:var(--bg2);display:flex;
-  flex:1;width:100%;min-height:130px}
-/* contain, not cover. These are charts: the whole curve IS the content, so cropping one
-   is not a framing choice, it is a different claim. Captures are now the whole panel —
-   heading, method line, plot and takeaway — at roughly 1.6:1, because the bare plot
-   read as unlabelled dots at card size: the NBA mini had no title and no axis name, so
-   a glance could not tell what the six points measured. The panel carries its own
-   caption, which is what makes it legible in a 450px well. */
-.mini-shot .shot{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
-[data-theme="light"] .shot--dark{display:none}
-[data-theme="dark"] .shot--light{display:none}
-.mini-note{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-top:10px}
-.mini-note em{color:var(--signal);font-style:normal}
-.art--hero{width:100%;aspect-ratio:1190/933;height:auto}
-@media(max-width:920px){.art--hero{aspect-ratio:1190/933;height:auto}}
+/* Build cards */
+.build{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:clamp(20px,2.4vw,32px);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;min-width:0;position:relative}
+.ink.card{border-color:rgba(240,239,235,.08)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
+.glyph{width:132px;height:84px;flex:none;margin:-6px 0 0 -4px}
+.glyph canvas{width:100%;height:100%;display:block}
+.status{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--mut);white-space:nowrap}
+.status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-right:7px;vertical-align:1px}
+.card h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:6px}
+.role{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);margin-bottom:18px;letter-spacing:.02em}
+.card p:not([class]){color:var(--mut);font-size:16px}
+.card p:not([class]) + p:not([class]){margin-top:12px}
+.card p strong{color:var(--fg);font-weight:500}
+.stack{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);margin-top:22px;line-height:1.9}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px}
+.shot{margin-top:28px;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);background:var(--card2)}
+.shot img{width:100%;height:auto}
+.c-wide{grid-column:span 12;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.c-wide .shot{margin-top:0}
+.c-7{grid-column:span 7}
+.c-5{grid-column:span 5}
+.c-6{grid-column:span 6}
+.grow{flex:1}
 
-/* ============ TOOLKIT ============ */
-.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.kit--skills{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
-/* PF parity: dome band 250px @44px offset; #about trims its bottom padding so
-   the page doesn't end on a tall empty gap. */
-.art--eclipse{width:100%;max-width:1040px;height:250px;margin:32px auto 0;display:block;animation:eclipse-pulse 5.5s ease-in-out infinite}
-#about{padding-bottom:48px}
-@keyframes eclipse-pulse{0%,100%{opacity:.82}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.art--eclipse{animation:none}}
-.kitcol{border-top:1px solid var(--line);padding-top:26px}
-.kitcol h3{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin-bottom:18px}
-.kitcol ul{list-style:none}
-.kitcol li{font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:2.15;color:var(--mut)}
-.kitcol li b{color:var(--fg);font-weight:500}
+/* Stat block */
+.stat{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+.stat-row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.big{font-size:clamp(2.8rem,5vw,4.4rem);font-weight:500;letter-spacing:-.045em;line-height:1}
+.vs{font-size:clamp(1.3rem,2vw,1.7rem);color:var(--dim);letter-spacing:-.02em}
+.stat-cap{color:var(--mut);font-size:15px;margin:12px 0 10px;max-width:48ch}
+.stat + .stat{margin-top:22px}
 
-/* ============ ABOUT ============ */
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
-.about-copy p{color:var(--mut);margin-bottom:20px}
-.about-copy p strong{color:var(--fg);font-weight:600}
-.ledger{
-  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--mut);border:1px solid var(--line-soft);padding:13px 16px;margin-top:30px;
-  display:flex;gap:22px;flex-wrap:wrap;
-}
-.ledger b{color:var(--fg);font-weight:500}
-.edu{border:1px solid var(--line);background:var(--card);padding:30px}
-.edu .prod-idx{margin-bottom:20px}
-.edu h3{font-size:22px;margin-bottom:6px}
-.edu .conc{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:16px}
-.edu .meta{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:2.1;color:var(--mut)}
-.edu .meta b{color:var(--fg);font-weight:500}
-.edu hr{border:none;border-top:1px solid var(--line-soft);margin:22px 0}
-.contact-links{display:flex;flex-direction:column;gap:10px}
-.contact-links a{
-  font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--fg);opacity:.82;
-  transition:color .2s ease,opacity .2s ease;
-}
-.contact-links a:hover{color:var(--signal);opacity:1}
-@media(max-width:920px){.about-grid{grid-template-columns:1fr;gap:40px}}
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk{border-top:1px solid var(--line);padding-top:24px}
+.sk h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.sk .note{color:var(--dim);font-size:14px;margin-bottom:18px}
+.sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-family:"JetBrains Mono",monospace;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--fg)}
 
-@media(max-width:700px){.obs{height:220px}.obs-label--tr,.obs-label--bl{display:none}}
+/* About */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:start}
+.about-copy p{color:var(--mut);font-size:18px;line-height:1.7}
+.about-copy p + p{margin-top:20px}
+.about-copy strong{color:var(--fg);font-weight:500}
+.edu dl{margin-top:20px}
+.edu .facts dd{max-width:60%}
+.course{margin-top:22px;color:var(--mut);font-size:14.5px;line-height:1.75}
+.course b{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 
-/* ============ FOOTER ============ */
-.footer{border-top:1px solid var(--line-soft);padding:44px 0}
-.foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.foot-in,.foot-links a{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.foot-links{display:flex;gap:26px}
-.foot-links a:hover{color:var(--signal)}
+/* Contact */
+.contact{padding:clamp(40px,6vw,88px);margin-bottom:28px}
+.contact h2{font-size:clamp(2.6rem,6.4vw,5.6rem);margin:24px 0 34px}
+.contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.mail{font-size:clamp(1.25rem,2.4vw,1.9rem);letter-spacing:-.02em;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .2s ease}
+.mail:hover{border-color:var(--fg)}
+.contact .links{margin-top:0}
 
-/* ============ RESPONSIVE ============ */
-@media(max-width:920px){
-  .prod--hero{grid-template-columns:1fr}
-  .prod-grid{grid-template-columns:1fr}
-  .kit{grid-template-columns:1fr 1fr}
+footer{padding:28px 0 44px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:420px;width:100%;margin:10px auto 30px}
+  .next-grid,.about,.c-wide{grid-template-columns:1fr}
+  .c-7,.c-5,.c-6{grid-column:span 12}
+  .skills{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr}
   .nav-links{display:none}
-  section{padding:90px 0}
+  .next-art{display:none}
 }
-@media(max-width:480px){
+@media(max-width:560px){
   body{font-size:16px}
-  .hero-in{padding-top:120px}
-  .prod{padding:24px}
-  .kit{grid-template-columns:1fr}
-  .nav-in{gap:14px;padding:0 16px}
-  .nav .btn{white-space:nowrap;padding:9px 13px;font-size:12.5px}
-  .brand{font-size:14px}
+  .wrap,.nav-in{padding:0 18px}
+  .nav-in{gap:12px}
+  .brand .nm{display:none}
+  .hero{padding-top:118px}
+  .hero-sub{font-size:17px}
+  section{padding-top:96px}
+  .strip{margin-top:80px}
+  .strip-in{flex-direction:column;align-items:flex-start;gap:14px}
+  .tools span{padding:0 12px;font-size:12px}
+  .facts div{flex-direction:column;gap:2px}
+  .facts dd{text-align:left}
+  .edu .facts dd{max-width:none}
 }
-
-/* ============ REDUCED MOTION ============ */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
-  .chip .pulse{animation:none}
   *{transition-duration:.01ms!important}
 }
-.chip .pulse{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav">
+<nav class="nav" id="nav">
   <div class="nav-in">
-    <a href="#top" class="brand"><span class="mk">SD</span>Siddharth Deepak</a>
+    <a href="#top" class="brand" aria-label="Siddharth Deepak, back to top"><span class="mk">SD</span><span class="nm">Siddharth Deepak</span></a>
     <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#stack">Stack</a>
+      <a href="#next">Internship</a>
+      <a href="#building">Building</a>
+      <a href="#analysis">Analysis</a>
       <a href="#about">About</a>
     </div>
     <div class="nav-right">
-      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <button class="theme-btn" id="themeToggle" aria-label="Switch between light and dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a href="Siddharth_Deepak_Resume.pdf" target="_blank" class="btn btn--primary">Résumé ↗</a>
+      <a href="Siddharth_Deepak_Resume.pdf" target="_blank" rel="noopener" class="btn btn--solid">Résumé</a>
     </div>
   </div>
 </nav>
 
-<section class="hero" id="top">
-  <canvas class="hero-canvas" id="terrain" aria-hidden="true"></canvas>
+<main id="main">
 
-  <div class="rail rail--l" aria-hidden="true">
-    Senior<br>
-    <b>B.S. Business Analytics &amp; AI</b><br>
-    UT Dallas · Jindal School<br>
-    <hr>
-    Class of <b>Dec 2027</b><br>
-    Leander, TX
-  </div>
-  <div class="rail rail--r" aria-hidden="true">
-    Portfolio<br>
-    <b>5 projects</b> · all live<br>
-    <hr>
-    <span class="sig">BizFalcon AI</span><br>
-    founded &amp; shipped solo
-  </div>
-
-  <div class="wrap hero-in">
-    <span class="chip hero-chip rv">Open to internships · analytics, data &amp; software</span>
-    <h1 class="rv d1">From raw data to <span class="ser sig">shipped product</span>.</h1>
-    <p class="hero-sub rv d2" data-dock>Senior in Business Analytics &amp; AI at UT Dallas, focused on <strong>data and business-analyst work</strong>. I turn raw data into decisions — <strong>SQL</strong>, statistics, and <strong>ML on real datasets</strong>, each project below ending in a quantified business call. Along the way I founded and shipped <strong>BizFalcon AI</strong> solo — a live analytics SaaS where I build <strong>agentic AI that recommends the next move and waits for approval</strong>.</p>
-    <div class="hero-ctas rv d3">
-      <a href="#projects" class="btn btn--primary">View my projects →</a>
-      <a href="Siddharth_Deepak_Resume.pdf" target="_blank" class="btn btn--ghost">Résumé ↗</a>
-      <a href="https://github.com/siddeepak2023" target="_blank" class="btn btn--ghost">GitHub</a>
-      <a href="https://www.linkedin.com/in/siddharthdeepak/" target="_blank" class="btn btn--ghost">LinkedIn</a>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label rv"><span class="dot" aria-hidden="true"></span><span data-scramble>UT Dallas · Business Analytics &amp; AI · Dec 2027</span></p>
+      <h1 class="rv">I study business analytics. <span class="t2">I learn it by <span class="ser">building</span>.</span></h1>
+      <p class="hero-sub rv">I'm Siddharth (Sid) Deepak, a senior at UT Dallas. This summer I join <strong>The Home Depot</strong> in Atlanta as a <strong>Supply Chain Analytics intern</strong>. Outside class I've started a small software company, built the product side of a safety wearable with three teammates, and worked through public datasets in SQL, Python and Tableau.</p>
+      <div class="ctas rv">
+        <a href="#building" class="btn btn--solid">See my work <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="Siddharth_Deepak_Resume.pdf" target="_blank" rel="noopener" class="btn btn--line">Résumé</a>
+        <a href="https://www.linkedin.com/in/siddharthdeepak/" target="_blank" rel="noopener" class="btn btn--line">LinkedIn</a>
+        <a href="https://github.com/siddeepak2023" target="_blank" rel="noopener" class="btn btn--line">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-art rv">
+      <div class="art-frame">
+        <canvas data-ascii="initials" data-animate="1" aria-hidden="true"></canvas>
+        <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+        <div class="art-cap"><span class="src">fig. 00 — initials</span><span class="src" id="charCount">ramp&nbsp;&nbsp;.:-=+*#%@</span></div>
+      </div>
     </div>
   </div>
-</section>
 
-<section id="projects" class="dotbg">
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span class="label">Tools I use</span>
+      <div class="tools">
+        <span>SQL</span><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Tableau</span><span>Excel</span><span>TypeScript</span><span>React</span><span>Firebase</span><span>Git</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 · Internship -->
+<section id="next">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Selected work</p>
-      <h2>SQL, statistics, ML — and a shipped AI SaaS.</h2>
-      <p>Every project runs on real data and ends in a decision: revenue at risk, a lift, a segment to target, a forecast to act on.</p>
+    <div class="ink next rv">
+      <div class="next-grid">
+        <div>
+          <p class="label"><span class="n">01</span> · <span data-scramble>Next</span></p>
+          <h2>Summer 2027 <span class="t2">at The Home Depot.</span></h2>
+          <p>I'll spend eleven weeks in Atlanta on the supply chain analytics team. Until then I'm in class at UT Dallas and getting ready with a supply-chain project of my own, <a class="lnk" href="#promise">Promise Tracker</a>.</p>
+        </div>
+        <div>
+        <div class="next-art" aria-hidden="true"><canvas data-ascii="crates"></canvas></div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Supply Chain Analytics Intern</dd></div>
+          <div><dt>Company</dt><dd>The Home Depot</dd></div>
+          <div><dt>Where</dt><dd>Atlanta, GA · on site</dd></div>
+          <div><dt>When</dt><dd>May 17 – Jul 31, 2027</dd></div>
+        </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Building -->
+<section id="building">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label rv"><span class="n">02</span> · <span data-scramble>What I'm building</span></p>
+        <h2 class="rv">Things I've built <span class="t2">outside of class.</span></h2>
+      </div>
+      <p class="rv">One company, one team product, one supply-chain tool. Each is real software that other people can open and use.</p>
     </div>
 
-    <div class="prod-grid">
+    <div class="build">
 
-      <article class="prod prod--hero rv">
+      <article class="card c-wide rv">
         <div>
-          <div class="prod-idx"><span>01 · Founder &amp; analytics lead</span><span class="sig">Live</span></div>
+          <div class="card-top">
+            <div class="glyph"><canvas data-ascii="bars" aria-hidden="true"></canvas></div>
+            <span class="status"><i aria-hidden="true"></i>Live</span>
+          </div>
           <h3>BizFalcon AI</h3>
-          <p>A SaaS company I founded and built solo, end to end: <strong>React + TypeScript frontends</strong>, a <strong>Firebase backend</strong> (Auth, Firestore, Cloud Functions), <strong>Stripe billing</strong>, CI, and production deploys. Two paid products sit on one engine: <strong>ProfitFalcon</strong> for e-commerce unit economics, and <strong>ClientFalcon</strong> for the agencies running other people’s accounts. A fourth, <strong>Fledge</strong>, does the same for creator analytics. Underneath all of them, <strong>BizFalcon Analyst</strong> is the shared engine and the free way in — it writes and runs Python on your full dataset in the browser, every number computed rather than estimated, with the formula behind each figure one click away. On top sits an <strong>agentic layer</strong>: deterministic AI playbooks that watch business data, recommend the exact next move with projected $ impact, wait for human approval, then score every decision against what actually happened in a ledger. <strong>The direction</strong> — turn hours of manual analysis into reviewed, one-click actions, cutting the analyst bottleneck for teams too lean to hire one.</p>
-          <div class="prod-chips">
-            <span class="chip chip--sig">Founded &amp; shipped solo</span>
-            <span class="chip">Agentic playbooks · human-approved</span>
-            <span class="chip">Decision→outcome ledger</span>
-            <span class="chip">3,600+ tests · CI</span>
-          </div>
-          <p class="stack-line"><b>React</b> · <b>TypeScript</b> · <b>Firebase</b> · <b>Pyodide</b> · <b>OpenAI / Anthropic / Gemini</b> · <b>Stripe</b></p>
-          <div class="prod-links">
-            <a href="https://bizfalconai.com" target="_blank" class="prod-link prod-link--sig">Company site</a>
-            <a href="https://talon.bizfalconai.com" target="_blank" class="prod-link">BizFalcon Analyst</a>
-            <a href="https://profit.bizfalconai.com" target="_blank" class="prod-link">ProfitFalcon</a>
-            <a href="https://client.bizfalconai.com" target="_blank" class="prod-link">ClientFalcon</a>
-            <a href="https://fledge.bizfalconai.com" target="_blank" class="prod-link">Fledge</a>
+          <p class="role">Founder · May 2026 – present</p>
+          <p>Software for small online stores and the marketing agencies that run their ads. You upload the sales and ad exports you already have, and it shows where profit is going: which products, discounts and ads cost more than they bring in.</p>
+          <p>There are two products: <strong>ClientFalcon</strong> for agencies and <strong>ProfitFalcon</strong> for stores. I designed and built both myself, including the front end, back end, billing and the analysis code that runs on each customer's file. It's live and still early.</p>
+          <p class="stack">React · TypeScript · Firebase · Python (Pyodide) · Stripe · LLM APIs</p>
+          <div class="links">
+            <a href="https://bizfalconai.com" target="_blank" rel="noopener" class="lnk">bizfalconai.com <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="https://bizfalconai.com/clientfalcon" target="_blank" rel="noopener" class="lnk lnk--mut">ClientFalcon</a>
+            <a href="https://bizfalconai.com/profitfalcon" target="_blank" rel="noopener" class="lnk lnk--mut">ProfitFalcon</a>
           </div>
         </div>
-        <div class="frame"><i></i><i></i><i></i><i></i>
-          <canvas class="art art--hero" data-art="image" data-src="falcon-bird-white.png" aria-hidden="true"></canvas>
-        </div>
+        <div class="shot"><img src="cards/bizfalcon.jpg" width="1440" height="900" alt="The BizFalcon AI homepage: the headline 'Stop reporting revenue. Start finding profit.' next to a falcon drawn in dots." loading="lazy" decoding="async"></div>
       </article>
 
-      <article class="prod prod--hero rv">
-        <div>
-          <div class="prod-idx"><span>02 · Business analyst &amp; full-stack engineer</span><span class="sig">Pre-launch</span></div>
-          <h3>Beside by BioBand</h3>
-          <p>A safety band for adults 70+, built by a <strong>four-person pre-launch team</strong>: an electrical engineer, a biomedical engineer, a product manager, and me on business analysis, UX and software. I led the market research: alert-service and smartwatch pricing, drop-off data (<strong>64% of users take theirs off to shower</strong>), a demand survey and a <strong>four-tier refundable-deposit price test</strong>. I designed and built the landing site and the family app end to end as <strong>sole engineer</strong>: wearer-controlled sharing, one-button check-ins and passwordless pairing, running on sample data until hardware exists. I also wrote the band spec and prototyped its fall and worn-or-not detection logic for the hardware team.</p>
-          <div class="prod-chips">
-            <span class="chip chip--sig">Team of four · pre-launch</span>
-            <span class="chip">Market research · price test</span>
-            <span class="chip">Sole engineer</span>
-            <span class="chip">Wearer-controlled sharing</span>
-          </div>
-          <p class="stack-line"><b>Next.js</b> · <b>TypeScript</b> · <b>Firebase</b> · <b>Vercel</b></p>
-          <div class="prod-links">
-            <a href="https://besideband.vercel.app" target="_blank" class="prod-link prod-link--sig">Live site</a>
-          </div>
+      <article class="card ink c-7 rv" id="promise">
+        <div class="card-top">
+          <div class="glyph"><canvas data-ascii="clock" aria-hidden="true"></canvas></div>
+          <span class="status">Dec 2026 · personal project</span>
         </div>
-        <div class="frame"><i></i><i></i><i></i><i></i>
-          <img class="shot-hero" src="cards/beside.jpg" alt="Beside landing page: a concept render of the band next to the headline 'Independence, with someone always close.'" loading="lazy" decoding="async">
+        <h3>Promise Tracker</h3>
+        <p class="role">Supply-chain analytics · Python</p>
+        <p>Predicts which purchase orders will arrive late, then plans which suppliers to follow up with first under a daily message limit. It also writes the follow-up drafts, which wait for a person to approve them.</p>
+        <p>I tested it the way it would be used: on past snapshots, scoring only orders that hadn't arrived yet.</p>
+        <div class="stat">
+          <div class="stat-row"><span class="big">14.9%</span><span class="vs">vs 2.0%</span></div>
+          <p class="stat-cap">Share of late order value in the model's top-10 list, compared with following up on whatever is due soonest.</p>
+          <p class="src">Walk-forward backtest · 23 monthly snapshots · USAID Supply Chain Management System shipment data</p>
         </div>
+        <div class="stat">
+          <div class="stat-row"><span class="big">86%</span><span class="vs">vs 14.5%</span></div>
+          <p class="stat-cap">Late order value followed up before its due date when orders are grouped into one message per supplier, compared with one message per order. Grouping mattered more than the model.</p>
+          <p class="src">Same backtest · same data · 2 messages a day</p>
+        </div>
+        <p class="stack">Python · scikit-learn · SHAP · OR-Tools · SQL · Tableau</p>
+        <p class="src" style="margin-top:12px">Code is private for now. Happy to walk through it.</p>
       </article>
 
-      <article class="prod rv">
-        <div class="prod-idx"><span>03 · Customer analytics</span><span>Segmentation</span></div>
+      <article class="card c-5 rv">
+        <div class="card-top">
+          <div class="glyph"><canvas data-ascii="ring" aria-hidden="true"></canvas></div>
+          <span class="status">Pre-launch</span>
+        </div>
+        <h3>Beside by BioBand</h3>
+        <p class="role">Business analyst &amp; engineer · Oct 2026 – present</p>
+        <p>A safety band for adults over 70, built by a team of four: an electrical engineer, a biomedical engineer, a product manager, and me.</p>
+        <p>I did the market research (competitor pricing, a demand survey, a price test) and built the website and family app on my own. I also wrote the band spec and prototyped the fall-detection logic for the hardware team.</p>
+        <p class="stack">Next.js · TypeScript · Firebase · Vercel</p>
+        <div class="links"><a href="https://besideband.vercel.app" target="_blank" rel="noopener" class="lnk">besideband.vercel.app <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="grow"></div>
+        <div class="shot"><img src="cards/beside.jpg" alt="The Beside website: a render of the band next to the headline 'Independence, with someone always close.'" loading="lazy" decoding="async"></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Analysis -->
+<section id="analysis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label rv"><span class="n">03</span> · <span data-scramble>Analysis</span></p>
+        <h2 class="rv">Public data, <span class="t2">checked against a simple baseline.</span></h2>
+      </div>
+      <p class="rv">Each project starts from a real dataset and ends with something a business could do. Every number links back to its live dashboard and code.</p>
+    </div>
+
+    <div class="build">
+
+      <article class="card c-6 rv">
+        <div class="card-top">
+          <div class="glyph"><canvas data-ascii="segments" aria-hidden="true"></canvas></div>
+          <span class="status">Customer analytics</span>
+        </div>
         <h3>Retail Customer Intelligence</h3>
-        <p>Customer analytics on <strong>802,712 real transactions</strong> (41 countries, £17.45M). K-means RFM segmentation into 4 tiers; a churn model scored <strong>out-of-sample</strong> at <strong>0.796 ROC-AUC against a 55.3% base rate</strong>. The retention call list is sized with a <strong>precision@k curve</strong> — top 100 are 90% real churners — and a cost model that shows capacity, not contact cost, is the binding constraint. Apriori rules lift 24×.</p>
-        <div class="mini">
-          <div class="mini-canvas mini-shot"><img class="shot shot--light" src="cards/retail-light.png" alt="Precision@k curve from the retail churn dashboard: precision falls from 90% at the top 100 contacts toward the 55.3% base rate as the list grows." loading="lazy" decoding="async"><img class="shot shot--dark" src="cards/retail-dark.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
-          <p class="mini-note">Precision@k on 1,047 held-out customers · <em>top 100 are 90% churners</em></p>
+        <p>Grouped customers by how recently, often and how much they buy, then predicted who would stop buying. The useful output is a short call list for a retention team.</p>
+        <div class="stat">
+          <div class="stat-row"><span class="big">90%</span><span class="vs">of the top 100</span></div>
+          <p class="stat-cap">Customers the model ranked most likely to leave who really did. The model scored 0.796 ROC-AUC on 1,047 held-out customers, against a 55.3% base rate.</p>
+          <p class="src">802,712 transactions · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">UCI Online Retail II</a></p>
         </div>
-        <p class="stack-line"><b>Python</b> · <b>Scikit-learn</b> · <b>Pandas</b> · <b>RFM</b></p>
-        <div class="prod-links">
-          <a href="retail_dashboard.html" target="_blank" class="prod-link prod-link--sig">Live dashboard</a>
-          <a href="https://github.com/siddeepak2023/siddeepak2023.github.io/tree/main/retail-customer-intelligence" target="_blank" class="prod-link">GitHub</a>
+        <div class="grow"></div>
+        <div class="shot"><img class="th-light" src="cards/retail-light.png" alt="Precision at k from the retail dashboard: 90% of the top 100 contacts are real churners, falling toward the 55.3% base rate as the list grows." loading="lazy" decoding="async"><img class="th-dark" src="cards/retail-dark.png" alt="" loading="lazy" decoding="async"></div>
+        <p class="stack">Python · pandas · scikit-learn · K-means · Apriori</p>
+        <div class="links">
+          <a href="retail_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://github.com/siddeepak2023/siddeepak2023.github.io/tree/main/retail-customer-intelligence" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
         </div>
       </article>
 
-      <article class="prod rv d1">
-        <div class="prod-idx"><span>04 · SQL</span><span>Business intelligence</span></div>
+      <article class="card c-6 rv">
+        <div class="card-top">
+          <div class="glyph"><canvas data-ascii="star" aria-hidden="true"></canvas></div>
+          <span class="status">SQL · BI</span>
+        </div>
         <h3>Olist E-Commerce Analysis</h3>
-        <p>End-to-end BI on <strong>96,478 real Brazilian e-commerce orders</strong> — 9 source tables joined into a star-schema flat table, then analysed in SQLite with CTEs and window functions. Health &amp; Beauty leads at R$1.4M of R$15.4M; at <strong>order grain</strong>, deliveries past 21 days average <strong>3.01★ against 4.41★</strong> for sub-7-day ones. A logistic regression controlling for state, category and freight puts a one-week delivery slip at <strong>1.78× the odds of a ≤3-star review</strong> (OR 1.085/day, CI 1.083–1.088, n=95,824) — the adjusted effect is <em>stronger</em> than the raw one, so confounders were masking it. Published as a live Tableau dashboard.</p>
-        <div class="mini">
-          <div class="mini-canvas mini-shot"><img class="shot" src="cards/olist-light.png" alt="Delivery speed versus customer rating from the Olist dashboard, at order grain: 4.41 stars for deliveries under 7 days falling to 3.01 stars beyond 21 days." loading="lazy" decoding="async"></div>
-          <p class="mini-note">Delivery speed vs rating, order grain · <em>4.41★ → 3.01★</em></p>
+        <p>Joined nine tables of Brazilian e-commerce orders in SQL and asked what drives bad reviews. Late delivery does, and it holds up after controlling for state, product category and freight cost.</p>
+        <div class="stat">
+          <div class="stat-row"><span class="big">1.78×</span><span class="vs">odds</span></div>
+          <p class="stat-cap">Odds of a review of 3 stars or lower when delivery slips one week (logistic regression, n = 95,824). Orders over 21 days averaged 3.01★, against 4.41★ for orders under 7 days.</p>
+          <p class="src">96,478 orders · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist public dataset, Kaggle</a></p>
         </div>
-        <p class="stack-line"><b>SQL</b> · <b>Python</b> · <b>Tableau</b> · <b>Pandas</b> · <b>Excel</b></p>
-        <div class="prod-links">
-          <a href="olist_dashboard.html" target="_blank" class="prod-link prod-link--sig">Live dashboard</a>
-          <a href="https://public.tableau.com/views/OlistE-CommercePerformanceAnalysis2016-2018/OlistE-CommercePerformanceAnalysis20162018" target="_blank" class="prod-link">Tableau</a>
-          <a href="https://github.com/siddeepak2023/Olist-E-Commerce-Analysis-SQL" target="_blank" class="prod-link">GitHub</a>
+        <div class="grow"></div>
+        <div class="shot"><img src="cards/olist-light.png" alt="Delivery time against average rating from the Olist dashboard: 4.41 stars under 7 days, falling to 3.01 stars past 21 days." loading="lazy" decoding="async"></div>
+        <p class="stack">SQL (CTEs, window functions) · Python · Tableau · Excel</p>
+        <div class="links">
+          <a href="olist_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://public.tableau.com/views/OlistE-CommercePerformanceAnalysis2016-2018/OlistE-CommercePerformanceAnalysis20162018" target="_blank" rel="noopener" class="lnk lnk--mut">Tableau</a>
+          <a href="https://github.com/siddeepak2023/Olist-E-Commerce-Analysis-SQL" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
         </div>
       </article>
 
-      <article class="prod rv d1">
-        <div class="prod-idx"><span>05 · Predictive ML</span><span>Calibrated</span></div>
+      <article class="card c-6 rv">
+        <div class="card-top">
+          <div class="glyph"><canvas data-ascii="ball" aria-hidden="true"></canvas></div>
+          <span class="status">Prediction</span>
+        </div>
         <h3>NBA Game Outcome Model</h3>
-        <p>A model trained on <strong>10,624 real games</strong> across nine seasons, then tested on a season it had never seen: <strong>66.4% accuracy against 54.4% for always picking the home team</strong>. It only ever trains on earlier games to predict later ones, so no future information leaks in, and the output is tuned so a stated ‘70% chance’ happens about 70% of the time. Then I checked whether the features earned their place: <strong>one team-strength rating nearly matches all 71 on its own</strong>, and the difference is smaller than the model’s own run-to-run variation — so the extra 70 improve the honesty of the probabilities, not the picks. A further test on the following season, 1,230 games chosen after every design decision was already made, held up and reached the same conclusion. Games from the 2020 bubble are down-weighted, because home advantage measurably collapsed that year.</p>
-        <div class="mini">
-          <div class="mini-canvas mini-shot"><img class="shot shot--light" src="cards/nba-light.png" alt="Chart from the NBA dashboard comparing how well each feature set ranks games: always picking the home team sits at the bottom, a single team-strength rating alone reaches almost the full score, and all 71 features add very little on top of it." loading="lazy" decoding="async"><img class="shot shot--dark" src="cards/nba-dark.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
-          <p class="mini-note">Holdout AUC by feature set · <em>Elo alone 0.7098 vs 0.7250</em></p>
+        <p>Predicted game winners and tested on a full season the model never saw. The most useful finding: a single team-strength rating does nearly all the work, so most of my other 70 features weren't earning their place.</p>
+        <div class="stat">
+          <div class="stat-row"><span class="big">66.4%</span><span class="vs">vs 54.4%</span></div>
+          <p class="stat-cap">Accuracy on the held-out 2024-25 season (1,230 games), compared with always picking the home team.</p>
+          <p class="src">10,624 games, nine seasons · public NBA stats via nba_api</p>
         </div>
-        <p class="stack-line"><b>Python</b> · <b>HistGradientBoosting</b> · <b>Optuna</b> · <b>SQLite</b></p>
-        <div class="prod-links">
-          <a href="nba_dashboard.html" target="_blank" class="prod-link prod-link--sig">Live dashboard</a>
-          <a href="https://github.com/siddeepak2023/nba-intelligence" target="_blank" class="prod-link">GitHub</a>
+        <div class="grow"></div>
+        <div class="shot"><img class="th-light" src="cards/nba-light.png" alt="Holdout AUC by feature set from the NBA dashboard: one team-strength rating alone nearly matches all 71 features." loading="lazy" decoding="async"><img class="th-dark" src="cards/nba-dark.png" alt="" loading="lazy" decoding="async"></div>
+        <p class="stack">Python · gradient boosting · Optuna · SQLite</p>
+        <div class="links">
+          <a href="nba_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://github.com/siddeepak2023/nba-intelligence" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
         </div>
       </article>
 
-      <article class="prod rv">
-        <div class="prod-idx"><span>06 · Data viz</span><span>WebGL</span></div>
-        <h3>Cosmos Deep Field</h3>
-        <p>An interactive 3D map where <strong>every point is a real object someone measured</strong> — <strong>10,202,358</strong> in the catalogue: <strong>6,786,069</strong> Gaia DR3 stars, <strong>2,656,968</strong> SDSS and 2MRS galaxies, <strong>752,910</strong> SDSS quasars and <strong>6,411</strong> NASA exoplanet host stars, plus the cosmic web as <strong>260,178 filament segments</strong> (Tempel et al. 2014). Nothing is generated or decorative. Five sky-survey APIs feed a Python pipeline; Astropy turns parallax or redshift into 3D positions. Each point is quantized to <strong>8 bytes</strong> and streamed through an <strong>octree LOD</strong> drawing about <strong>1.8M per frame</strong>. Layers sit on their own shells, so distances <em>between</em> them are presentational. The public build streams <strong>4,616,289</strong> of those points — the full 6.79M Gaia tier is a 54&nbsp;MB file that is not committed, so the viewer ships a 1.2M-star tier in its place. Fly it with WASD.</p>
-        <div class="mini">
-          <div class="mini-canvas mini-shot"><img class="shot" src="cards/cosmos-dark.jpg" alt="Live render from the Cosmos Deep Field viewer: Gaia stars and quasars around a bright core with the blue filaments of the SDSS cosmic web threading through them." loading="lazy" decoding="async"></div>
-          <p class="mini-note">6,786,069 stars · 2,656,968 galaxies · 752,910 quasars · 6,411 exo hosts · <em>+260,178 filament segments</em> · 10,202,358 measured · <em>4,616,289 served</em></p>
+      <article class="card ink c-6 rv">
+        <div class="card-top">
+          <div class="glyph"><canvas data-ascii="spiral" aria-hidden="true"></canvas></div>
+          <span class="status">Data visualization</span>
         </div>
-        <p class="stack-line"><b>Python</b> · <b>Astropy</b> · <b>Three.js</b> · <b>Pandas</b></p>
-        <div class="prod-links">
-          <a href="cosmos/" target="_blank" class="prod-link prod-link--sig">Live demo</a>
-          <a href="https://github.com/siddeepak2023/universe-data-visualization-dashboard" target="_blank" class="prod-link">GitHub</a>
+        <h3>Cosmos Deep Field</h3>
+        <p>An interactive 3D map of stars, galaxies and quasars, where every point is a real measured object. A Python pipeline pulls from public sky surveys and turns each measurement into a 3D position. The browser loads only what's on screen, so it stays smooth.</p>
+        <div class="stat">
+          <div class="stat-row"><span class="big">4.6M</span><span class="vs">objects</span></div>
+          <p class="stat-cap">Measured objects streamed to the browser (4,616,289). Fly through with WASD.</p>
+          <p class="src">Gaia DR3 · SDSS DR17 · 2MRS · NASA Exoplanet Archive</p>
+        </div>
+        <div class="grow"></div>
+        <div class="shot"><img src="cards/cosmos-dark.jpg" alt="A frame from the Cosmos viewer: stars and quasars around a bright core, crossed by blue filaments of the cosmic web." loading="lazy" decoding="async"></div>
+        <p class="stack">Python · Astropy · Three.js · WebGL</p>
+        <div class="links">
+          <a href="cosmos/" target="_blank" rel="noopener" class="lnk">Open it <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://github.com/siddeepak2023/universe-data-visualization-dashboard" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
         </div>
       </article>
 
@@ -515,139 +509,273 @@ section{padding:130px 0;border-top:1px solid var(--line-soft);position:relative}
   </div>
 </section>
 
+<!-- 04 · Skills -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-row">
-      <div class="sec-head rv">
-        <p class="eyebrow">Skills</p>
-        <h2>SQL, statistics, and applied ML.</h2>
+    <div class="sec-head">
+      <div>
+        <p class="label rv"><span class="n">04</span> · <span data-scramble>Skills</span></p>
+        <h2 class="rv">What I use, <span class="t2">and how well.</span></h2>
       </div>
-      <canvas class="art art--oort rv d1" data-art="oort" aria-hidden="true"></canvas>
     </div>
-    <div class="kit kit--skills">
-      <div class="kitcol rv">
-        <h3>Data &amp; SQL</h3>
-        <ul><li><b>SQL</b> — joins · CTEs · window fns</li><li>Data cleaning</li><li>Excel</li></ul>
+    <div class="skills">
+      <div class="sk rv">
+        <h3>Use the most</h3>
+        <p class="note">In nearly every project above.</p>
+        <ul><li>SQL</li><li>Python</li><li>pandas</li><li>Excel</li><li>Git</li><li>Tableau</li></ul>
       </div>
-      <div class="kitcol rv d1">
-        <h3>Statistics &amp; Experimentation</h3>
-        <ul><li><b>Hypothesis testing</b></li><li>A/B testing</li><li>Regression</li><li>Cohort analysis</li></ul>
+      <div class="sk rv">
+        <h3>Have shipped with</h3>
+        <p class="note">Used in at least one finished project.</p>
+        <ul><li>scikit-learn</li><li>SHAP</li><li>OR-Tools</li><li>SQLite</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Firebase</li><li>LLM APIs</li></ul>
       </div>
-      <div class="kitcol rv d2">
-        <h3>Machine Learning</h3>
-        <ul><li>Classification</li><li>Churn / segmentation</li><li>Model evaluation</li></ul>
-      </div>
-      <div class="kitcol rv d1">
-        <h3>Visualization</h3>
-        <ul><li><b>Tableau</b></li><li>Chart.js</li><li>Power BI <em>(familiar)</em></li></ul>
-      </div>
-      <div class="kitcol rv d2">
-        <h3>Engineering</h3>
-        <ul><li><b>Python</b> / pandas</li><li>React / TypeScript</li><li>Firebase</li><li>LLM integration</li></ul>
+      <div class="sk rv">
+        <h3>From coursework</h3>
+        <p class="note">Used in class, not yet in my own work.</p>
+        <ul><li>R</li><li>SAS</li><li>Java</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-row">
-      <div class="sec-head rv">
-        <p class="eyebrow">Stack</p>
-        <h2>The tools behind the work.</h2>
-      </div>
-      <canvas class="art art--inline rv d1" data-art="ghostchart" aria-hidden="true"></canvas>
-    </div>
-    <div class="kit">
-      <div class="kitcol rv">
-        <h3>Languages</h3>
-        <ul><li><b>Python</b></li><li><b>SQL</b></li><li>TypeScript</li><li>HTML / JS</li><li>Familiar with R</li></ul>
-      </div>
-      <div class="kitcol rv d1">
-        <h3>Libraries</h3>
-        <!-- A library stays only if a retained project imports it in its own code; three
-             were removed on that test in commit 34eb29e, which names them. Do not re-add
-             from memory — re-run the grep. -->
-        <ul><li><b>Pandas</b> · NumPy</li><li><b>Scikit-learn</b></li><li>statsmodels</li><li>HistGBM · Optuna</li><li>Chart.js</li></ul>
-      </div>
-      <div class="kitcol rv d2">
-        <h3>Tools &amp; AI</h3>
-        <ul><li><b>Tableau</b> · Power BI <em>(familiar)</em></li><li>Excel · Git</li><li>Firebase</li><li>OpenAI · Anthropic · Gemini</li><li>Pyodide</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
+<!-- 05 · About -->
 <section id="about">
   <div class="wrap">
-    <div class="sec-row">
-      <div class="sec-head rv">
-        <p class="eyebrow">About</p>
-        <h2>Analytics that connects to the business, not just the numbers.</h2>
+    <div class="sec-head">
+      <div>
+        <p class="label rv"><span class="n">05</span> · <span data-scramble>About</span></p>
+        <h2 class="rv">A bit more <span class="t2">about me.</span></h2>
       </div>
-      <canvas class="art art--bust rv d1" data-art="bust" aria-hidden="true"></canvas>
     </div>
-    <div class="about-grid">
+    <div class="about">
       <div class="about-copy rv">
-        <p>Senior at UT Dallas building end-to-end data products — from SQL (joins, CTEs, window functions) and cleaning raw datasets to deploying interactive dashboards and <strong>shipping full-stack AI products to production</strong> — with a focus on measurable business impact.</p>
-        <p>My concentration in <strong>Marketing &amp; AI</strong> suits roles where the analysis has to connect to customer behavior and strategy. I'm especially interested in <strong>applied AI for analytics</strong> — turning manual reporting into reviewed, one-click workflows. Based in Leander, TX; seeking data or business analytics internships for summer 2027.</p>
-        <div class="ledger"><span><b>5</b> live projects</span><span><b>1M+</b> rows analysed</span><span><b>400+</b> automated tests</span><span><b>1</b> shipped company</span></div>
+        <p>I'm from Leander, Texas, and I study <strong>Business Analytics &amp; AI</strong> at UT Dallas, with a concentration in marketing and AI. I like the part of analytics where a number turns into a decision someone actually makes.</p>
+        <p>Most of what I know I learned by building. When a class covered churn, I modeled it on real transactions. When I wanted to know why small stores lose money, I built software to find out. Not every result was the one I hoped for. The biggest lesson from my NBA model was that most of my features didn't matter, and I'd rather report that than hide it.</p>
+        <p>Before any of this, I spent four summers as a <strong>YMCA camp counselor</strong>, leading groups of 15 to 25 kids and training new counselors.</p>
       </div>
-      <div class="edu rv d1">
-        <div class="prod-idx"><span>Education</span><span class="sig">Dec 2027</span></div>
-        <h3>B.S. Business Analytics &amp; AI</h3>
-        <p class="conc">Concentration · Marketing &amp; AI</p>
-        <p class="meta"><b>University of Texas at Dallas</b><br>Naveen Jindal School of Management<br>Anticipated December 2027</p>
-        <hr>
-        <div class="prod-idx"><span>Contact</span></div>
-        <div class="contact-links">
-          <a href="mailto:sid.deepak2023@gmail.com">sid.deepak2023@gmail.com</a>
-          <a href="https://www.linkedin.com/in/siddharthdeepak/" target="_blank">linkedin.com/in/siddharth-deepak</a>
-          <a href="https://github.com/siddeepak2023" target="_blank">github.com/siddeepak2023</a>
+      <div class="card edu rv">
+        <p class="label">Education</p>
+        <dl class="facts">
+          <div><dt>Degree</dt><dd>B.S. Business Analytics &amp; AI</dd></div>
+          <div><dt>Focus</dt><dd>Marketing &amp; AI</dd></div>
+          <div><dt>School</dt><dd>UT Dallas, Jindal School of Management</dd></div>
+          <div><dt>Graduating</dt><dd>December 2027</dd></div>
+          <div><dt>Also</dt><dd>AI in Business Club · Google Ads certified</dd></div>
+        </dl>
+        <p class="course"><b>Relevant coursework</b>Data Science for Business Applications, Database Analytics, Marketing Analytics, Business Analytics, Foundations of Business Intelligence, Quantitative Business Analysis, Supply Chain &amp; Operations Management, AI in Business</p>
+        <p class="course"><b>Spring 2027</b>Data Visualization, Digital Prospecting, AI-Driven Content Creation &amp; Campaign Management</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="wrap">
+    <div class="ink contact rv">
+      <p class="label"><span data-scramble>Contact</span></p>
+      <h2>Get in touch. <span class="t2">Email is fastest.</span></h2>
+      <div class="contact-row">
+        <a class="mail" href="mailto:sid.deepak2023@gmail.com">sid.deepak2023@gmail.com</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/siddharthdeepak/" target="_blank" rel="noopener" class="lnk">LinkedIn</a>
+          <a href="https://github.com/siddeepak2023" target="_blank" rel="noopener" class="lnk">GitHub</a>
+          <a href="Siddharth_Deepak_Resume.pdf" target="_blank" rel="noopener" class="lnk">Résumé</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <canvas class="art art--dome art--eclipse rv" data-art="eclipse" aria-hidden="true"></canvas>
-</div>
+</main>
 
-<footer class="footer">
-  <div class="wrap foot-in">
-    <span>© 2026 Siddharth Deepak</span>
-    <div class="foot-links">
-      <a href="https://github.com/siddeepak2023" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/siddharthdeepak/" target="_blank">LinkedIn</a>
-      <a href="mailto:sid.deepak2023@gmail.com">Email</a>
-      <a href="Siddharth_Deepak_Resume.pdf" target="_blank">Résumé</a>
-    </div>
+<footer>
+  <div class="wrap foot">
+    <span class="src">© 2026 Siddharth Deepak</span>
+    <span class="src">Leander, TX · Richardson, TX</span>
   </div>
 </footer>
 
-<script src="dusk-art.js"></script>
 <script>
 (function(){
 "use strict";
-var root = document.documentElement;
+var root=document.documentElement;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var RAMP=" .:-=+*#%@";
 
-/* ---------- THEME (sd-theme key; engine repaints via DUSK.sync) ---------- */
-document.getElementById("themeToggle").addEventListener("click", function(){
-  var dark = root.getAttribute("data-theme") === "dark";
-  root.setAttribute("data-theme", dark ? "light" : "dark");
-  try { localStorage.setItem("sd-theme", dark ? "light" : "dark"); } catch(e){}
-  if (window.DUSK && DUSK.sync) DUSK.sync();
+/* ── Theme ── */
+document.getElementById("themeToggle").addEventListener("click",function(){
+  var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  root.setAttribute("data-theme",next);
+  try{localStorage.setItem("sd-theme",next);}catch(e){}
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",next==="dark"?"#0A0A0B":"#EBEBE8");
+  redrawAll();
 });
+if(root.getAttribute("data-theme")==="light")document.querySelector('meta[name="theme-color"]').setAttribute("content","#EBEBE8");
 
-/* The card minis are real screenshots now (cards/*.png|jpg), captured from the
-   dashboards and the viewer themselves, so Chart.js and the hand-fed arrays that
-   used to redraw them are gone. Chart.js still ships inside the dashboards. */
+/* Light/dark chart screenshots */
+var themeImgCss=document.createElement("style");
+themeImgCss.textContent='[data-theme="light"] .th-dark,[data-theme="dark"] .th-light{display:none}';
+document.head.appendChild(themeImgCss);
 
-/* reveal safety: engine's IO reveals on scroll; anything missed shows after 2.5s */
-setTimeout(function(){
-  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("on"); });
-}, 2500);
+/* ── Nav hairline on scroll ── */
+var nav=document.getElementById("nav");
+function onScroll(){nav.classList.toggle("scrolled",window.scrollY>8);}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ── ASCII renderer ──
+   Each glyph is drawn white-on-black into a small offscreen canvas, one pixel per
+   character cell. Pixel brightness picks a character from RAMP; the result is drawn
+   in the page's monospace font. Placeholder until the shared ASCII spec lands. */
+var SHAPES={
+  initials:function(g,w,h,t){
+    // floor light rising from the foot, like the ink cards
+    g.save();g.translate(w*.5,h*1.02);g.scale(1,.32);
+    var fl=g.createRadialGradient(0,0,0,0,0,w*.62);
+    fl.addColorStop(0,"rgba(255,255,255,.42)");fl.addColorStop(.55,"rgba(255,255,255,.14)");fl.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=fl;g.beginPath();g.arc(0,0,w*.62,0,7);g.fill();g.restore();
+    // letters: lit from the top left, soft glow at the edges
+    g.textAlign="center";g.textBaseline="middle";
+    g.font="600 "+Math.round(h*.56)+"px 'Instrument Sans', sans-serif";
+    var lg=g.createLinearGradient(w*.15,h*.2,w*.85,h*.75);
+    lg.addColorStop(0,"#fff");lg.addColorStop(.55,"rgba(255,255,255,.72)");lg.addColorStop(1,"rgba(255,255,255,.42)");
+    g.shadowColor="rgba(255,255,255,.55)";g.shadowBlur=Math.max(2,w*.025);
+    g.fillStyle=lg;g.fillText("SD",w*.5,h*.46);
+    g.shadowBlur=0;
+  },
+  bars:function(g,w,h){
+    var n=5,bw=w/(n*1.6),gap=bw*.6,x=(w-(n*bw+(n-1)*gap))/2,hs=[.3,.5,.42,.68,.86];
+    for(var i=0;i<n;i++){var bh=h*.8*hs[i];var gr=g.createLinearGradient(0,h*.9-bh,0,h*.9);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.35)");g.fillStyle=gr;g.fillRect(x+i*(bw+gap),h*.9-bh,bw,bh);}
+  },
+  clock:function(g,w,h){
+    var cx=w/2,cy=h/2,r=Math.min(w,h)*.4;
+    g.strokeStyle="#fff";g.lineWidth=r*.16;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+    g.lineWidth=r*.14;g.lineCap="round";g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-r*.62);g.moveTo(cx,cy);g.lineTo(cx+r*.45,cy+r*.18);g.stroke();
+  },
+  ring:function(g,w,h){
+    g.strokeStyle="#fff";g.lineWidth=h*.14;g.beginPath();g.ellipse(w/2,h/2,w*.36,h*.24,0,0,7);g.stroke();
+    g.fillStyle="#fff";g.fillRect(w*.42,h*.2,w*.16,h*.16);
+  },
+  crates:function(g,w,h){
+    var s=w*.3;g.lineWidth=w*.035;
+    [[.18,.58],[.52,.58],[.35,.26]].forEach(function(p,i){
+      g.fillStyle="rgba(255,255,255,"+(.35+i*.2)+")";g.fillRect(w*p[0],h*p[1],s,s);
+      g.strokeStyle="#fff";g.strokeRect(w*p[0],h*p[1],s,s);
+      g.beginPath();g.moveTo(w*p[0],h*p[1]);g.lineTo(w*p[0]+s,h*p[1]+s);g.stroke();
+    });
+  },
+  segments:function(g,w,h){
+    var cx=w/2,cy=h/2,r=Math.min(w,h)*.42,a=-1.57,parts=[.4,.27,.2,.13],al=[1,.75,.5,.3];
+    g.lineWidth=r*.42;
+    parts.forEach(function(p,i){g.strokeStyle="rgba(255,255,255,"+al[i]+")";g.beginPath();g.arc(cx,cy,r*.78,a+.05,a+p*6.283-.05);g.stroke();a+=p*6.283;});
+  },
+  star:function(g,w,h){
+    var cx=w/2,cy=h*.53,R=Math.min(w,h)*.46,r=R*.45;g.beginPath();
+    for(var i=0;i<10;i++){var ang=-1.5708+i*Math.PI/5,rr=i%2?r:R;g.lineTo(cx+rr*Math.cos(ang),cy+rr*Math.sin(ang));}
+    g.closePath();var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.45)");g.fillStyle=gr;g.fill();
+  },
+  ball:function(g,w,h){
+    var cx=w/2,cy=h/2,r=Math.min(w,h)*.42;
+    var gr=g.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.35)");
+    g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();
+    g.strokeStyle="#000";g.lineWidth=r*.1;g.beginPath();g.moveTo(cx-r,cy);g.lineTo(cx+r,cy);g.moveTo(cx,cy-r);g.lineTo(cx,cy+r);g.stroke();
+    g.beginPath();g.arc(cx-r*1.15,cy,r*.85,-.9,.9);g.stroke();g.beginPath();g.arc(cx+r*1.15,cy,r*.85,2.24,4.04);g.stroke();
+  },
+  spiral:function(g,w,h){
+    var cx=w/2,cy=h/2,R=Math.min(w,h)*.47;
+    var gr=g.createRadialGradient(cx,cy,0,cx,cy,R*.3);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.fillStyle="#fff";
+    for(var arm=0;arm<2;arm++)for(var i=0;i<140;i++){var t=i/140,ang=arm*Math.PI+t*5.2,rr=R*t;g.globalAlpha=1-t*.6;g.fillRect(cx+rr*Math.cos(ang)-1,cy+rr*Math.sin(ang)*.62-1,2.2,2.2);}
+    g.globalAlpha=1;
+  }
+};
+
+var arts=[];
+function setupArt(cv){
+  var kind=cv.getAttribute("data-ascii"),draw=SHAPES[kind];if(!draw)return;
+  var a={cv:cv,draw:draw,anim:cv.getAttribute("data-animate")==="1"&&!reduce,visible:true,lum:null,cols:0,rows:0};
+  arts.push(a);size(a);
+}
+function size(a){
+  var r=a.cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  if(!r.width)return;
+  a.W=r.width;a.H=r.height;a.cv.width=Math.round(r.width*dpr);a.cv.height=Math.round(r.height*dpr);a.dpr=dpr;
+  // cell size: ~9px in the hero, ~5px in small glyphs
+  var cell=a.W>200?Math.max(7,Math.round(a.W/62)):7;
+  a.cw=cell*.62;a.ch=cell;a.cols=Math.floor(a.W/a.cw);a.rows=Math.floor(a.H/a.ch);
+  var off=document.createElement("canvas");off.width=a.cols;off.height=a.rows;
+  var g=off.getContext("2d",{willReadFrequently:true});g.fillStyle="#000";g.fillRect(0,0,a.cols,a.rows);
+  // draw at the cell grid's aspect (cells are taller than wide)
+  g.save();g.scale(1,a.cw/a.ch);a.draw(g,a.cols,a.rows*a.ch/a.cw,0);g.restore();
+  var d=g.getImageData(0,0,a.cols,a.rows).data,lum=new Float32Array(a.cols*a.rows);
+  for(var i=0;i<lum.length;i++){
+    var v=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255,x=i%a.cols,y=(i/a.cols)|0;
+    // ordered-dither style texture so solid areas still read as several characters
+    if(v>.3)v*=.82+.18*(.5+.5*Math.sin((x*.9+y*1.7)));
+    lum[i]=v;
+  }
+  a.lum=lum;paint(a,0);
+}
+function paint(a,t){
+  var c=a.cv.getContext("2d"),col=getComputedStyle(a.cv).getPropertyValue("--ascii").trim()||"240,239,235";
+  c.setTransform(a.dpr,0,0,a.dpr,0,0);c.clearRect(0,0,a.W,a.H);
+  c.font="500 "+a.ch*.92+"px 'JetBrains Mono', monospace";c.textBaseline="top";
+  var n=RAMP.length-1,sweep=a.anim?((t/5200)%1.6)-.3:-9;
+  for(var y=0;y<a.rows;y++)for(var x=0;x<a.cols;x++){
+    var v=a.lum[y*a.cols+x];
+    if(a.anim){
+      // a soft diagonal band of light passes across every few seconds, plus faint grain
+      var p=(x/a.cols+y/a.rows)/2,b=Math.max(0,1-Math.abs(p-sweep)*7);
+      v=Math.min(1,v+(v>.04?b*.35:b*.06)+(Math.sin(x*12.9898+y*78.233+Math.floor(t/180))*43758.5453%1)*.04);
+    }
+    if(v<.06)continue;
+    var ch=RAMP[Math.min(n,Math.round(v*n))];if(ch===" ")continue;
+    c.fillStyle="rgba("+col+","+(.35+v*.65).toFixed(2)+")";
+    c.fillText(ch,x*a.cw,y*a.ch);
+  }
+}
+function redrawAll(){arts.forEach(function(a){if(a.lum)paint(a,performance.now());});}
+
+function boot(){
+  document.querySelectorAll("canvas[data-ascii]").forEach(setupArt);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){arts.forEach(function(a){if(a.cv===e.target)a.visible=e.isIntersecting;});});});
+  arts.forEach(function(a){io.observe(a.cv);});
+  var last=0;
+  function loop(ts){
+    if(ts-last>66){last=ts;arts.forEach(function(a){if(a.anim&&a.visible&&!document.hidden)paint(a,ts);});}
+    requestAnimationFrame(loop);
+  }
+  if(arts.some(function(a){return a.anim;}))requestAnimationFrame(loop);
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){arts.forEach(size);},150);});
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot);else window.addEventListener("load",boot);
+
+/* ── Scramble-in for labels; final text kept for screen readers ── */
+function scramble(el){
+  if(el.dataset.done)return;el.dataset.done="1";
+  var final=el.textContent;if(reduce)return;
+  el.setAttribute("aria-label",final);
+  var start=performance.now(),dur=650;
+  (function step(now){
+    var k=Math.min(1,(now-start)/dur),out="";
+    for(var i=0;i<final.length;i++){
+      var c=final[i];
+      out+=(c===" "||i/final.length<k)?c:RAMP[1+Math.floor(Math.random()*(RAMP.length-1))];
+    }
+    el.textContent=out;
+    if(k<1)requestAnimationFrame(step);else{el.textContent=final;el.removeAttribute("aria-label");}
+  })(start);
+}
+
+/* ── Reveal on scroll ── */
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;e.target.classList.add("on");
+  e.target.querySelectorAll("[data-scramble]").forEach(scramble);
+  if(e.target.hasAttribute("data-scramble"))scramble(e.target);
+  rio.unobserve(e.target);
+});},{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(function(el){rio.observe(el);});
+setTimeout(function(){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("on");});},2500);
 })();
 </script>
 </body>
