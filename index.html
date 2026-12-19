@@ -27,7 +27,6 @@
   --fg:#F0EFEB; --mut:#B3B2AD; --dim:#7E7D79;
   --line:rgba(240,239,235,.13); --line-soft:rgba(240,239,235,.07);
   --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
-  --ascii:240,239,235;
   color-scheme:dark;
 }
 [data-theme="light"]{
@@ -35,7 +34,6 @@
   --fg:#121213; --mut:#4A4A47; --dim:#76766F;
   --line:rgba(18,18,19,.14); --line-soft:rgba(18,18,19,.08);
   --btn-bg:#121213; --btn-fg:#F4F4F2;
-  --ascii:18,18,19;
   color-scheme:light;
 }
 /* Ink cards stay dark in both themes. */
@@ -44,7 +42,6 @@
   --line:rgba(240,239,235,.14); --line-soft:rgba(240,239,235,.08);
   --card:#17171A; --card2:#1C1C1F;
   --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
-  --ascii:240,239,235;
   color:var(--fg);
   background-color:#0E0E10;
   background-image:
@@ -118,7 +115,8 @@ h1 .t2,h2 .t2{color:var(--dim);display:block}
 .hero-sub strong{color:var(--fg);font-weight:500}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .art-frame{position:relative;aspect-ratio:1/1;width:100%}
-.art-frame canvas{width:100%;height:100%;display:block}
+.art-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas[data-ascii]{color:var(--fg);font-family:"JetBrains Mono",ui-monospace,monospace}
 .tick{position:absolute;width:14px;height:14px;border:0 solid var(--dim)}
 .tick:nth-of-type(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
 .tick:nth-of-type(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
@@ -150,16 +148,18 @@ section{padding:130px 0 0}
 .facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
 .facts dt{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:3px}
 .facts dd{text-align:right;color:var(--fg)}
-.next-art{width:150px;height:110px;margin:0 0 22px auto}
-.next-art canvas{width:100%;height:100%;display:block}
+.next-art{width:190px;height:130px;margin:0 0 22px auto}
+.next-art{position:relative}
+.next-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* Build cards */
 .build{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .card{background:var(--card);border:1px solid var(--line-soft);border-radius:clamp(20px,2.4vw,32px);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;min-width:0;position:relative}
 .ink.card{border-color:rgba(240,239,235,.08)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
-.glyph{width:132px;height:84px;flex:none;margin:-6px 0 0 -4px}
-.glyph canvas{width:100%;height:100%;display:block}
+.glyph{width:160px;height:96px;flex:none;margin:-6px 0 0 -4px}
+.glyph{position:relative}
+.glyph canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .status{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--mut);white-space:nowrap}
 .status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-right:7px;vertical-align:1px}
 .card h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:6px}
@@ -293,7 +293,7 @@ footer{padding:28px 0 44px}
       <div class="art-frame">
         <canvas data-ascii="initials" data-animate="1" aria-hidden="true"></canvas>
         <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
-        <div class="art-cap"><span class="src">fig. 00 — initials</span><span class="src" id="charCount">ramp&nbsp;&nbsp;.:-=+*#%@</span></div>
+        <div class="art-cap"><span class="src">fig. 00 — initials</span><span class="src">ramp&nbsp;&nbsp;.,:;-=+*x#%@</span></div>
       </div>
     </div>
   </div>
@@ -601,7 +601,6 @@ footer{padding:28px 0 44px}
 "use strict";
 var root=document.documentElement;
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-var RAMP=" .:-=+*#%@";
 
 /* ── Theme ── */
 document.getElementById("themeToggle").addEventListener("click",function(){
@@ -624,28 +623,36 @@ function onScroll(){nav.classList.toggle("scrolled",window.scrollY>8);}
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* ── ASCII renderer ──
-   Each glyph is drawn white-on-black into a small offscreen canvas, one pixel per
-   character cell. Pixel brightness picks a character from RAMP; the result is drawn
-   in the page's monospace font. Placeholder until the shared ASCII spec lands. */
+   Same spec as the BizFalcon hub (AsciiArt.tsx, 2026-12-18): each piece is a brightness
+   field drawn as monospaced characters picked by tone, in the element's own ink colour.
+   Cell width = box width / cols, cell height = width / 0.6. Sources here are shapes drawn
+   at box size, area-averaged down to cols × rows, read as luminance. On scroll-in every
+   cell scrambles through the ramp and settles (1.4 s, once); near the pointer characters
+   thicken and fade back. Once settled nothing animates. Reduced motion: finished at once. */
+var RAMP=" .,:;-=+*x#%@",ASPECT=.6;
+function hash(x,y){var s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);}
+function noise(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,sx=xf*xf*(3-2*xf),sy=yf*yf*(3-2*yf),
+  a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;}
+function fbm(x,y){var s=0,amp=.5,f=1;for(var i=0;i<4;i++){s+=amp*noise(x*f,y*f);f*=2;amp*=.5;}return s;}
+function clamp01(x){return x<0?0:x>1?1:x;}
+
+/* Shapes, drawn white on black at the box's own pixel size. */
 var SHAPES={
-  initials:function(g,w,h,t){
-    // floor light rising from the foot, like the ink cards
-    g.save();g.translate(w*.5,h*1.02);g.scale(1,.32);
-    var fl=g.createRadialGradient(0,0,0,0,0,w*.62);
-    fl.addColorStop(0,"rgba(255,255,255,.42)");fl.addColorStop(.55,"rgba(255,255,255,.14)");fl.addColorStop(1,"rgba(255,255,255,0)");
-    g.fillStyle=fl;g.beginPath();g.arc(0,0,w*.62,0,7);g.fill();g.restore();
-    // letters: lit from the top left, soft glow at the edges
+  initials:function(g,w,h){
+    g.save();g.translate(w*.5,h*1.02);g.scale(1,.3);
+    var fl=g.createRadialGradient(0,0,0,0,0,w*.6);
+    fl.addColorStop(0,"rgba(255,255,255,.4)");fl.addColorStop(.55,"rgba(255,255,255,.12)");fl.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=fl;g.beginPath();g.arc(0,0,w*.6,0,7);g.fill();g.restore();
     g.textAlign="center";g.textBaseline="middle";
     g.font="600 "+Math.round(h*.56)+"px 'Instrument Sans', sans-serif";
     var lg=g.createLinearGradient(w*.15,h*.2,w*.85,h*.75);
-    lg.addColorStop(0,"#fff");lg.addColorStop(.55,"rgba(255,255,255,.72)");lg.addColorStop(1,"rgba(255,255,255,.42)");
-    g.shadowColor="rgba(255,255,255,.55)";g.shadowBlur=Math.max(2,w*.025);
-    g.fillStyle=lg;g.fillText("SD",w*.5,h*.46);
-    g.shadowBlur=0;
+    lg.addColorStop(0,"#fff");lg.addColorStop(.55,"rgba(255,255,255,.74)");lg.addColorStop(1,"rgba(255,255,255,.46)");
+    g.shadowColor="rgba(255,255,255,.5)";g.shadowBlur=Math.max(2,w*.02);
+    g.fillStyle=lg;g.fillText("SD",w*.5,h*.46);g.shadowBlur=0;
   },
   bars:function(g,w,h){
     var n=5,bw=w/(n*1.6),gap=bw*.6,x=(w-(n*bw+(n-1)*gap))/2,hs=[.3,.5,.42,.68,.86];
-    for(var i=0;i<n;i++){var bh=h*.8*hs[i];var gr=g.createLinearGradient(0,h*.9-bh,0,h*.9);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.35)");g.fillStyle=gr;g.fillRect(x+i*(bw+gap),h*.9-bh,bw,bh);}
+    for(var i=0;i<n;i++){var bh=h*.8*hs[i],gr=g.createLinearGradient(0,h*.9-bh,0,h*.9);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.3)");g.fillStyle=gr;g.fillRect(x+i*(bw+gap),h*.9-bh,bw,bh);}
   },
   clock:function(g,w,h){
     var cx=w/2,cy=h/2,r=Math.min(w,h)*.4;
@@ -653,16 +660,14 @@ var SHAPES={
     g.lineWidth=r*.14;g.lineCap="round";g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-r*.62);g.moveTo(cx,cy);g.lineTo(cx+r*.45,cy+r*.18);g.stroke();
   },
   ring:function(g,w,h){
-    g.strokeStyle="#fff";g.lineWidth=h*.14;g.beginPath();g.ellipse(w/2,h/2,w*.36,h*.24,0,0,7);g.stroke();
-    g.fillStyle="#fff";g.fillRect(w*.42,h*.2,w*.16,h*.16);
+    g.strokeStyle="#fff";g.lineWidth=h*.14;g.beginPath();g.ellipse(w/2,h/2,w*.36,h*.26,0,0,7);g.stroke();
+    g.fillStyle="#fff";g.fillRect(w*.42,h*.18,w*.16,h*.16);
   },
   crates:function(g,w,h){
-    var s=w*.3;g.lineWidth=w*.035;
-    [[.18,.58],[.52,.58],[.35,.26]].forEach(function(p,i){
-      g.fillStyle="rgba(255,255,255,"+(.35+i*.2)+")";g.fillRect(w*p[0],h*p[1],s,s);
-      g.strokeStyle="#fff";g.strokeRect(w*p[0],h*p[1],s,s);
-      g.beginPath();g.moveTo(w*p[0],h*p[1]);g.lineTo(w*p[0]+s,h*p[1]+s);g.stroke();
-    });
+    var s=Math.min(w,h)*.42,ox=(w-s*2.1)/2,oy=(h-s*2)/2;g.lineWidth=Math.max(1.5,s*.07);
+    [[0,1],[1.1,1],[.55,0]].forEach(function(p,i){var x=ox+p[0]*s,y=oy+p[1]*s;
+      g.fillStyle="rgba(255,255,255,"+(.3+i*.2)+")";g.fillRect(x,y,s,s);
+      g.strokeStyle="#fff";g.strokeRect(x,y,s,s);g.beginPath();g.moveTo(x,y);g.lineTo(x+s,y+s);g.stroke();});
   },
   segments:function(g,w,h){
     var cx=w/2,cy=h/2,r=Math.min(w,h)*.42,a=-1.57,parts=[.4,.27,.2,.13],al=[1,.75,.5,.3];
@@ -672,82 +677,87 @@ var SHAPES={
   star:function(g,w,h){
     var cx=w/2,cy=h*.53,R=Math.min(w,h)*.46,r=R*.45;g.beginPath();
     for(var i=0;i<10;i++){var ang=-1.5708+i*Math.PI/5,rr=i%2?r:R;g.lineTo(cx+rr*Math.cos(ang),cy+rr*Math.sin(ang));}
-    g.closePath();var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.45)");g.fillStyle=gr;g.fill();
+    g.closePath();var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.4)");g.fillStyle=gr;g.fill();
   },
   ball:function(g,w,h){
     var cx=w/2,cy=h/2,r=Math.min(w,h)*.42;
-    var gr=g.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.35)");
+    var gr=g.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.3)");
     g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();
     g.strokeStyle="#000";g.lineWidth=r*.1;g.beginPath();g.moveTo(cx-r,cy);g.lineTo(cx+r,cy);g.moveTo(cx,cy-r);g.lineTo(cx,cy+r);g.stroke();
     g.beginPath();g.arc(cx-r*1.15,cy,r*.85,-.9,.9);g.stroke();g.beginPath();g.arc(cx+r*1.15,cy,r*.85,2.24,4.04);g.stroke();
   },
   spiral:function(g,w,h){
     var cx=w/2,cy=h/2,R=Math.min(w,h)*.47;
-    var gr=g.createRadialGradient(cx,cy,0,cx,cy,R*.3);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,h);
-    g.fillStyle="#fff";
-    for(var arm=0;arm<2;arm++)for(var i=0;i<140;i++){var t=i/140,ang=arm*Math.PI+t*5.2,rr=R*t;g.globalAlpha=1-t*.6;g.fillRect(cx+rr*Math.cos(ang)-1,cy+rr*Math.sin(ang)*.62-1,2.2,2.2);}
+    var gr=g.createRadialGradient(cx,cy,0,cx,cy,R*.32);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.fillStyle="#fff";var d=Math.max(1.5,R*.035);
+    for(var arm=0;arm<2;arm++)for(var i=0;i<160;i++){var t=i/160,ang=arm*Math.PI+t*5.2,rr=R*t;g.globalAlpha=1-t*.6;g.fillRect(cx+rr*Math.cos(ang)-d/2,cy+rr*Math.sin(ang)*.62-d/2,d,d);}
     g.globalAlpha=1;
   }
 };
 
-var arts=[];
-function setupArt(cv){
-  var kind=cv.getAttribute("data-ascii"),draw=SHAPES[kind];if(!draw)return;
-  var a={cv:cv,draw:draw,anim:cv.getAttribute("data-animate")==="1"&&!reduce,visible:true,lum:null,cols:0,rows:0};
-  arts.push(a);size(a);
-}
-function size(a){
-  var r=a.cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
-  if(!r.width)return;
-  a.W=r.width;a.H=r.height;a.cv.width=Math.round(r.width*dpr);a.cv.height=Math.round(r.height*dpr);a.dpr=dpr;
-  // cell size: ~9px in the hero, ~5px in small glyphs
-  var cell=a.W>200?Math.max(7,Math.round(a.W/62)):7;
-  a.cw=cell*.62;a.ch=cell;a.cols=Math.floor(a.W/a.cw);a.rows=Math.floor(a.H/a.ch);
-  var off=document.createElement("canvas");off.width=a.cols;off.height=a.rows;
-  var g=off.getContext("2d",{willReadFrequently:true});g.fillStyle="#000";g.fillRect(0,0,a.cols,a.rows);
-  // draw at the cell grid's aspect (cells are taller than wide)
-  g.save();g.scale(1,a.cw/a.ch);a.draw(g,a.cols,a.rows*a.ch/a.cw,0);g.restore();
-  var d=g.getImageData(0,0,a.cols,a.rows).data,lum=new Float32Array(a.cols*a.rows);
-  for(var i=0;i<lum.length;i++){
-    var v=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255,x=i%a.cols,y=(i/a.cols)|0;
-    // ordered-dither style texture so solid areas still read as several characters
-    if(v>.3)v*=.82+.18*(.5+.5*Math.sin((x*.9+y*1.7)));
-    lum[i]=v;
-  }
-  a.lum=lum;paint(a,0);
-}
-function paint(a,t){
-  var c=a.cv.getContext("2d"),col=getComputedStyle(a.cv).getPropertyValue("--ascii").trim()||"240,239,235";
-  c.setTransform(a.dpr,0,0,a.dpr,0,0);c.clearRect(0,0,a.W,a.H);
-  c.font="500 "+a.ch*.92+"px 'JetBrains Mono', monospace";c.textBaseline="top";
-  var n=RAMP.length-1,sweep=a.anim?((t/5200)%1.6)-.3:-9;
-  for(var y=0;y<a.rows;y++)for(var x=0;x<a.cols;x++){
-    var v=a.lum[y*a.cols+x];
-    if(a.anim){
-      // a soft diagonal band of light passes across every few seconds, plus faint grain
-      var p=(x/a.cols+y/a.rows)/2,b=Math.max(0,1-Math.abs(p-sweep)*7);
-      v=Math.min(1,v+(v>.04?b*.35:b*.06)+(Math.sin(x*12.9898+y*78.233+Math.floor(t/180))*43758.5453%1)*.04);
+var still=reduce;
+function AsciiPiece(cv){
+  var box=cv.parentElement,kind=cv.getAttribute("data-ascii"),draw=SHAPES[kind];if(!draw)return;
+  var g=cv.getContext("2d"),tone=new Float32Array(0),cols=0,rows=0,cw=0,ch=0;
+  var reveal=still?1:0,revealStart=0,px=-1e4,py=-1e4,heat=0,raf=0,ready=false,seed=null;
+  function sample(){
+    var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return false;
+    // cols from data-cols, or one character per ~5.8px on big pieces, ~2.6px on small glyphs
+    cols=+cv.getAttribute("data-cols")||Math.max(24,Math.round(W/(W>240?5.8:2.6)));
+    cw=W/cols;ch=cw/ASPECT;rows=Math.max(1,Math.round(H/ch));
+    var big=document.createElement("canvas");big.width=Math.round(W*2);big.height=Math.round(H*2);
+    var bg=big.getContext("2d");bg.fillStyle="#000";bg.fillRect(0,0,big.width,big.height);bg.scale(2,2);draw(bg,W,H);
+    var sm=document.createElement("canvas");sm.width=cols;sm.height=rows;
+    var sg=sm.getContext("2d",{willReadFrequently:true});sg.imageSmoothingEnabled=true;sg.imageSmoothingQuality="high";
+    sg.drawImage(big,0,0,cols,rows);
+    var d=sg.getImageData(0,0,cols,rows).data;tone=new Float32Array(cols*rows);
+    for(var i=0;i<tone.length;i++){
+      var b=(.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2])/255;
+      if(kind==="initials"&&b>.3){var x=i%cols,y=(i/cols)|0;b=clamp01(b*(.72+.5*fbm(x*.09,y*.16)));}
+      tone[i]=b;
     }
-    if(v<.06)continue;
-    var ch=RAMP[Math.min(n,Math.round(v*n))];if(ch===" ")continue;
-    c.fillStyle="rgba("+col+","+(.35+v*.65).toFixed(2)+")";
-    c.fillText(ch,x*a.cw,y*a.ch);
+    seed=new Float32Array(cols*rows);for(var k=0;k<seed.length;k++)seed[k]=hash(k*.37,k*.71);
+    return true;
   }
-}
-function redrawAll(){arts.forEach(function(a){if(a.lum)paint(a,performance.now());});}
-
-function boot(){
-  document.querySelectorAll("canvas[data-ascii]").forEach(setupArt);
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){arts.forEach(function(a){if(a.cv===e.target)a.visible=e.isIntersecting;});});});
-  arts.forEach(function(a){io.observe(a.cv);});
-  var last=0;
-  function loop(ts){
-    if(ts-last>66){last=ts;arts.forEach(function(a){if(a.anim&&a.visible&&!document.hidden)paint(a,ts);});}
-    requestAnimationFrame(loop);
+  function size(){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(box.clientWidth*dpr);cv.height=Math.round(box.clientHeight*dpr);g.setTransform(dpr,0,0,dpr,0,0);
   }
-  if(arts.some(function(a){return a.anim;}))requestAnimationFrame(loop);
-  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){arts.forEach(size);},150);});
+  function paint(now){
+    if(!ready)return;
+    var st=getComputedStyle(cv),last=RAMP.length-1,t=now*.001;
+    g.clearRect(0,0,box.clientWidth,box.clientHeight);
+    g.fillStyle=st.color;g.font="500 "+(ch*.92)+"px "+st.fontFamily;g.textBaseline="top";
+    for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
+      var i=y*cols+x,b=tone[i];if(b<=.02)continue;
+      if(heat>0){var dd=Math.hypot(x*cw+cw/2-px,y*ch+ch/2-py)/(cw*9);if(dd<1)b=clamp01(b+(1-dd)*(1-dd)*.45*heat);}
+      var k=Math.round(b*last),s=seed[i];
+      if(reveal<1&&s>reveal){if(s-reveal>.25)continue;k=1+(((s*997+t*30)|0)%last);}
+      if(k<=0)continue;
+      g.globalAlpha=.35+.65*b;g.fillText(RAMP[k],x*cw,y*ch);
+    }
+    g.globalAlpha=1;
+  }
+  function loop(now){
+    raf=0;
+    if(reveal<1)reveal=Math.min(1,(now-revealStart)/1400);
+    heat=Math.max(0,heat-.03);paint(now);
+    if(reveal<1||heat>0)raf=requestAnimationFrame(loop);
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(loop);}
+  function rebuild(){size();if(sample()){ready=true;still||reveal>=1?paint(0):kick();}}
+  rebuild();
+  this.redraw=function(){if(ready)paint(0);};
+  var io=new IntersectionObserver(function(es){
+    if(!es.some(function(e){return e.isIntersecting;}))return;io.disconnect();
+    if(still)return;revealStart=performance.now();kick();
+  },{threshold:.25});io.observe(box);
+  if(window.ResizeObserver){var lastW=box.clientWidth;new ResizeObserver(function(){if(Math.abs(box.clientWidth-lastW)<1)return;lastW=box.clientWidth;rebuild();}).observe(box);}
+  if(!still)box.addEventListener("pointermove",function(e){var r=box.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;heat=1;kick();});
 }
+var pieces=[];
+function redrawAll(){pieces.forEach(function(p){p.redraw&&p.redraw();});}
+function boot(){document.querySelectorAll("canvas[data-ascii]").forEach(function(cv){pieces.push(new AsciiPiece(cv));});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot);else window.addEventListener("load",boot);
 
 /* ── Scramble-in for labels; final text kept for screen readers ── */
