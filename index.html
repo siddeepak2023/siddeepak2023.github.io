@@ -24,7 +24,7 @@
 /* ── Tokens. Matte mono: black/white/grey, colour only where it carries meaning. ── */
 :root,[data-theme="dark"]{
   --bg:#0A0A0B; --card:#121214; --card2:#17171A;
-  --accent:#4fd18b; --loss:#ef5a48;
+  --accent:#dcb878; --loss:#ef5a48;
   --fg:#F0EFEB; --mut:#B3B2AD; --dim:#7E7D79;
   --line:rgba(240,239,235,.13); --line-soft:rgba(240,239,235,.07);
   --btn-bg:#F0EFEB; --btn-fg:#0A0A0B;
@@ -32,7 +32,7 @@
 }
 [data-theme="light"]{
   --bg:#F7F7F5; --card:#FFFFFF; --card2:#F3F3F1;
-  --accent:#1f7a4d; --loss:#c4402f;
+  --accent:#86611c; --loss:#c4402f;
   --fg:#121213; --mut:#4A4A47; --dim:#76766F;
   --line:rgba(18,18,19,.14); --line-soft:rgba(18,18,19,.08);
   --btn-bg:#121213; --btn-fg:#F4F4F2;
@@ -763,7 +763,7 @@ function AsciiPiece(cv){
 }
 /* Hero: the initials glitch into place. The finished letters are drawn once to off-screen layers,
    then cut into horizontal slices. For about 1.5 s the slices jump sideways in held, stuttering
-   steps with cyan and magenta copies split off either side; one by one they lock, the whole mark
+   steps with gold and steel-blue copies split off either side; one by one they lock, the whole mark
    tears once more, and it snaps clean. The pointer tears the rows it passes over, a click replays
    it, and a short twitch runs every 8 s or so while the mark is on screen.
    Slices shift; the mark as a whole never flashes. Reduced motion: the finished initials, drawn once. */
@@ -804,7 +804,7 @@ function GlitchPiece(cv){
   }
   function layers(){
     var light=root.getAttribute("data-theme")==="light",ink=getComputedStyle(cv).color;
-    L={ink:layer(ink),s1:layer(ink,1.3),s2:layer(ink,5.9),c:light?"#0099b8":"#25e6f7",m:light?"#e0146a":"#ff2f8e",fg:ink};
+    L={ink:layer(ink),s1:layer(ink,1.3),s2:layer(ink,5.9),c:light?"#86611c":"#dcb878",m:light?"#54749c":"#8fa9c9",fg:ink};
     L.cy=layer(L.c);L.mg=layer(L.m);
   }
   function cut(img,s,dx,a){
