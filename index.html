@@ -761,25 +761,17 @@ function AsciiPiece(cv){
   if(window.ResizeObserver){var lastW=box.clientWidth;new ResizeObserver(function(){if(Math.abs(box.clientWidth-lastW)<1)return;lastW=box.clientWidth;rebuild();}).observe(box);}
   if(!still)box.addEventListener("pointermove",function(e){var r=box.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;heat=1;kick();});
 }
-/* Hero: BizFalcon's formation, in characters. The glyphs start as a calm wave across the
-   frame and ripple on their own for 0.9 s; then all of them travel together in straight lines
-   for 3 s on BizFalcon's curve (cubic-bezier(.42,0,.4,1): slow start, steady middle, soft
-   settle) and come to rest as the initials. Each glyph keeps its final character and brightness
-   the whole way, so nothing flickers. The pointer pushes glyphs aside and they spring back; a
-   click replays the formation. Nothing runs once everything is at rest.
-   Reduced motion: the finished initials, drawn once. */
-var WAVE_MS=900,FORM_MS=3000;
-function bezier(x1,y1,x2,y2){
-  var cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
-  function sx(t){return((ax*t+bx)*t+cx)*t;}function sy(t){return((ay*t+by)*t+cy)*t;}function dx(t){return(3*ax*t+2*bx)*t+cx;}
-  return function(x){if(x<=0)return 0;if(x>=1)return 1;var t=x;for(var i=0;i<8;i++){var e=sx(t)-x;if(Math.abs(e)<1e-6)return sy(t);var d=dx(t);if(Math.abs(d)<1e-6)break;t-=e/d;}
-    var lo=0,hi=1;t=x;for(var j=0;j<24;j++){var v=sx(t);if(Math.abs(v-x)<1e-6)break;if(x>v)lo=t;else hi=t;t=(lo+hi)/2;}return sy(t);};
-}
-var formEase=bezier(.42,0,.4,1);
-function FormPiece(cv){
+/* Hero: the initials glitch into place. The finished letters are drawn once to off-screen layers,
+   then cut into horizontal slices. For about 1.5 s the slices jump sideways in held, stuttering
+   steps with cyan and magenta copies split off either side; one by one they lock, the whole mark
+   tears once more, and it snaps clean. The pointer tears the rows it passes over, a click replays
+   it, and a short twitch runs every 8 s or so while the mark is on screen.
+   Slices shift; the mark as a whole never flashes. Reduced motion: the finished initials, drawn once. */
+var GLITCH_END=2050,HOLD=62;
+function GlitchPiece(cv){
   var box=cv.parentElement,draw=SHAPES[cv.getAttribute("data-ascii")];
-  var g=cv.getContext("2d"),parts=[],cols=0,rows=0,cw=0,ch=0,W=0,H=0,waveCols=0,waveRows=0;
-  var t0=0,forming=false,raf=0,px=-1e4,py=-1e4,pointer=false;
+  var g=cv.getContext("2d"),W=0,H=0,dpr=1,cols=0,rows=0,cw=0,ch=0,cells=[],slices=[],L=null;
+  var t0=0,mode="rest",raf=0,lastStep=-1,run=0,py=-1e4,heat=0,seen=false,idle=0;
   function sample(){
     W=box.clientWidth;H=box.clientHeight;if(!W||!H)return false;
     cols=Math.max(24,Math.round(W/5.8));cw=W/cols;ch=cw/ASPECT;rows=Math.max(1,Math.round(H/ch));
@@ -788,71 +780,91 @@ function FormPiece(cv){
     var sm=document.createElement("canvas");sm.width=cols;sm.height=rows;
     var sg=sm.getContext("2d",{willReadFrequently:true});sg.imageSmoothingEnabled=true;sg.imageSmoothingQuality="high";
     sg.drawImage(big,0,0,cols,rows);
-    var d=sg.getImageData(0,0,cols,rows).data,last=RAMP.length-1;parts=[];
+    var d=sg.getImageData(0,0,cols,rows).data,last=RAMP.length-1;cells=[];
     for(var i=0;i<cols*rows;i++){
       var b=(.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2])/255,x=i%cols,y=(i/cols)|0;
       if(b>.3)b=clamp01(b*(.72+.5*fbm(x*.09,y*.16)));
-      if(b<=.02)continue;var k=Math.round(b*last);if(k<=0)continue;
-      parts.push({tx:x*cw,ty:y*ch,a:.35+.65*b,k:k,wc:0,wr:0,ox:0,oy:0,vx:0,vy:0});
+      var k=Math.round(b*last);if(b<=.02||k<=0)continue;
+      cells.push({x:x*cw,y:y*ch,a:.35+.65*b,k:k});
     }
-    // Wave seats: glyphs keep their left-to-right order, so paths run side by side instead of crossing.
-    var order=parts.slice().sort(function(p,q){return p.tx-q.tx||p.ty-q.ty;});
-    waveRows=Math.max(6,Math.ceil(order.length/(cols*1.15)));waveCols=Math.ceil(order.length/waveRows);
-    order.forEach(function(p,r){p.wc=(r/waveRows)|0;p.wr=r%waveRows;});
+    // slices of 1 to 6 rows, each with its own moment to lock
+    slices=[];var top=cells.length?Math.round(cells[0].y/ch):0,end=cells.length?Math.round(cells[cells.length-1].y/ch)+1:rows;
+    for(var r=top,n=0;r<end;n++){var s=Math.min(end-r,1+Math.floor(hash(n*1.7,4.2)*6));slices.push({y:r*ch,h:s*ch,lock:480+hash(n*3.1,9.7)*900});r+=s;}
+    dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     return true;
   }
-  // The wave at time t (seconds): a sheet of rows across the frame, swelling in the middle.
-  function waveAt(p,t){
-    var u=(p.wc+.5)/waveCols,x=u*W,v=p.wr/(waveRows-1||1);
-    var env=.55*Math.exp(-Math.pow((u-.35)/.22,2))+.45*Math.exp(-Math.pow((u-.72)/.18,2))+.18;
-    var swell=Math.sin(u*9.4-t*1.7+v*.9)*.6+Math.sin(u*4.1+t*1.1)*.4;
-    // back rows sit higher and closer together, like a sheet seen at an angle
-    var depth=Math.pow(v,1.35),y=H*.4+depth*H*.34+swell*env*H*(.05+.08*v);
-    return[x-cw/2,y,.45+.55*v];
+  function layer(color,scramble){
+    var c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;
+    var q=c.getContext("2d");q.scale(dpr,dpr);q.fillStyle=color;q.textBaseline="top";
+    q.font="500 "+(ch*.92)+"px "+getComputedStyle(cv).fontFamily;
+    for(var i=0;i<cells.length;i++){var p=cells[i],k=p.k;
+      if(scramble){if(hash(i*.31,scramble)<.18)continue;k=1+Math.floor(hash(i*.77,scramble*2.3)*(RAMP.length-1));}
+      q.globalAlpha=p.a;q.fillText(RAMP[k],p.x,p.y);}
+    return c;
   }
-  function size(){
-    var dpr=Math.min(2,window.devicePixelRatio||1);
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+  function layers(){
+    var light=root.getAttribute("data-theme")==="light",ink=getComputedStyle(cv).color;
+    L={ink:layer(ink),s1:layer(ink,1.3),s2:layer(ink,5.9),c:light?"#0099b8":"#25e6f7",m:light?"#e0146a":"#ff2f8e",fg:ink};
+    L.cy=layer(L.c);L.mg=layer(L.m);
   }
-  function paint(now){
-    var st=getComputedStyle(cv),el=forming?now-t0:1e9,moving=forming&&el<WAVE_MS+FORM_MS;
-    var e=formEase(clamp01((el-WAVE_MS)/FORM_MS)),t=el/1000;
-    g.clearRect(0,0,W,H);g.fillStyle=st.color;g.font="500 "+(ch*.92)+"px "+st.fontFamily;g.textBaseline="top";
-    for(var i=0;i<parts.length;i++){
-      var p=parts[i],x=p.tx,y=p.ty;
-      var a=p.a;
-      if(e<1){var w=waveAt(p,t);x=w[0]+(p.tx-w[0])*e;y=w[1]+(p.ty-w[1])*e;a=p.a*(w[2]+(1-w[2])*e);}
-      if(pointer||p.ox||p.oy){
-        // spring each glyph back toward its place; the pointer pushes it away
-        var dx=x+p.ox-px,dy=y+p.oy-py,dd=Math.hypot(dx,dy),R=cw*11;
-        if(pointer&&dd<R&&dd>0){var f2=(1-dd/R)*(1-dd/R)*4.2;p.vx+=dx/dd*f2;p.vy+=dy/dd*f2;}
-        p.vx=(p.vx-p.ox*.09)*.8;p.vy=(p.vy-p.oy*.09)*.8;p.ox+=p.vx;p.oy+=p.vy;
-        if(Math.abs(p.ox)+Math.abs(p.oy)+Math.abs(p.vx)+Math.abs(p.vy)<.08){p.ox=p.oy=p.vx=p.vy=0;}else moving=true;
-        x+=p.ox;y+=p.oy;
-      }
-      g.globalAlpha=a;g.fillText(RAMP[p.k],x,y);
+  function cut(img,s,dx,a){
+    var sy=Math.round(s.y*dpr),sh=Math.min(cv.height-sy,Math.round((s.y+s.h)*dpr)-sy);if(sh<=0)return;
+    g.globalAlpha=a;g.drawImage(img,0,sy,cv.width,sh,Math.round(dx*dpr),sy,cv.width,sh);
+  }
+  function slice(img,s,dx,split,a){
+    if(split){cut(L.cy,s,dx-split,.85*a);cut(L.mg,s,dx+split,.85*a);}
+    cut(img,s,dx,a);
+  }
+  function rest(){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,cv.width,cv.height);g.drawImage(L.ink,0,0);}
+  function rnd(i,step,k){return hash(i*1.93+run*7.7+k*13.1,step*2.71+k*5.3);}
+  function frame(el,step){
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+    var forming=mode==="form",tear=0;
+    if(forming)tear=el>1480&&el<1620?1:el>1840&&el<1910?.45:0;
+    else if(mode==="twitch")tear=.55;
+    for(var i=0;i<slices.length;i++){
+      var s=slices[i],dx=0,split=0,a=1,img=L.ink,u=rnd(i,step,1);
+      if(forming&&el<s.lock){
+        var p=clamp01((el-(s.lock-520))/520);
+        if(rnd(i,step,2)>.42+.55*p)continue;
+        dx=(u-.5)*2*(1-p*.75)*W*.2;split=cw*(1+3.2*(1-p));
+        var q=rnd(i,step,3);img=q<(1-p)*.5?L.s1:q<(1-p)?L.s2:L.ink;a=.55+.45*p;
+      }else if(tear&&rnd(i>>1,step,4)>.5){dx=(rnd(i>>1,step,5)-.5)*2*W*.13*tear;split=cw*2.6*tear;}
+      if(heat>0){var f=1-Math.abs(s.y+s.h/2-py)/(H*.13);if(f>0){dx+=(u-.5)*2*W*.11*f*heat;split=Math.max(split,cw*2.2*f*heat);}}
+      slice(img,s,dx,split,a);
     }
-    g.globalAlpha=1;return moving;
+    // loose pixel blocks, thinning out as slices lock
+    var blocks=forming&&el<1620?Math.round(12*(1-el/1900)):tear?3:0,y0=slices[0].y,y1=slices[slices.length-1].y-y0;
+    for(var b=0;b<blocks;b++){
+      var bw=cw*(2+Math.floor(rnd(b,step,6)*14)),bh=ch*(rnd(b,step,7)<.7?.45:1);
+      g.globalAlpha=.75;g.fillStyle=[L.c,L.m,L.fg][Math.floor(rnd(b,step,8)*3)];
+      g.fillRect(Math.round(rnd(b,step,9)*(W-bw)*dpr),Math.round((y0+Math.round(rnd(b,step,10)*y1/ch)*ch)*dpr),Math.round(bw*dpr),Math.round(bh*dpr));
+    }
+    g.globalAlpha=1;
   }
-  function loop(now){raf=0;var m=paint(now);if(m||pointer)raf=requestAnimationFrame(loop);else forming=false;}
-  function kick(){if(!raf)raf=requestAnimationFrame(loop);}
-  function start(){if(still){paint(0);return;}t0=performance.now();forming=true;kick();}
-  if(!sample())return;size();
-  if(still)paint(0);else{forming=true;t0=performance.now();paint(t0);}
-  this.redraw=function(){if(!raf)paint(performance.now());};
-  var io=new IntersectionObserver(function(es){
-    if(!es.some(function(e){return e.isIntersecting;}))return;io.disconnect();start();
-  },{threshold:.25});io.observe(box);
-  if(window.ResizeObserver){var lastW=W;new ResizeObserver(function(){if(Math.abs(box.clientWidth-lastW)<1)return;lastW=box.clientWidth;forming=false;if(sample()){size();paint(performance.now());}}).observe(box);}
+  function loop(now){
+    raf=0;var el=now-t0,step=Math.floor(now/HOLD);
+    if(mode==="form"&&el>=GLITCH_END||mode==="twitch"&&el>=190)mode="rest";
+    if(step!==lastStep){lastStep=step;heat=heat>.12?heat*.82:0;if(mode==="rest"&&!heat)return rest();frame(el,step);}
+    raf=requestAnimationFrame(loop);
+  }
+  function kick(){if(!raf){lastStep=-1;raf=requestAnimationFrame(loop);}}
+  function go(m){run++;mode=m;t0=performance.now();kick();}
+  function twitchLater(){clearTimeout(idle);if(still)return;idle=setTimeout(function(){if(seen&&!document.hidden&&mode==="rest"&&!heat)go("twitch");twitchLater();},7000+Math.random()*3000);}
+  if(!sample())return;layers();if(still)rest();
+  this.redraw=function(){layers();if(!raf&&(still||run))rest();};
+  new IntersectionObserver(function(es){
+    seen=es[es.length-1].isIntersecting;if(!seen||still||run)return;go("form");twitchLater();
+  },{threshold:.25}).observe(box);
+  if(window.ResizeObserver){var lastW=W;new ResizeObserver(function(){if(Math.abs(box.clientWidth-lastW)<1)return;lastW=box.clientWidth;if(sample()){layers();if(!raf&&(still||run))rest();}}).observe(box);}
   if(!still){
-    box.addEventListener("pointermove",function(e){var r=box.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;pointer=true;kick();});
-    box.addEventListener("pointerleave",function(){pointer=false;px=py=-1e4;kick();});
-    box.addEventListener("click",start);
+    box.addEventListener("pointermove",function(e){py=e.clientY-box.getBoundingClientRect().top;heat=1;kick();});
+    box.addEventListener("click",function(){go("form");});
   }
 }
 var pieces=[];
 function redrawAll(){pieces.forEach(function(p){p.redraw&&p.redraw();});}
-function boot(){document.querySelectorAll("canvas[data-ascii]").forEach(function(cv){pieces.push(cv.hasAttribute("data-form")?new FormPiece(cv):new AsciiPiece(cv));});}
+function boot(){document.querySelectorAll("canvas[data-ascii]").forEach(function(cv){pieces.push(cv.hasAttribute("data-form")?new GlitchPiece(cv):new AsciiPiece(cv));});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot);else window.addEventListener("load",boot);
 
 /* ── Scramble-in for labels; final text kept for screen readers ── */
