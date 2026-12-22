@@ -351,7 +351,7 @@ footer{padding:28px 0 44px}
       <div>
         <h2 class="rv">Products and applied work, <span class="t2">from design to deployment.</span></h2>
       </div>
-      <p class="rv">A company I founded, two team projects and two independent tools. Each is working software designed around one specific user.</p>
+      <p class="rv">A company I founded, two team projects and an independent supply chain tool. Each is working software designed around one specific user.</p>
     </div>
 
     <div class="build">
@@ -416,38 +416,24 @@ footer{padding:28px 0 44px}
         <div class="shot"><img src="cards/beside.jpg" alt="The Beside website: a render of the band next to the headline 'Independence, with someone always close.'" loading="lazy" decoding="async"></div>
       </article>
 
-      <article class="card c-6 rv" id="relit">
-        <div class="card-top">
-          <div class="glyph"><canvas data-ascii="bolt" aria-hidden="true"></canvas></div>
-          <span class="status">Oct 2026, team of four</span>
+      <article class="card c-wide rv" id="relit">
+        <div>
+          <div class="card-top">
+            <div class="glyph"><canvas data-ascii="bolt" aria-hidden="true"></canvas></div>
+            <span class="status">Oct 2026, team of four</span>
+          </div>
+          <h3>Relit</h3>
+          <p class="role">Product design and UI/UX, IBM Z Datathon 2026</p>
+          <p>An early-warning app for Texas power outages. It ranks counties by risk up to 24 hours ahead and recommends where to send repair crews. I shaped the product decisions and designed the dispatcher app; teammates built the forecasting model.</p>
+          <div class="stat">
+            <div class="stat-row"><span class="big">82%</span><span class="vs">of outages</span></div>
+            <p class="stat-cap">Severe county outages the team's model warned about in advance, 323 of 396, with a median lead of six hours. Tested on Winter Storm Uri, which was held out of training.</p>
+            <p class="src">DOE EAGLE-I outage records, EIA-930 grid data, Open-Meteo weather</p>
+          </div>
+          <p class="stack">Next.js, TypeScript, MapLibre, Python</p>
+          <div class="links"><a href="https://github.com/sshradd/IBMZ-Datathon-2026" target="_blank" rel="noopener" class="lnk">Team code <span class="arrow" aria-hidden="true">→</span></a></div>
         </div>
-        <h3>Relit</h3>
-        <p class="role">Product design and UI/UX, IBM Z Datathon 2026</p>
-        <p>An early-warning app for Texas power outages. It ranks counties by risk up to 24 hours ahead and recommends where to send repair crews. I shaped the product decisions and designed the dispatcher app; teammates built the forecasting model.</p>
-        <div class="stat">
-          <div class="stat-row"><span class="big">82%</span><span class="vs">of outages</span></div>
-          <p class="stat-cap">Severe county outages the team's model warned about in advance, 323 of 396, with a median lead of six hours. Tested on Winter Storm Uri, which was held out of training.</p>
-          <p class="src">DOE EAGLE-I outage records, EIA-930 grid data, Open-Meteo weather</p>
-        </div>
-        <div class="grow"></div>
         <div class="shot"><img src="cards/relit.jpg" width="1440" height="900" alt="The dispatcher app, under its working name Uri Watch: a map of Texas counties shaded by outage risk, with Harris County first and a crew 18 minutes away." loading="lazy" decoding="async"></div>
-        <p class="stack">Next.js, TypeScript, MapLibre, Python</p>
-        <div class="links"><a href="https://github.com/sshradd/IBMZ-Datathon-2026" target="_blank" rel="noopener" class="lnk">Team code <span class="arrow" aria-hidden="true">→</span></a></div>
-      </article>
-
-      <article class="card c-6 rv" id="sitekit">
-        <div class="card-top">
-          <div class="glyph"><canvas data-ascii="window" aria-hidden="true"></canvas></div>
-          <span class="status">In development</span>
-        </div>
-        <h3>Sitekit</h3>
-        <p class="role">Independent project, Nov 2026 – present</p>
-        <p>Finds local service businesses whose websites are costing them customers, then builds each one a new site to look at.</p>
-        <p>It checks every homepage for problems such as no mobile layout, no tap-to-call number or no request form, and scores each business on how much a better site would help. The site it builds uses only facts from the business's own listing, so nothing is invented.</p>
-        <div class="grow"></div>
-        <div class="shot"><img src="cards/sitekit.jpg" width="1440" height="900" alt="A site built by Sitekit for Northgate Air &amp; Heat, a made-up sample business: a large headline, a call button and a service request form." loading="lazy" decoding="async"></div>
-        <p class="stack">Node.js, JavaScript, Google Places API, HTML and CSS</p>
-        <p class="src">Pictured: a sample business. Source code is private; walkthrough available on request.</p>
       </article>
 
     </div>
@@ -461,7 +447,7 @@ footer{padding:28px 0 44px}
       <div>
         <h2 class="rv">Public data, <span class="t2">analyzed and mapped.</span></h2>
       </div>
-      <p class="rv">A customer analysis that ends in a contact list a retention team could use, and a 3D map of measured space objects. Both link to the live version and source code.</p>
+      <p class="rv">Two e-commerce analyses that each lead to a business decision, and a 3D map of measured space objects. All link to the live version and source code.</p>
     </div>
 
     <div class="build">
@@ -489,23 +475,46 @@ footer{padding:28px 0 44px}
 
       <article class="card c-6 rv">
         <div class="card-top">
-          <div class="glyph"><canvas data-ascii="spiral" aria-hidden="true"></canvas></div>
-          <span class="status">Data visualization</span>
+          <div class="glyph"><canvas data-ascii="star" aria-hidden="true"></canvas></div>
+          <span class="status">SQL, BI</span>
         </div>
-        <h3>Universe Explorer</h3>
-        <p>An interactive 3D map of stars, galaxies and quasars in which every point is a measured object. A Python pipeline pulls public sky-survey data and converts each measurement to a 3D position; the browser streams only the visible region to keep rendering smooth.</p>
+        <h3>Olist E-Commerce Analysis</h3>
+        <p>Joined nine tables of Brazilian e-commerce orders in SQL to identify what drives negative reviews. Late delivery is a significant driver, and the effect holds after controlling for state, product category and freight cost.</p>
         <div class="stat">
-          <div class="stat-row"><span class="big">4.6M</span><span class="vs">objects</span></div>
-          <p class="stat-cap">Measured objects streamed to the browser (4,616,289). Navigate with WASD.</p>
-          <p class="src">Gaia DR3, SDSS DR17, 2MRS, NASA Exoplanet Archive</p>
+          <div class="stat-row"><span class="big">1.77×</span><span class="vs">odds</span></div>
+          <p class="stat-cap">Odds of a review of 3 stars or lower for each additional week of delivery delay (logistic regression, n = 95,824). Orders over 21 days averaged 3.01★, against 4.41★ for orders under 7 days.</p>
+          <p class="src">96,478 orders, <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist public dataset, Kaggle</a></p>
         </div>
         <div class="grow"></div>
-        <div class="shot"><img src="cards/cosmos-dark.jpg" alt="A frame from the Cosmos viewer: stars and quasars around a bright core, crossed by blue filaments of the cosmic web." loading="lazy" decoding="async"></div>
-        <p class="stack">Python, Astropy, Three.js, WebGL</p>
+        <div class="shot"><img src="cards/olist-light.png" alt="Delivery time against average rating from the Olist dashboard: 4.41 stars under 7 days, falling to 3.01 stars past 21 days." loading="lazy" decoding="async"></div>
+        <p class="stack">SQL (CTEs, window functions), Python, Tableau, Excel</p>
         <div class="links">
-          <a href="cosmos/" target="_blank" rel="noopener" class="lnk">Explore <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="https://github.com/siddeepak2023/universe-data-visualization-dashboard" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
+          <a href="olist_dashboard.html" target="_blank" rel="noopener" class="lnk">Dashboard <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://public.tableau.com/views/OlistE-CommercePerformanceAnalysis2016-2018/OlistE-CommercePerformanceAnalysis20162018" target="_blank" rel="noopener" class="lnk lnk--mut">Tableau</a>
+          <a href="https://github.com/siddeepak2023/Olist-E-Commerce-Analysis-SQL" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
         </div>
+      </article>
+
+      <article class="card c-wide rv">
+        <div>
+          <div class="card-top">
+            <div class="glyph"><canvas data-ascii="spiral" aria-hidden="true"></canvas></div>
+            <span class="status">Data visualization</span>
+          </div>
+          <h3>Universe Explorer</h3>
+          <p>An interactive 3D map of stars, galaxies and quasars in which every point is a measured object. A Python pipeline pulls public sky-survey data and converts each measurement to a 3D position; the browser streams only the visible region to keep rendering smooth.</p>
+          <div class="stat">
+            <div class="stat-row"><span class="big">4.6M</span><span class="vs">objects</span></div>
+            <p class="stat-cap">Measured objects streamed to the browser (4,616,289). Navigate with WASD.</p>
+            <p class="src">Gaia DR3, SDSS DR17, 2MRS, NASA Exoplanet Archive</p>
+          </div>
+          <p class="stack">Python, Astropy, Three.js, WebGL</p>
+          <div class="links">
+            <a href="cosmos/" target="_blank" rel="noopener" class="lnk">Explore <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="https://github.com/siddeepak2023/universe-data-visualization-dashboard" target="_blank" rel="noopener" class="lnk lnk--mut">Code</a>
+          </div>
+        </div>
+        <div class="shot"><img src="cards/cosmos-dark.jpg" alt="A frame from the Cosmos viewer: stars and quasars around a bright core, crossed by blue filaments of the cosmic web." loading="lazy" decoding="async"></div>
       </article>
 
     </div>
@@ -677,10 +686,6 @@ var SHAPES={
     var s=Math.min(w,h)*.92,x=(w-s)/2,y=(h-s)/2;g.beginPath();
     [[.62,0],[.2,.56],[.47,.56],[.36,1],[.8,.4],[.52,.4]].forEach(function(p){g.lineTo(x+p[0]*s,y+p[1]*s);});
     g.closePath();var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#fff");gr.addColorStop(1,"rgba(255,255,255,.45)");g.fillStyle=gr;g.fill();
-  },
-  window:function(g,w,h){
-    var W=w*.62,H=h*.78,x=(w-W)/2,y=(h-H)/2;g.strokeStyle="#fff";g.lineWidth=Math.max(4,h*.05);g.strokeRect(x,y,W,H);
-    g.fillStyle="#fff";g.fillRect(x,y,W,H*.2);g.fillRect(x+W*.1,y+H*.36,W*.38,H*.14);g.fillRect(x+W*.1,y+H*.58,W*.28,H*.1);g.fillRect(x+W*.6,y+H*.36,W*.3,H*.46);
   },
   star:function(g,w,h){
     var cx=w/2,cy=h*.53,R=Math.min(w,h)*.46,r=R*.45;g.beginPath();
