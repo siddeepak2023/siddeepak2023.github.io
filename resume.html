@@ -41,7 +41,7 @@
   .contact a { color: #1a56c4; text-decoration: underline; text-underline-offset: 1.5px; }
 
   /* ── Sections ── */
-  .section { margin-top: 2px; }
+  .section { margin-top: 6px; }
   .section-title {
     font-size: 10.5pt;
     font-weight: 600;
@@ -116,12 +116,10 @@
     <div class="edu-row">
       <span class="edu-degree">B.S. in Business Analytics and AI; Concentration in Marketing and AI</span>
       <span class="edu-date">Expected Dec 2027</span>
-      <!-- GPA: JSOM asks for it when above 3.0. Fill in and uncomment:
-           <span class="edu-date">GPA 3.XX</span>   (Galaxy > Orion Self-Service > unofficial transcript) -->
     </div>
     <div class="edu-school">The University of Texas at Dallas, Naveen Jindal School of Management, Richardson, TX</div>
     <div class="edu-school"><strong>Activities:</strong> AI in Business Club</div>
-    <div class="edu-school"><strong>Relevant Coursework:</strong> Data Science for Business Applications, Database Analytics, Marketing Analytics, Business Analytics, Foundations of Business Intelligence, Quantitative Business Analysis, Supply Chain &amp; Operations Management, Managerial Methods in Decision Making, AI in Business, Object-Oriented Programming</div>
+    <div class="edu-school"><strong>Relevant Coursework:</strong> Supply Chain &amp; Operations Management, Database Analytics, Data Science for Business Applications, Business Analytics, Quantitative Business Analysis, AI in Business</div>
     <div class="edu-school"><strong>Spring 2027:</strong> Data Visualization, Digital Prospecting, AI-Driven Content Creation &amp; Campaign Management</div>
   </div>
 
@@ -131,15 +129,19 @@
     <div class="skills-grid">
       <div class="skill-row">
         <span class="skill-label">Languages:</span>
-        <span class="skill-val">SQL, Python, TypeScript, HTML/JS/CSS, R (coursework)</span>
+        <span class="skill-val">SQL, Python, TypeScript, JavaScript, R (coursework)</span>
       </div>
       <div class="skill-row">
         <span class="skill-label">Libraries:</span>
-        <span class="skill-val">Pandas, NumPy, scikit-learn</span>
+        <span class="skill-val">pandas, NumPy, scikit-learn, OR-Tools, Next.js</span>
       </div>
       <div class="skill-row">
         <span class="skill-label">Tools:</span>
         <span class="skill-val">Tableau, Excel, Jupyter, Git, SQLite, SAS (coursework)</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Methods:</span>
+        <span class="skill-val">Predictive modeling, optimization, regression, survival analysis, market research, product specs</span>
       </div>
       <div class="skill-row">
         <span class="skill-label">Certifications:</span>
@@ -161,21 +163,19 @@
       <span class="exp-date">May 2026 – Present</span>
     </div>
     <ul class="bullets">
-      <li>Launched <strong><a href="https://bizfalconai.com/profitfalcon">ProfitFalcon</a></strong> for e-commerce brands: contribution margin by SKU, LTV/CAC by cohort, discount leakage by promo code and reorder timing from sell-through rates.</li>
-      <li>Launched <strong><a href="https://bizfalconai.com/clientfalcon">ClientFalcon</a></strong> for marketing agencies: ROAS and CAC by channel across an agency's full client book, ranked by an explainable account-health score.</li>
-      <li>Engineered <strong><a href="https://bizfalconai.com/analyst">BizFalcon Analyst</a></strong>, the shared engine that runs Python in-browser on a client's full dataset; authored <strong>9 metric packs</strong> and <strong>11 statistical workflows</strong> (hypothesis testing, regression, cohort, time series).</li>
+      <li>Set product direction: chose two buyers, scoped each product around <strong>profit rather than revenue</strong>, and built on exports customers already have.</li>
+      <li>Launched <strong><a href="https://bizfalconai.com/profitfalcon">ProfitFalcon</a></strong> for e-commerce brands (margin by SKU, discount leakage, <strong>reorder timing from sell-through</strong>) and <strong><a href="https://bizfalconai.com/clientfalcon">ClientFalcon</a></strong> for agencies (ROAS and CAC by channel across every client, ranked by account health).</li>
       <li>Designed recommendations that carry <strong>projected dollar impact</strong>, need approval, and are scored against results.</li>
-      <li>Built the product end to end as <strong>sole engineer</strong>, briefly leading a three-person team; <strong>3,600+ tests</strong> pass in CI.</li>
+      <li>Built both end to end as <strong>sole engineer</strong>, including a shared engine with <strong>9 metric packs</strong> and <strong>11 statistical workflows</strong> (hypothesis testing, regression, cohort, time series); briefly led a three-person team.</li>
     </ul>
     <div class="exp-header">
       <span><span class="exp-org">BioBand LLC</span> <span class="project-link"><a href="https://besideband.vercel.app">besideband.vercel.app</a></span>, <span class="exp-title">Business Analyst &amp; Full-Stack Engineer</span></span>
       <span class="exp-date">Oct 2026 – Present</span>
     </div>
     <ul class="bullets">
-      <li>Own business analysis, UX and software on a <strong>four-person pre-launch team</strong> (electrical engineer, biomedical engineer, product manager) building <strong>Beside</strong>, a safety band for adults 70+.</li>
-      <li>Led market research: alert-service and smartwatch pricing, drop-off data (<strong>64% of users remove theirs to shower</strong>), a demand survey and a four-tier refundable-deposit price test.</li>
-      <li>Designed and built the landing site and family app end to end as <strong>sole engineer</strong> (Next.js, Firebase): wearer-controlled sharing, one-button check-ins and passwordless pairing, on sample data until hardware exists.</li>
-      <li>Wrote the band spec and prototyped fall and worn-or-not detection logic for the hardware team.</li>
+      <li>Own business analysis, UX and software on a <strong>four-person pre-launch team</strong> building a safety band for adults 70+.</li>
+      <li>Led market research: competitor pricing, a demand survey and a four-tier refundable-deposit price test.</li>
+      <li>Wrote the <strong>band specification</strong>; built the website and family app (Next.js, Firebase), on sample data pre-hardware.</li>
     </ul>
     <div class="exp-header">
       <span><span class="exp-org">YMCA Central Texas</span>, <span class="exp-title">Summer Camp Counselor</span></span>
@@ -193,12 +193,12 @@
     <div class="project">
       <div class="project-header">
         <span class="project-name">Promise Tracker: Supply Chain Risk Analytics</span>
-        <span class="project-link">Dec 2026, <a href="https://siddharthdeepak.bizfalconai.com/supply-chain/">Live Site</a></span>
+        <span class="project-link">Dec 2026, public data only, <a href="https://siddharthdeepak.bizfalconai.com/supply-chain/">Live Site</a></span>
       </div>
       <div class="project-stack">Python, scikit-learn, survival analysis, OR-Tools, SQL, Tableau, SEC EDGAR</div>
       <ul class="bullets">
-        <li>Linked <strong>The Home Depot's SEC filings</strong> to NY Fed supply-chain pressure and BTS port data: each added inventory day ties up <strong>~$314M</strong>, and inventory days peaked 5 quarters after pressure.</li>
-        <li>Predicted late POs and stock-out risk (gradient boosting, survival model), then scheduled supplier follow-ups with OR-Tools; batching by supplier reached <strong>86% of late value in time vs. 14.5%</strong> on USAID data.</li>
+        <li>Linked <strong>The Home Depot's SEC filings</strong> to NY Fed supply-chain pressure and BTS port data: each added inventory day ties up <strong>~$314M</strong>, and inventory days peaked five quarters after pressure did.</li>
+        <li>Predicted late shipments on USAID supply-chain data and scheduled supplier follow-ups with OR-Tools under a daily limit; batching by supplier reached <strong>86% of late order value before its due date, vs. 14.5%</strong> one message at a time.</li>
       </ul>
     </div>
 
@@ -209,19 +209,19 @@
       </div>
       <div class="project-stack">IBM Z Datathon 2026, Team UTD (4 members) · Product design, UI/UX, Next.js, TypeScript, MapLibre</div>
       <ul class="bullets">
-        <li>Designed the UI/UX and shaped product decisions for a dispatcher app built on the team's outage model, which warned before <strong>323 of 396 county outages (81.6%)</strong> in held-out Winter Storm Uri.</li>
-        <li>Built a <strong>recommend-only flow</strong>: map-first county risk ranking, one-step crew assign-and-text, and shift briefs, with a dispatcher approving every move.</li>
+        <li>Shaped product decisions and designed the dispatcher app on the team's outage model, which warned before <strong>323 of 396 severe county outages (82%)</strong> in Winter Storm Uri, held out of training.</li>
+        <li>Kept it <strong>recommend-only</strong>: counties ranked by risk, one-step crew assign-and-text and shift briefs, with a dispatcher approving every move.</li>
       </ul>
     </div>
 
     <div class="project">
       <div class="project-header">
-        <span class="project-name">Olist E-Commerce Revenue &amp; Sales Analysis</span>
+        <span class="project-name">Olist Delivery &amp; Customer Satisfaction Analysis</span>
         <span class="project-link"><a href="https://siddharthdeepak.bizfalconai.com/olist_dashboard.html">Live Dashboard</a>, <a href="https://github.com/siddeepak2023/Olist-E-Commerce-Analysis-SQL">GitHub</a></span>
       </div>
       <div class="project-stack">Python, SQL, Pandas, Tableau, Excel</div>
       <ul class="bullets">
-        <li>Found each day of late delivery raised low-review odds <strong>8.5% (1.78x per week)</strong>, net of state, category, freight.</li>
+        <li>Found each added delivery day raises low-review odds <strong>8.5% (1.77x per week)</strong>, net of state, category and freight.</li>
         <li>Joined <strong>96,478 orders</strong> across 9 tables into a star schema and queried it in SQL with CTEs and window functions.</li>
       </ul>
     </div>
