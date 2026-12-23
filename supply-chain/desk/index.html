@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply chain desk</title>
+<style>
+:root{color-scheme:light;
+--bg:#f1f3f5;--panel:#fff;--ink:#1b2128;--ink2:#38424d;--mute:#5d6873;--line:#e1e5ea;--line2:#ccd3da;--hover:#f4f7fa;--sel:#e6eef6;
+--data:#2b5c8a;--data2:#8fb0cf;--data-l:#dde8f2;--risk:#b83427;--risk-l:#f9e2de;--warn:#855008;--warn-l:#faefdb;--ok:#277050;--ok-l:#e0efe7;--top:#1c232b;
+--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);font-variant-numeric:tabular-nums;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--data);outline-offset:1px}
+header{background:var(--top);color:#fff;display:flex;align-items:center;gap:8px 18px;padding:9px 18px;flex-wrap:wrap}
+header h1{font-size:16px;font-weight:600}
+header .when{color:#b4bfc9}
+header .home{color:#fff;text-underline-offset:3px;padding:6px 0}
+body.web{grid-template-rows:auto auto minmax(0,1fr) auto}
+footer{border-top:1px solid var(--line2);background:#fff;color:var(--mute);font-size:12.5px;padding:7px 18px}
+header .r{margin-inline-start:auto}
+.btn{color:var(--ink);border:1px solid var(--line2);background:#fff;border-radius:3px;min-height:34px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.main{background:var(--data);border-color:var(--data);color:#fff}
+.btn.main:hover{background:#234c73}
+.btn:disabled{opacity:.5;cursor:default}
+nav{background:#fff;border-bottom:1px solid var(--line2);display:flex;gap:4px;padding:0 14px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 8px 8px;cursor:pointer;color:var(--ink2);white-space:nowrap;flex:none}
+nav button[aria-current=page]{border-color:var(--data);color:var(--ink);font-weight:600}
+main{overflow:auto;padding:16px 18px}
+.work{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;height:100%}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.list{overflow:auto}
+.list h2{font-size:13px;font-weight:600;color:var(--ink2);padding:12px 14px 6px;position:sticky;top:0;background:#fff;display:flex;justify-content:space-between}
+.list h2 span{color:var(--mute);font-weight:400}
+.row{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:9px 14px;cursor:pointer}
+.row:hover{background:var(--hover)}
+.row[aria-current=true]{background:var(--sel)}
+.row b{font-weight:500;display:block}
+.row span{color:var(--mute);font-size:13px}
+.row.closed b{color:var(--mute)}
+.detail{overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.detail h2{font-size:19px;font-weight:600;text-wrap:balance}
+.why{color:var(--ink2);max-width:68ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;border-radius:3px;padding:2px 8px;font-size:13px;background:var(--data-l);color:#1f4669}
+.tag.ok{background:var(--ok-l);color:var(--ok)}.tag.warn{background:var(--warn-l);color:var(--warn)}.tag.risk{background:var(--risk-l);color:var(--risk)}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--mute);text-align:end;padding:6px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{text-align:end;padding:5px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:start;padding-inline-start:0}
+td input{width:76px;text-align:end;border:1px solid var(--line2);border-radius:3px;padding:4px 6px;background:#fff}
+td input.edited{border-color:var(--warn);background:var(--warn-l)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;border:1px solid var(--line);overflow:hidden}
+.facts div{box-shadow:0 0 0 1px var(--line);padding:9px 12px}
+.facts span{display:block;color:var(--mute);font-size:13px}
+.facts b{font-weight:600;font-size:16px}
+.op{border-inline-start:3px solid var(--data);background:var(--hover);padding:10px 14px;max-width:72ch}
+.op b{font-weight:600}
+.rip{position:relative;display:grid;gap:0 30px;min-height:100%}
+.rip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rip path{fill:none;stroke:var(--data2);opacity:.6}.rip path.hot{stroke:var(--risk);opacity:.5}.rip path.dim{opacity:.07}
+.rc{position:relative;display:flex;flex-direction:column}
+.rc h3{margin:0 0 6px;font-size:11.5px;font-weight:500;color:var(--mute)}
+.rc>div{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:3px}
+.rn{display:flex;align-items:baseline;gap:8px;width:100%;min-height:26px;border:1px solid var(--line2);border-radius:3px;background:#fff;padding:3px 8px;font-size:12px;text-align:start;cursor:pointer}
+.rn:hover{background:var(--hover)}.rn[aria-pressed=true]{background:var(--sel);border-color:var(--data)}
+.rn span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rn small{font-size:11px;color:var(--mute)}
+.rn.hot{border-color:var(--risk)}.rn.warm{border-color:var(--warn)}
+.rn.dim{opacity:.3}
+.rip-f{display:grid;gap:3px;font-size:12.5px;color:var(--ink2)}
+.ripl{margin:0 -14px}
+.steps{display:grid;gap:12px}
+.steps h3{margin:0 0 5px;font-size:11.5px;font-weight:500;color:var(--mute)}
+.steps div>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.steps .rn{min-height:36px;align-items:center}
+.steps .rn.dim{display:none}.steps .rn[aria-pressed=true]{grid-column:1/-1}
+.detail .rip{min-height:0}
+.rip-f{margin-top:8px}
+.msgt{white-space:pre-wrap;font:inherit;margin:0;background:var(--hover);border:1px solid var(--line);border-radius:3px;padding:12px 14px;max-width:88ch;overflow-wrap:anywhere}
+.detail>*{flex:none}
+.detail h3{font-size:14px;font-weight:600}
+td input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+.lates td:first-child{width:54px}.lates th:nth-child(-n+3),.lates td:nth-child(-n+3){text-align:start}.lates td{vertical-align:top}
+svg text{font:12px var(--sans);fill:var(--mute)}
+.words th,.words td{text-align:start;vertical-align:top}.words td:has(input){width:34px}.words td{overflow-wrap:anywhere}
+.moves tr.total td{border-top:1px solid var(--line2);font-weight:600}.moves .pm{width:110px;height:12px;display:block}.moves td:first-child{min-width:130px}
+.cards{display:grid;gap:14px;max-width:980px}
+.card{padding:16px 18px}
+.card h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.card p{color:var(--ink2);max-width:72ch}
+.card p+p,.card .scroll+p{margin-top:8px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:3px;overflow:hidden;margin-top:10px}
+.seg button{border:0;background:#fff;min-height:34px;padding:0 14px;cursor:pointer;border-inline-end:1px solid var(--line2)}
+.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--data);color:#fff}
+.seg button:disabled{color:#737e88;cursor:default;background:#f6f7f9}
+.top-seg{display:inline-flex;border:1px solid #55616d;border-radius:3px;overflow-x:auto;max-width:100%}
+.top-seg button{flex:none;border:0;background:none;color:#d5dce3;min-height:32px;padding:0 12px;cursor:pointer}
+.top-seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pickf{display:block;border:1px dashed var(--line2);border-radius:3px;padding:14px;margin-top:10px;cursor:pointer}
+.pickf:hover{background:var(--hover)}
+.pickf:focus-within{outline:2px solid var(--data);outline-offset:1px}
+.pickf input{display:block;margin-top:8px;width:112px;max-width:100%;color:transparent}
+.pickf input::file-selector-button{color:var(--ink)}
+.map{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:12px}
+.map select{font:inherit;color:inherit;width:100%;min-height:34px;border:1px solid var(--line2);border-radius:3px;background:#fff;padding:0 8px}
+.map small{grid-column:2;color:var(--mute);font-size:13px;margin-top:-4px;overflow-wrap:anywhere}
+.nums{display:flex;gap:10px 24px;flex-wrap:wrap;margin:4px 0 14px}
+.nums label{display:flex;align-items:center;gap:10px}
+.nums input{width:76px;min-height:34px;text-align:end;border:1px solid var(--line2);border-radius:3px;padding:0 8px}
+.notes{list-style:none;margin:10px 0 0;padding:0;max-width:78ch}
+.notes li{padding:7px 0 7px 12px;border-inline-start:3px solid var(--line2);margin-bottom:6px;overflow-wrap:anywhere}
+.notes li.warn{border-color:var(--warn)}
+.wrong{border-inline-start:3px solid var(--risk);padding:8px 12px;background:var(--risk-l);max-width:78ch;margin-bottom:12px;overflow-wrap:anywhere}
+.wrong:empty{display:none}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:70px 56px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.log span{color:var(--mute)}
+form{display:flex;gap:8px;margin-top:12px}
+form input{flex:1;border:1px solid var(--line2);border-radius:3px;padding:0 12px;min-height:38px}
+.ans{white-space:pre-wrap;margin-top:14px;max-width:72ch}
+.mute{color:var(--mute)}
+#msg{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:fit-content;max-width:90vw;background:var(--top);color:#fff;padding:10px 16px;border-radius:3px}
+#msg:empty{display:none}
+.back{display:none}
+@media (max-width:820px){
+ .work{display:block;height:auto}
+ .work .detail{display:none}
+ .work.open .list{display:none}.work.open .detail{display:flex}
+ .back{display:inline-block;align-self:start}
+ main{padding:10px}
+ .detail{padding:14px}
+ .btn{min-height:42px}
+ .files{grid-template-columns:minmax(0,1fr)}
+}
+/* motion: every piece also works without it (see the reduced-motion rule at the end) */
+.top-seg,.seg,nav,main{position:relative}
+.pill{position:absolute;background:var(--data);border-radius:2px;pointer-events:none}
+.top-seg .pill{background:#fff}
+nav .pill{top:auto!important;bottom:0;height:3px!important}
+.top-seg button,.seg button,nav button{position:relative;transition:color .2s}
+.seg{background:#fff}.seg button{background:none}
+.seg button[aria-pressed=true],.top-seg button[aria-pressed=true]{background:none}
+nav button[aria-current=page]{border-color:transparent}
+input.sw,td input[type=checkbox]{appearance:none;width:38px;height:22px;border:0;border-radius:11px;background:#8d98a3;padding:0;margin:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+input.sw::before,td input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:#fff;transition:left .28s cubic-bezier(.3,1.5,.6,1),width .15s}
+input.sw:checked,td input[type=checkbox]:checked{background:var(--data)}
+input.sw:checked::before,td input[type=checkbox]:checked::before{left:19px}
+input.sw:active::before,td input[type=checkbox]:active::before{width:22px}
+input.sw:checked:active::before,td input[type=checkbox]:checked:active::before{left:13px}
+input.moved::before{animation:squash .32s}
+@keyframes squash{35%{transform:scale(1.3,.72)}70%{transform:scale(.92,1.1)}}
+.words td:has(input){width:54px}.lates td:first-child:has(input){width:58px}
+.hold{position:relative;overflow:hidden;isolation:isolate;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hold::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--risk-l);transform:scaleX(0);transform-origin:left;transition:transform .18s}
+.hold.holding::before{transform:scaleX(1);transition:transform .7s linear}
+.btn.main{transition:transform .18s ease-out}
+.btn.busy{color:transparent!important;pointer-events:none;background:var(--data-l);border-color:transparent;clip-path:inset(calc(50% - 4px) 0 round 4px);transition:clip-path .25s,color .1s;position:relative;opacity:1}
+.btn.busy::after{content:"";position:absolute;inset:0;background:var(--data);transform-origin:left;animation:run 1.1s ease-in-out infinite}
+@keyframes run{0%{transform:translateX(-100%) scaleX(.6)}100%{transform:translateX(100%) scaleX(.6)}}
+[hidden]{display:none!important}
+.tools{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;gap:8px;height:50px;padding:0 10px;border-bottom:1px solid var(--line)}
+.tools label{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);white-space:nowrap;cursor:pointer}
+.list h2{top:50px;z-index:1}
+.find{display:flex;align-items:center;width:34px;height:34px;border:1px solid var(--line2);border-radius:17px;overflow:hidden;flex:0 0 auto;transition:width .3s cubic-bezier(.3,1.2,.5,1)}
+.find.open{width:118px}
+.find button{border:0;background:none;width:32px;height:32px;padding:7px;flex:none;cursor:pointer;color:var(--ink2)}
+.find input{border:0;outline:0;background:none;width:100%;visibility:hidden}
+.find.open input{visibility:visible}
+.find:focus-within{outline:2px solid var(--data);outline-offset:1px}.find button:focus-visible{outline:0}
+.list .row{transform:skewY(var(--tilt,0deg))}
+.icon{width:34px;height:34px;min-height:0;padding:6px;display:inline-grid;place-items:center}
+.icon svg,.find svg{width:100%;height:100%;display:block}
+.heart .wave{fill:var(--risk);transform:translateY(24px);transition:transform .7s cubic-bezier(.4,0,.3,1)}
+.heart[aria-pressed=true] .wave{transform:translateY(0)}
+.heart .line{fill:none;stroke:var(--ink2);stroke-width:1.6}.heart[aria-pressed=true] .line{stroke:var(--risk)}
+.heart.pour .wave path{animation:wave .7s linear}
+@keyframes wave{to{transform:translateX(24px)}}
+.row .kept{width:13px;height:13px;fill:var(--risk);vertical-align:-1px;margin-inline-end:5px}
+.menu{position:fixed;z-index:20;background:#fff;border:1px solid var(--line2);border-radius:4px;box-shadow:0 8px 24px rgba(28,35,43,.16);padding:4px;min-width:190px;animation:grow .16s ease-out}
+.menu button{display:block;width:100%;text-align:start;border:0;background:none;padding:9px 12px;border-radius:3px;cursor:pointer}
+.menu button:hover,.menu button:focus{background:var(--sel);outline:0}
+@keyframes grow{from{transform:scale(.6);opacity:0}}
+.skel{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;height:100%}
+.skel.leaving{position:absolute;inset:16px 18px;height:auto;z-index:3;pointer-events:none;animation:leave .28s ease-out forwards}
+@keyframes leave{to{opacity:0}}
+.skel>div,.skel-d{background:#fff;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px}
+.skel-d{border:0;padding:0}
+.skel i{display:block;height:14px;border-radius:3px;background:linear-gradient(90deg,#e6eaee 30%,#f3f5f7 50%,#e6eaee 70%) 0/300% 100%;animation:shine 1.2s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media (max-width:820px){.skel{grid-template-columns:minmax(0,1fr)}.skel>div+div{display:none}.skel.leaving{inset:10px}.icon{width:42px;height:42px;padding:9px}.acts{gap:6px}.acts .btn:not(.icon){padding:0 11px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hold.holding::before{transition-duration:.7s!important}.list .row{transform:none}
+  .btn.busy{clip-path:none}.btn.busy::after{content:"Wait";display:grid;place-items:center;background:none;color:var(--data);animation:none}}   /* a still bar would look finished */
+</style>
+</head>
+<body>
+<header><h1>Supply chain desk</h1><span class="top-seg" role="group" aria-label="Whose data" id="mode"></span><span class="when" id="when">Loading</span><span class="r"><button class="btn" id="dl" hidden>Download approved text</button> <button class="btn" id="next" disabled hidden>Finish week</button></span></header>
+<nav aria-label="Pages" id="nav"></nav>
+<main id="main"></main>
+<div id="msg" role="status"></div>
+<script>
+// Only in the online copy: sends the page's requests to worker.js instead of a server.
+window.WEB = (() => {
+  const worker = new Worker('worker.js?b=desk-4fbbc05c3c.zip&v=4fbbc05c3c', {type: 'module'}), wait = new Map();
+  let n = 0;
+  const failAll = why => { wait.forEach(w => w.no(Error(why))); wait.clear(); };
+  worker.onerror = () => failAll('Python did not start. Check the connection and load the page again.');
+  worker.onmessage = ({data}) => {
+    if (data.progress) { const w = document.getElementById('when'); if (w) w.textContent = data.progress; return; }
+    const w = wait.get(data.id); wait.delete(data.id);
+    if (data.failed) return w.no(Error(data.failed));
+    const j = JSON.parse(data.text);
+    j.error ? w.no(Error(j.error)) : w.ok(j);
+  };
+  return {call: (mode, path, body) => new Promise((ok, no) => {
+    wait.set(++n, {ok, no});
+    worker.postMessage({id: n, mode, path, body: body ? JSON.stringify(body) : null});
+  })};
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = n => Math.round(n).toLocaleString('en-US'), usd = n => '$' + num(n);
+const pct = (x, d = 1) => (100 * x).toFixed(d) + '%';
+const ALL_PAGES = {work: 'This week', files: 'Your files', trust: 'What it may do alone', results: 'Does it work?', ask: 'Ask', log: 'Log'};
+const MODES = {replay: 'Reorder: Walmart replay', own: 'Reorder: your files', late: 'Late orders', watch: 'Recall watch', why: 'Why it moved'};
+const WEB = window.WEB;                              // set only in the online copy (web.js)
+if (WEB) { delete MODES.replay; delete MODES.own; delete ALL_PAGES.ask; }
+const UNIT = () => ({watch: 'month', why: 'quarter'})[mode] || 'week', Cap = s => s[0].toUpperCase() + s.slice(1);
+let mode = [location.hash.slice(1), localStorage.getItem('desk-mode')].find(m => MODES[m]) || Object.keys(MODES)[0];
+const mine = () => mode === 'own', late = () => mode === 'late', watch = () => mode === 'watch', why = () => mode === 'why';
+const msgs = () => late() || watch() || why();      // these write text for a person to send
+let up = {}, wrong = '', lead = 7, review = 7;      // files chosen but not used yet
+const GROUPS = [['stop_sale', 'Stop selling'], ['supplier_review', 'Suppliers recalled again'], ['stock_check', 'Look for leftover stock'], ['returns_note', 'Only returns left'], ['quarter_note', 'What changed'], ['ask_supplier', 'Suppliers to ask'], ['overdue', 'Past their date'], ['supplier_message', 'Suppliers to check with'], ['unusual_line', 'Unusual orders'], ['shelf_check', 'Shelves to check'], ['store_order', 'Store orders']];
+let S, page = 'work', picked = null, D = null, asked = null, busy = false;
+
+async function api(path, body) {
+  if (WEB) return WEB.call(mode, path, body);
+  const r = await fetch('/api/' + (mode === 'replay' ? '' : mode + '/') + path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw Error(j.error);
+  return j;
+}
+let msgTimer;
+const say = t => { $('msg').textContent = t; clearTimeout(msgTimer); msgTimer = setTimeout(() => $('msg').textContent = '', 5000); };
+async function guard(f) {               // one click at a time, and errors are shown, never swallowed
+  if (busy) return;
+  busy = true; $('msg').textContent = '';
+  try { await f(); } catch (e) { say(e.message); } finally { busy = false; }
+}
+
+// ---------------------------------------------------------------- motion
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const HEART = 'M12 20.5C5 15.5 2.5 12 2.5 8.4 2.5 5.6 4.7 3.6 7.2 3.6c2 0 3.7 1.1 4.8 2.9 1.1-1.8 2.8-2.9 4.8-2.9 2.5 0 4.7 2 4.7 4.8 0 3.6-2.5 7.1-9.5 12.1z';
+
+const spots = {};
+function glide(box, key, on) {          // the marker slides from the last choice to the new one
+  if (!on) return;
+  const px = ([l, t, w, h]) => ({left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px'});
+  const pill = document.createElement('i'), was = spots[key], now = spots[key] = [on.offsetLeft, on.offsetTop, on.offsetWidth, on.offsetHeight];
+  pill.className = 'pill'; pill.setAttribute('aria-hidden', 'true');
+  Object.assign(pill.style, px(now)); box.prepend(pill);
+  if (was && !still.matches && was.join() !== now.join()) pill.animate([px(was), px(now)], {duration: 280, easing: 'cubic-bezier(.3,1.2,.5,1)'});
+}
+
+function hold(b, run, question, needed = () => true, hint = () => 'Keep holding to confirm.') {   // for what can't be undone
+  let timer = 0;
+  const stop = () => { clearTimeout(timer); timer = 0; b.classList.remove('holding'); };
+  const start = () => { if (b.disabled || timer) return; b.classList.add('holding'); timer = setTimeout(() => { stop(); run(); }, 700); };
+  const early = () => { if (timer) { stop(); say(hint()); } };
+  b.classList.add('hold');
+  b.onpointerdown = e => { if (e.button === 0 && needed()) start(); };
+  b.onpointerup = early; b.onpointerleave = b.onpointercancel = b.onblur = stop;
+  b.oncontextmenu = e => { if (needed()) e.preventDefault(); };       // a long press on a phone
+  b.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && needed()) { e.preventDefault(); if (!e.repeat) start(); } };
+  b.onkeyup = e => { if ((e.key === 'Enter' || e.key === ' ') && needed()) { e.preventDefault(); early(); } };
+  b.onclick = e => { if (!needed()) return run(); if (e.detail === 0 && confirm(question())) run(); };   // screen readers click without a press
+}
+
+async function progress(b, work) {      // the button becomes the progress bar. How long is unknown, so it never shows a percentage
+  b.classList.add('busy'); b.setAttribute('aria-busy', 'true');
+  try { return await work(); } finally { b.classList.remove('busy'); b.removeAttribute('aria-busy'); }
+}
+
+const bones = n => Array.from({length: n}, (_, i) => `<i style="width:${[90, 60, 75, 45][i % 4]}%"></i>`).join('');
+const skeleton = () => $('main').innerHTML = `<div class="skel" role="status" aria-label="Loading"><div>${bones(8)}</div><div>${bones(6)}</div></div>`;
+function handoff(render) {              // the skeleton fades out over the real thing, so nothing jumps
+  const old = $('main').querySelector('.skel');
+  render();
+  if (!old) return;
+  old.classList.add('leaving'); old.setAttribute('aria-hidden', 'true');
+  old.onanimationend = e => e.target === old && old.remove();
+  $('main').append(old);
+}
+
+let pulled = [];
+addEventListener('pointermove', e => {  // main buttons lean toward the mouse
+  if (e.pointerType !== 'mouse' || still.matches) return;
+  pulled.forEach(b => b.style.transform = ''); pulled = [];
+  for (const b of document.querySelectorAll('.btn.main:not(:disabled):not(.busy)')) {
+    const r = b.getBoundingClientRect(), dx = e.clientX - r.x - r.width / 2, dy = e.clientY - r.y - r.height / 2;
+    if (Math.abs(dx) > r.width / 2 + 26 || Math.abs(dy) > r.height / 2 + 26) continue;
+    const pull = d => Math.max(-6, Math.min(6, d * .16));
+    b.style.transform = `translate(${pull(dx)}px,${pull(dy)}px)`; pulled.push(b);
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.type !== 'checkbox') return;
+  e.target.classList.remove('moved'); void e.target.offsetWidth; e.target.classList.add('moved');
+});
+
+function tilt(list) {                   // rows lean with the speed of the scroll, then settle
+  let y = list.scrollTop, at = performance.now(), v = 0, running = false;
+  const settle = () => {
+    v *= .86;
+    if (Math.abs(v) < .02) { v = 0; running = false; }
+    list.style.setProperty('--tilt', v.toFixed(3) + 'deg');
+    if (running) requestAnimationFrame(settle);
+  };
+  list.onscroll = () => {
+    const now = performance.now(), speed = (list.scrollTop - y) / Math.max(8, now - at);
+    y = list.scrollTop; at = now;
+    if (still.matches) return;
+    v = Math.max(-2, Math.min(2, v * .6 + speed * .5));
+    if (!running) { running = true; requestAnimationFrame(settle); }
+  };
+}
+
+function menu(from, items) {            // grows out of the button that opened it, up or down
+  closeMenu();
+  const m = document.createElement('div'), r = from.getBoundingClientRect();
+  m.className = 'menu'; m.id = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = items.map(([t], i) => `<button role="menuitem" data-i="${i}">${t}</button>`).join('');
+  document.body.append(m);
+  const w = m.offsetWidth, h = m.offsetHeight, up = r.bottom + h + 8 > innerHeight, x = Math.max(8, Math.min(r.left, innerWidth - w - 8));
+  m.style.left = x + 'px'; m.style.top = (up ? r.top - h - 6 : r.bottom + 6) + 'px';
+  m.style.transformOrigin = `${r.left + r.width / 2 - x}px ${up ? '100%' : '0%'}`;
+  from.setAttribute('aria-expanded', 'true');
+  m.from = from;
+  const all = [...m.children];
+  all.forEach((b, i) => b.onclick = () => { closeMenu(true); items[i][1](); });
+  m.onkeydown = e => {
+    const i = all.indexOf(document.activeElement), to = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1}[e.key];
+    if (to !== undefined) { e.preventDefault(); all.at(to % all.length).focus(); }
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(true); }
+  };
+  all[0].focus();
+}
+function closeMenu(back) {
+  const m = $('menu');
+  if (!m) return;
+  m.from.setAttribute('aria-expanded', 'false'); if (back) m.from.focus();
+  m.remove();
+}
+addEventListener('pointerdown', e => { const m = $('menu'); if (m && !m.contains(e.target) && !m.from.contains(e.target)) closeMenu(); });
+addEventListener('resize', () => closeMenu());
+document.addEventListener('scroll', () => closeMenu(), true);
+
+// ---------------------------------------------------------------- saved items, search and filters
+let kept = new Set(JSON.parse(localStorage.getItem('desk-saved') || '[]')), find = '', onlyOpen = false, onlySaved = false;
+const keepKey = a => [mode, S.today, a.kind, a.subject].join('|');
+function keep(a) {
+  const k = keepKey(a);
+  kept.has(k) ? kept.delete(k) : kept.add(k);
+  localStorage.setItem('desk-saved', JSON.stringify([...kept]));
+}
+const TOOLS = () => `<div class="tools"><div class="find ${find ? 'open' : ''}" id="find"><button aria-label="Search this list" aria-expanded="${!!find}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input aria-label="Search" value="${esc(find)}"></div>
+  <label><input type="checkbox" role="switch" class="sw" id="f-open" ${onlyOpen ? 'checked' : ''}>To decide</label><label><input type="checkbox" role="switch" class="sw" id="f-saved" ${onlySaved ? 'checked' : ''}>Saved</label></div>`;
+function sift() {                       // hide rows instead of drawing again, so typing keeps its place
+  let shown = 0, head = null, any = false;
+  const list = $('main').querySelector('.list');
+  for (const n of list.children) {
+    if (n.tagName === 'H2') { if (head) head.hidden = !any; head = n; any = false; }
+    if (!n.classList.contains('row')) continue;
+    const a = S.list.find(x => x.id === +n.dataset.id);
+    n.hidden = !(n.textContent.toLowerCase().includes(find.toLowerCase()) && (!onlyOpen || a.status === 'waiting') && (!onlySaved || kept.has(keepKey(a))));
+    if (!n.hidden) { shown++; any = true; }
+  }
+  if (head) head.hidden = !any;
+  if ($('none')) $('none').hidden = shown > 0 || !S.list.length;
+}
+function tools() {
+  const box = $('find'), field = box.querySelector('input'), b = box.querySelector('button');
+  const open = on => { box.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.onclick = () => { if (box.classList.contains('open')) { field.value = find = ''; open(false); sift(); } else { open(true); field.focus(); } };
+  b.onpointerdown = e => e.preventDefault();       // or leaving the field would close it before the click
+  field.oninput = () => { find = field.value.trim(); sift(); };
+  field.onkeydown = e => { if (e.key === 'Escape') { b.onclick(); b.focus(); } };
+  field.onblur = () => { if (!find) open(false); };
+  $('f-open').onchange = e => { onlyOpen = e.target.checked; sift(); };
+  $('f-saved').onchange = e => { onlySaved = e.target.checked; sift(); };
+  sift(); tilt($('main').querySelector('.list'));
+}
+function extras() {                     // heart and menu, on every item
+  const a = D, box = $('detail'), on = kept.has(keepKey(a));
+  const at = box.querySelector('.acts') || box.querySelector('.tag')?.parentElement;
+  if (!at) return;
+  at.classList.add('acts');
+  at.insertAdjacentHTML('beforeend', `<button class="btn icon heart" id="keep" aria-pressed="${on}" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="hc"><path d="${HEART}"/></clipPath><g clip-path="url(#hc)"><g class="wave"><path d="M-24 3q6-4 12 0t12 0 12 0 12 0 12 0v26h-60z"/></g></g><path class="line" d="${HEART}"/></svg></button>
+  <button class="btn icon" id="more" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`);
+  $('keep').onclick = () => {
+    keep(a); const now = kept.has(keepKey(a));
+    $('keep').setAttribute('aria-pressed', now); $('keep').classList.toggle('pour', now);
+    document.querySelector(`.row[data-id="${a.id}"] .kept`)?.remove();
+    if (now) document.querySelector(`.row[data-id="${a.id}"] b`)?.insertAdjacentHTML('afterbegin', KEPT);
+    sift();
+  };
+  const url = a.detail.fact?.url, next = waiting().filter(x => x.id !== a.id).sort((x, y) => GROUPS.findIndex(g => g[0] === x.kind) - GROUPS.findIndex(g => g[0] === y.kind) || rank(x, y))[0];
+  $('more').onclick = () => $('menu') ? closeMenu(true) : menu($('more'), [
+    [a.detail.draft ? 'Copy the text' : 'Copy the summary', () => navigator.clipboard.writeText(a.detail.draft || a.title + '\n' + a.reason).then(() => say('Copied.'), () => say('Your browser blocked copying.'))],
+    ...(url ? [['Open the recall notice', () => open(url, '_blank', 'noopener')]] : []),
+    ...(next ? [['Go to the next to decide', () => pick(next.id)]] : [])]);
+}
+const KEPT = `<svg class="kept" viewBox="0 0 24 24" role="img" aria-label="Saved"><path d="${HEART}"/></svg>`;
+
+const waiting = () => S.list.filter(a => a.status === 'waiting');
+const STATUS = a => a.status === 'waiting' ? (a.routine || a.kind !== 'store_order' ? '' : '<i class="tag warn">Check data</i>')
+  : a.status === 'skipped' ? '<i class="tag">Skipped</i>'
+  : `<i class="tag ok">${a.decided_by === 'agent' ? 'Done by agent' : a.changed ? 'Approved, edited' : 'Approved'}</i>`;
+
+function frame() {
+  $('mode').innerHTML = Object.entries(MODES).map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === mode}">${t}</button>`).join('');
+  glide($('mode'), 'mode', $('mode').querySelector('[aria-pressed=true]'));
+  $('mode').querySelectorAll('button').forEach(b => b.onclick = () => guard(() => go(b.dataset.m)));
+  const empty = S.empty || S.missing;
+  const PAGES = Object.fromEntries(Object.entries(ALL_PAGES).filter(([k]) => S.missing ? false : S.empty ? k === 'files' : mine() || k !== 'files'));
+  if (!PAGES[page]) page = mine() && S.empty ? 'files' : 'work';
+  $('next').hidden = empty;
+  $('dl').hidden = !msgs() || empty || !S.list.some(a => a.status === 'done');
+  if (empty) $('when').textContent = '';
+  if (empty) { $('nav').innerHTML = ''; return; }
+  const day = new Date(S.today + 'T12:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+  $('when').textContent = mine() ? `${day} · your files, week ${S.week}` : `${day} · ${UNIT()} ${S.week} of ${S.of_weeks} · replay of real ${watch() ? 'recall notices' : late() || why() ? 'USAID orders' : 'Walmart sales'}`;
+  $('next').disabled = mine() ? !S.to_order : S.finished;
+  $('next').textContent = mine() ? 'Download approved orders' : S.finished ? 'Last ' + UNIT() : waiting().length ? 'Hold to finish ' + UNIT() : 'Finish ' + UNIT();
+  $('nav').innerHTML = Object.entries(PAGES).map(([k, t]) =>
+    `<button data-p="${k}" ${k === page ? 'aria-current="page"' : ''}>${k === 'work' ? 'This ' + UNIT() : t}${k === 'work' && waiting().length ? ` (${waiting().length})` : ''}</button>`).join('');
+  const tab = $('nav').querySelector('[aria-current]');
+  glide($('nav'), 'nav', tab);
+  $('nav').scrollLeft = tab.offsetLeft - 40;      // on a phone, keep the open page's tab in view
+  $('nav').querySelectorAll('button').forEach(b => b.onclick = () => { page = b.dataset.p; draw(); });
+}
+
+function draw() {
+  frame();
+  if (S.missing) { $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>This isn't set up on this computer</h2><p>${watch() ? 'Recall watch needs its test run once. docs/desk.md says how.' : late() || why() ? 'This needs the USAID order file. docs/desk.md says how to set it up.' : 'The Walmart replay needs its sales data. Choose "Reorder: your files" to order from your own sales and stock.'}</p></section></div>`; return; }
+  ({work, files, trust, results, ask, log})[page]();
+}
+async function go(m) {
+  mode = m; localStorage.setItem('desk-mode', m);
+  page = 'work'; picked = null; D = null; asked = null;
+  find = ''; onlyOpen = onlySaved = false; closeMenu();
+  skeleton();
+  S = await api('state');
+  handoff(draw);
+}
+const rank = (a, b) => msgs() ? a.id - b.id : b.value - a.value;     // late orders arrive already ranked
+const name = s => s.replace(/\s*\(FORM(?:ER|AL)LY.*?\)/i, '').replace(/\s+/g, ' ').replace(/\b(LTD|[A-Z]{4,})\b/g, w => w[0] + w.slice(1).toLowerCase()).replace('Abbvie', 'AbbVie');   // the records shout
+const worth = a => watch() ? a.kind === 'supplier_review' ? '' : a.value ? num(a.value) + ' sold, all sellers' : 'Units not given' : why() ? '' : mine() && !S.money ? '' : usd(a.value);
+const about = a => late() ? ' · ' + a.title.split(': ').pop() : watch() ? a.kind === 'supplier_review' ? a.reason : '' : why() ? a.kind === 'quarter_note' ? a.title : a.reason : '';
+
+// ---------------------------------------------------------------- your files
+const TELL = {sales: ['Sales', 'A date, an item and units sold on each row. Daily is best, and a year or more helps. Store and price are optional.'],
+  stock: ['Stock', 'An item and units on hand on each row. Store, units on order, days to restock, pack size and minimum order are optional.']};
+
+function files() {
+  const ready = up.sales && up.stock;
+  const card = k => {
+    const v = up[k];
+    return `<section class="panel card"><h2>${TELL[k][0]}</h2><p>${TELL[k][1]}</p><label class="pickf">${v ? `<b>${esc(v.name)}</b>, ${num(v.rows)} rows. Choose another:` : 'Choose a CSV or Excel file'}<input type="file" accept=".csv,.txt,.tsv,.xlsx,.xlsm" data-f="${k}"></label>${
+      v ? `<div class="map">${v.fields.map(f => `<label for="${k}-${f.field}">${f.title}${f.required ? '' : ' <span class="mute">(optional)</span>'}</label><select id="${k}-${f.field}" data-k="${k}" data-field="${f.field}"><option value="">${f.required ? 'Choose a column' : 'Not in this file'}</option>${v.columns.map(c => `<option ${c === f.column ? 'selected' : ''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select><small>${f.column ? esc(v.samples[f.column].join(', ')) || 'Empty' : ''}</small>`).join('')}</div>` : ''}</section>`;
+  };
+  $('main').innerHTML = `<div class="cards">${S.empty ? '<p class="why">Load your sales and stock. The desk forecasts each item, writes this week\'s orders and asks you before anything counts as ordered. Your files stay on this computer. If you ask Claude about an item, that item\'s facts are sent to Anthropic.</p>' :
+    `<section class="panel card"><h2>Loaded now</h2><ul class="notes">${S.notes.map(([l, t]) => `<li class="${l}">${esc(t)}</li>`).join('')}</ul></section><p class="why">Next week, load both files again. The new sales also show how this week's orders turned out. Files for the same week replace this list and drop its approvals.</p>`}
+  <div class="files">${card('sales')}${card('stock')}</div>
+  ${ready ? `<section class="panel card"><h2>Check the columns above, then make the orders</h2><div class="nums"><label>Days to restock, if the file doesn't say <input id="lead" inputmode="numeric" value="${esc(lead)}"></label><label>Days between orders <input id="review" inputmode="numeric" value="${esc(review)}"></label></div><div class="wrong" role="alert">${esc(wrong)}</div><button class="btn main" id="load">Make this week's orders</button></section>` : `<div class="wrong" role="alert">${esc(wrong)}</div>`}</div>`;
+  $('main').querySelectorAll('input[type=file]').forEach(i => i.onchange = () => i.files[0] && guard(async () => {
+    const f = i.files[0]; wrong = ''; keepNums();
+    i.parentElement.firstChild.textContent = 'Reading ' + f.name;
+    try {
+      const r = await fetch(`/api/own/upload?kind=${i.dataset.f}&name=${encodeURIComponent(f.name)}`, {method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: f});
+      const j = await r.json();
+      if (!r.ok) throw Error(j.error);
+      up[i.dataset.f] = j;
+    } catch (e) { delete up[i.dataset.f]; wrong = e.message; }
+    if (page === 'files' && mine()) files();
+  }));
+  $('main').querySelectorAll('select').forEach(s => s.onchange = () => {
+    up[s.dataset.k].fields.find(f => f.field === s.dataset.field).column = s.value || null;
+    keepNums(); const id = s.id; files(); $(id).focus();
+  });
+  if ($('load')) $('load').onclick = () => guard(async () => {
+    keepNums(); wrong = '';
+    if (![lead, review].every(n => /^\d+$/.test(n))) { wrong = 'Days must be whole numbers.'; return files(); }
+    if (!S.empty && S.to_order && !confirm('Load these files? If they cover the same week, the current list and its approvals are dropped.')) return;
+        const maps = Object.fromEntries(['sales', 'stock'].map(k => [k, Object.fromEntries(up[k].fields.map(f => [f.field, f.column]))]));
+    try { S = await progress($('load'), () => api('load', {maps, lead_days: +lead, review: +review})); up = {}; picked = null; page = 'files'; draw(); $('main').scrollTop = 0; }
+    catch (e) { wrong = e.message; files(); }
+  });
+}
+const keepNums = () => { if ($('lead')) { lead = $('lead').value.trim(); review = $('review').value.trim(); } };
+
+// ---------------------------------------------------------------- this week
+function work() {
+  const groups = GROUPS.map(([k, t]) => {
+    const rows = S.list.filter(a => a.kind === k).sort((a, b) => (a.status !== 'waiting') - (b.status !== 'waiting') || rank(a, b));
+    if (!rows.length) return '';
+    const left = rows.filter(a => a.status === 'waiting').length;
+    return `<h2>${t}<span>${left ? left + ' to decide' : 'all decided'}</span></h2>` + rows.map(a =>
+      `<button class="row ${a.status === 'waiting' ? '' : 'closed'}" data-id="${a.id}" aria-current="${a.id === picked}"><b>${kept.has(keepKey(a)) ? KEPT : ''}${esc(late() || why() ? name(a.subject) : a.subject)}</b><span>${worth(a)}${worth(a) && k === 'shelf_check' ? ' a week' : ''}${esc(about(a))}</span> ${STATUS(a)}</button>`).join('');
+  }).join('');
+  $('main').innerHTML = `<div class="work" id="work"><section class="panel list" aria-label="Work list">${S.list.length ? TOOLS() : ''}${groups || `<p class="card">Nothing to do this ${UNIT()}.</p>`}<p class="card mute" id="none" hidden>No match in this list.</p></section><section class="panel detail" id="detail" aria-live="polite"></section></div>`;
+  if (S.list.length) tools();
+  $('main').querySelectorAll('.row').forEach(b => b.onclick = () => { pick(+b.dataset.id); $('work').classList.add('open'); });
+  const first = S.list.find(a => a.id === picked) || firstWaiting() || S.list[0];
+  if (first) pick(first.id);
+}
+const firstWaiting = () => GROUPS.map(([k]) => waiting().filter(a => a.kind === k).sort(rank)[0]).find(Boolean);
+
+async function pick(id) {
+  picked = id;
+  document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', +b.dataset.id === id));
+  const slow = setTimeout(() => { if (picked === id && $('detail')) $('detail').innerHTML = `<div class="skel-d skel" style="display:flex">${bones(7)}</div>`; }, 150);
+  try { const d = await api('action/' + id); clearTimeout(slow); if (picked === id && page === 'work') { D = d; detail(); } } catch (e) { say(e.message); } finally { clearTimeout(slow); }
+}
+
+function detail() {
+  if (late()) return lateDetail();
+  if (watch()) return watchDetail();
+  if (why()) return whyDetail();
+  const a = D, open = a.status === 'waiting', c = a.case, box = $('detail');
+  const yes = a.kind === 'shelf_check' ? 'Ask the store to check' : 'Approve order';
+  let h = `<button class="btn back">Back to list</button><h2>${esc(a.title)}</h2><p class="why">${esc(a.reason)}</p>`;
+  h += open ? `<div class="acts"><button class="btn main" id="yes">${yes}</button><button class="btn" id="no">${a.kind === 'shelf_check' ? 'Hold to skip' : 'Hold to order nothing'}</button>${c && S.claude ? `<button class="btn" id="op">${a.opinion ? 'Ask Claude again' : 'Second opinion from Claude'}</button>` : ''}</div>` : `<div>${STATUS(a)}</div>`;
+  if (a.opinion) {
+    const o = a.opinion, q = a.detail.lines && o.choice === 'order_less';
+    const w = {order_as_proposed: 'Order the full amount', order_less: `Order ${num(o.quantity)} instead`, order_nothing: 'Order nothing', check_shelf: 'Ask the store to look', wait: 'No need to check yet'}[o.choice];
+    h += `<div class="op"><b>Claude suggests: ${w}.</b> ${esc(o.reason)}${q && open ? ` <button class="btn" id="use">Use ${num(o.quantity)}</button>` : ''}</div>`;
+  }
+  if (c) h += chart(c, a.detail.lines && a.detail.lines[0].need) + facts(c, a);
+  if (a.detail.lines) h += lines(a.detail.lines, open);
+  box.innerHTML = h;
+  box.scrollTop = 0;
+  box.querySelector('.back').onclick = () => $('work').classList.remove('open');
+  extras();
+  box.querySelectorAll('td input').forEach(i => i.oninput = () => i.classList.toggle('edited', i.value !== i.defaultValue));
+  if (!open) return;
+  $('yes').onclick = () => decide(true);
+  hold($('no'), () => decide(false), () => 'This can\'t be undone. Go ahead?');
+  if ($('use')) $('use').onclick = () => { const i = box.querySelector('td input'); i.value = a.opinion.quantity; i.classList.add('edited'); i.focus(); };
+  if ($('op')) $('op').onclick = e => guard(async () => {
+    try { const o = await progress(e.target, () => api('opinion', {id: a.id})); if (picked === a.id) { D.opinion = o; } } finally { if (picked === a.id) detail(); }
+  });
+}
+
+// ---------------------------------------------------------------- late orders
+let redraw = () => {};
+const RMAX = 30, sum = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
+function flowGraph(o, keep) {
+  const cols = o.cols.map(() => new Map()), links = new Map();
+  const add = (c, id, label, it) => { const k = c + '|' + id; if (!cols[c].has(k)) cols[c].set(k, {k, c, id, label, items: []}); cols[c].get(k).items.push(it); return k; };
+  o.items.forEach((it, i) => {
+    const ks = o.path(it).map((v, c) => { const [id, label] = Array.isArray(v) ? v : [v, v]; return c === o.group && i >= keep ? add(c, '+', `+${o.items.length - keep} more`, it) : add(c, id, label, it); });
+    ks.slice(1).forEach((k, j) => { const e = ks[j] + '>' + k; if (!links.has(e)) links.set(e, {a: ks[j], b: k, items: []}); links.get(e).items.push(it); });
+  });
+  const w = n => sum(n.items, o.w);
+  const list = cols.map((m, c) => [...m.values()].sort((a, b) => (a.id === '+') - (b.id === '+') || (o.order && o.order[c] ? o.order[c].indexOf(a.id) - o.order[c].indexOf(b.id) : w(b) - w(a))));
+  return {cols: list, links: [...links.values()], n: list.reduce((t, c) => t + c.length, 0)};
+}
+function flow(o) {
+  let keep = o.most && o.items.length > o.most + 1 ? o.most : o.items.length, G = flowGraph(o, keep), focus = null, wide = null;
+  while (o.group != null && G.n > (o.max || RMAX) && keep > 1) G = flowGraph(o, --keep);
+  const box = o.box, nodes = new Map(G.cols.flat().map(n => [n.k, n])), total = Math.max(1, sum(o.items, o.w));
+  const btn = n => `<button type="button" class="rn ${o.cls && o.cls[n.c] ? o.cls[n.c][n.id] || '' : ''}" data-k="${esc(n.k)}" aria-pressed="false" title="${esc(n.label)}"><span>${esc(n.label)}</span><small>${o.size(sum(n.items, o.w))}</small></button>`;
+  const foot = () => {
+    const n = focus && nodes.get(focus), items = n ? n.items : o.items, one = o.open && items.length === 1 && items[0];
+    o.foot.innerHTML = `<div>${o.say(items, n)}</div><div>${one ? `<button type="button" class="btn">${o.openText}</button>` : !wide && o.list ? 'Select one for details.' : o.hint}</div>`;
+    if (one) o.foot.querySelector('button').onclick = () => o.open(one);
+    if (wide) lines();  // the footer can change height, which moves the boxes
+  };
+  const paint = () => {
+    const on = focus ? new Set(nodes.get(focus).items) : null, hit = items => !on || items.some(r => on.has(r));
+    box.querySelectorAll('.rn').forEach(b => { const n = nodes.get(b.dataset.k); b.classList.toggle('dim', !hit(n.items)); b.setAttribute('aria-pressed', String(focus === n.k)); b.querySelector('small').textContent = o.size(sum(on && hit(n.items) ? n.items.filter(r => on.has(r)) : n.items, o.w)); });
+    box.querySelectorAll('path').forEach((e, i) => e.classList.toggle('dim', !hit(G.links[i].items)));
+    foot();
+  };
+  const wire = () => box.querySelectorAll('.rn').forEach(b => b.onclick = () => { focus = focus === b.dataset.k ? null : b.dataset.k; paint(); });
+  const desktop = () => {
+    box.innerHTML = `<div class="rip" style="grid-template-columns:${o.widths};column-gap:${o.gap || 30}px"><svg aria-hidden="true">${G.links.map(l => `<path class="${o.hot && l.items.filter(o.hot).length > l.items.length * (o.hotAt || 0) ? 'hot' : ''}" stroke-width="${(1 + (o.thick || 7) * Math.sqrt(sum(l.items, o.w) / total)).toFixed(1)}"/>`).join('')}</svg>${G.cols.map((c, i) => `<div class="rc"><h3>${o.cols[i]}</h3><div>${c.map(btn).join('')}</div></div>`).join('')}</div>`;
+    wire();
+  };
+  const lines = () => {
+    const f = box.querySelector('.rip').getBoundingClientRect(), at = {};
+    box.querySelectorAll('.rn').forEach(b => { const q = b.getBoundingClientRect(); at[b.dataset.k] = {l: q.left - f.left, r: q.right - f.left, y: q.top - f.top + q.height / 2}; });
+    box.querySelectorAll('path').forEach((e, i) => { const a = at[G.links[i].a], b = at[G.links[i].b], m = (a.r + b.l) / 2; e.setAttribute('d', `M${a.r},${a.y}C${m},${a.y} ${m},${b.y} ${b.l},${b.y}`); });
+  };
+  const phone = () => {  // too narrow for lines: a plain list, or the same steps stacked
+    if (o.list) {
+      box.innerHTML = `<div class="ripl">${o.items.map((r, i) => `<button type="button" class="q" data-i="${i}">${o.list(r)}</button>`).join('')}</div>`;
+      box.querySelectorAll('.q').forEach(b => b.onclick = () => o.open(o.items[+b.dataset.i]));
+    } else {
+      box.innerHTML = `<div class="steps">${G.cols.map((c, i) => `<div><h3>${i + 1}. ${o.cols[i]}</h3><div>${c.map(btn).join('')}</div></div>`).join('')}</div>`;
+      wire();
+    }
+  };
+  const fit = () => {
+    if (!box.isConnected) return;
+    const w = box.clientWidth >= 640;
+    if (w !== wide) { wide = w; focus = null; (w ? desktop : phone)(); w || !o.list ? paint() : foot(); } else if (w) lines();
+  };
+  fit();
+  redraw = fit;
+  return fit;
+}
+
+addEventListener('resize', () => redraw());
+const LATE = ['Over 10%', '5 to 10%', '2 to 5%', 'Under 2%'], band = v => LATE[v > .1 ? 0 : v > .05 ? 1 : v > .02 ? 2 : 3];
+const date = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+
+function lateDetail() {
+  const a = D, open = a.status === 'waiting', box = $('detail'), ls = a.detail.lines, gone = a.kind === 'overdue';
+  box.innerHTML = `<button class="btn back">Back to list</button><h2>${esc(name(a.title))}</h2><p class="why">${esc(a.reason)}</p>
+  ${open ? '<div class="acts"><button class="btn main" id="yes">Approve message</button><button class="btn" id="no">Hold to skip</button></div>' : `<div>${STATUS(a)}</div>`}
+  <div><div id="rip"></div><div class="rip-f" id="rip-f" aria-live="polite"></div></div>
+  <h3>Lines in this message</h3>
+  <div class="scroll"><table class="lates"><thead><tr>${open ? '<th>Ask</th>' : ''}<th>Order line</th><th>Product</th><th>Due</th>${gone ? '<th>Days past</th>' : '<th>Model\'s chance late</th>'}<th>Value</th></tr></thead><tbody>${ls.map(l =>
+    `<tr>${open ? `<td><input type="checkbox" checked data-row="${esc(l.row)}" aria-label="Ask about line ${esc(l.row)}"></td>` : ''}<td>${esc(l.order)}<br><span class="mute">line ${esc(l.row)}</span></td><td>${esc(l.item)}<br><span class="mute">${gone ? 'for ' + esc(l.country) : esc(l.why)}</span></td><td>${date(l.due)}</td><td>${gone ? -l.days : pct(l.p_late)}</td><td>${usd(l.value)}</td></tr>`).join('')}</tbody></table></div>
+  <h3>The message</h3><pre class="msgt">${esc(a.detail.draft)}</pre>
+  <p class="mute">Nothing is sent. Approved messages download as a text file.${open && ls.length > 1 ? ' Lines you untick are left out when you approve.' : ''}</p>`;
+  box.scrollTop = 0;
+  box.querySelector('.back').onclick = () => $('work').classList.remove('open');
+  extras();
+  const last = gone ? l => l.days < -30 ? 'Over 30 days late' : l.days < -7 ? '8 to 30 days late' : 'Up to 7 days late' : l => band(l.p_late);
+  flow({box: $('rip'), foot: $('rip-f'), cols: ['Supplier', 'Order line', 'Product', 'Going to', gone ? 'So far' : 'Model\'s chance late'], widths: '1.1fr 1fr 1.4fr 1fr 1fr', items: ls, w: l => l.value, size: usd,
+    path: l => [[a.subject, name(a.subject)], [l.row, 'Line ' + l.row], l.item, l.country, last(l)], order: gone ? {} : {4: LATE}, cls: {4: gone ? {'Over 30 days late': 'hot'} : {[LATE[0]]: 'hot'}},
+    hot: l => gone ? l.days < -30 : l.p_late > .1, hotAt: .5, group: 1, most: 14,
+    say: (rows, n) => `<b>${n ? esc(n.label) : 'This message'}</b>: ${rows.length} ${rows.length === 1 ? 'line' : 'lines'} worth ${usd(sum(rows, l => l.value))}${gone ? '' : `, ${usd(sum(rows, l => l.value * l.p_late))} likely late`}.`,
+    hint: 'Select a box to follow only its lines.'});
+  if (!open) return;
+  $('yes').onclick = () => decide(true);
+  hold($('no'), () => decide(false), () => 'This can\'t be undone. Go ahead?');
+}
+
+function lateResults() {
+  const r = S.test, t = r.test, n = String(r.messages), b = t.budgets[n], d = t.gain[n][r.model], f = S.so_far;
+  const title = d[1] > 0 ? `"${r.rule}" picks better than the model` : d[2] < 0 ? `The model picks better than "${r.rule.toLowerCase()}"` : 'The model did not clearly beat a simple rule';
+  const share = x => pct(x, x < 1 && x >= .995 ? 1 : 0);      // 99.6% is not 100%
+  const tight = Object.keys(t.budgets)[0], tm = t.budgets[tight], c = t.closed, cm = c.budgets[tight];
+  $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>${title}</h2>
+  <p>So the desk uses the simplest one: message about the lines due soonest. With ${n} messages a week, ${share(b[r.rule].value_share)} of the dollars that came late had been asked about in time, against ${share(b[r.model].value_share)} using the model. With only ${tight} a week the simple rule did worse, ${share(tm[r.rule].value_share)} against ${share(tm[r.model].value_share)}.</p>
+  <p>Tested on ${t.weeks} weeks from ${date(r.from)}. Only ${num(t.late_lines)} of ${num(t.lines)} lines came late, so small gaps between rules mean little. The rule was picked on ${r.chosen_on.weeks} earlier weeks, where three rules tied and the simplest one won.</p>
+  <div class="scroll"><table><thead><tr><th>Who to message by</th>${Object.keys(t.budgets).map(k => `<th>${k} a week</th>`).join('')}<th>Late lines found, ${n} a week</th></tr></thead><tbody>${Object.keys(b).map(k =>
+    `<tr><td>${k === r.rule ? `<b>${esc(k)}</b>, used here` : esc(k)}</td>${Object.keys(t.budgets).map(m => `<td>${share(t.budgets[m][k].value_share)}</td>`).join('')}<td>${b[k].late_lines} of ${t.late_lines}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mute">Share of late dollars that were in a message 3 to 42 days before the date. Every rule sends the same number of messages, up to ${r.lines} lines each. A message in time is not proof that the delay would have been avoided.</p>
+  <p class="mute">${t.late_lines - c.late_lines} of the ${t.late_lines} late lines could still have been asked about when the test ended. Without them, ${tight} messages a week found ${cm[r.rule].late_lines} of ${c.late_lines} with the simple rule and ${cm[r.model].late_lines} with the model. That count was added after seeing the result.</p></section>
+  <section class="panel card"><h2>Your weeks so far</h2><p>${f.late ? f.late === 1 ? `One line has come late, worth ${usd(f.late_value)}. You had ${f.asked ? '' : 'not '}asked about it in time.` : `${f.late} lines have come late. You had asked about ${f.asked} of them in time, worth ${usd(f.asked_value)} of ${usd(f.late_value)}.` : 'No line you could have asked about has come late yet.'}</p>${pastTable()}</section></div>`;
+}
+
+// ---------------------------------------------------------------- recall watch and why it moved
+const buttons = (open, yes) => open ? `<div class="acts"><button class="btn main" id="yes">${yes}</button><button class="btn" id="no">Hold to skip</button></div>` : `<div>${STATUS(D)}</div>`;
+const theText = open => `<h3>The text to send</h3><pre class="msgt">${esc(D.detail.draft)}</pre><p class="mute">To: ${esc(D.detail.to)}. Nothing is sent. Approved text downloads as a file.${open && (D.detail.lines || []).length > 1 ? ' Anything you untick is left out when you approve.' : ''}</p>`;
+const tick = (open, l, t) => open ? `<td><input type="checkbox" checked data-row="${esc(l.row)}" aria-label="Include ${esc(t)}"></td>` : '';
+function wire(open) {
+  const box = $('detail');
+  box.scrollTop = 0;
+  box.querySelector('.back').onclick = () => $('work').classList.remove('open');
+  extras();
+  if (open) { $('yes').onclick = () => decide(true); hold($('no'), () => decide(false), () => 'This can\'t be undone. Go ahead?'); }
+}
+const month = m => m ? new Date(m + '-15T12:00').toLocaleDateString('en-US', {month: 'short', year: 'numeric'}) : 'Not given';
+
+function watchDetail() {
+  const a = D, f = a.detail.fact, open = a.status === 'waiting', past = a.detail.past;
+  $('detail').innerHTML = `<button class="btn back">Back to list</button><h2>${esc(a.title)}</h2><p class="why">${esc(a.reason)}</p>
+  ${buttons(open, past ? 'Approve questions' : 'Approve steps')}
+  ${past ? `<h3>Its recalls</h3><div class="scroll"><table class="words"><thead><tr><th>Recalled</th><th>Product</th><th>Hazard</th><th></th></tr></thead><tbody>${[{date: f.recall_date, product: f.product, hazard: f.hazard, url: f.url}, ...past].map(p => `<tr><td>${date(p.date)}</td><td>${esc(p.product)}</td><td>${esc(p.hazard)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">Notice</a></td></tr>`).join('')}</tbody></table></div>`
+    : cells([['Recalled', date(f.recall_date)], ['Last sold', month(f.sale_end)], ['Units sold, all sellers', f.units_us ? num(f.units_us) : 'Not given'], ['Hazard', esc(f.hazard)], ['Supplier', esc(f.supplier || 'Not given')], ['For customers', esc(f.remedy || 'See notice')]]) + `<p class="why">${esc(f.hazard_text)} <a href="${esc(f.url)}" target="_blank" rel="noopener">Read the notice</a></p>`}
+  <h3>${past ? 'Questions' : 'Steps'}</h3><table class="words"><tbody>${a.detail.lines.map(l => `<tr>${tick(open, l, l.step)}<td>${esc(l.step)}</td></tr>`).join('')}</tbody></table>
+  ${theText(open)}`;
+  wire(open);
+}
+
+let cut = 'supplier_id';
+function whyDetail() {
+  const a = D, d = a.detail, open = a.status === 'waiting';
+  if (a.kind === 'ask_supplier') {
+    $('detail').innerHTML = `<button class="btn back">Back to list</button><h2>${esc(name(a.title))}</h2><p class="why">${esc(a.reason)}</p>${buttons(open, 'Approve message')}
+    <h3>Late lines</h3><div class="scroll"><table class="words"><thead><tr>${open ? '<th>Ask</th>' : ''}<th>Order line</th><th>Product</th><th>Due</th><th>Arrived</th><th>Days late</th></tr></thead><tbody>${d.lines.map(l =>
+      `<tr>${tick(open, l, 'line ' + l.row)}<td>${esc(l.order)}<br><span class="mute">line ${esc(l.row)}</span></td><td>${esc(l.item)}<br><span class="mute">for ${esc(l.country)}</span></td><td>${date(l.due)}</td><td>${l.came ? date(l.came) : 'Not yet'}</td><td>${l.came ? l.days : l.days + ' so far'}</td></tr>`).join('')}</tbody></table></div>${theText(open)}`;
+    return wire(open);
+  }
+  const rows = d.cuts[cut], big = rows.filter(r => Math.abs(r.points) >= .05).sort((x, y) => Math.abs(y.points) - Math.abs(x.points)), top = big.slice(0, 8), rest = rows.filter(r => !top.includes(r));
+  const all = k => sum(rows, r => -r[k]), left = k => sum(rest, r => -r[k]), max = Math.max(...top.map(r => Math.abs(r.points)), .1);
+  const of = (l, n) => n ? `${l} of ${n}` : 'No lines';
+  const pt = v => { const s = Math.abs(v).toFixed(1); return (s === '0.0' ? '' : v > 0 ? '+' : '−') + s; };
+  const bar = v => `<svg class="pm" viewBox="-50 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect x="${v < 0 ? 50 * v / max : 0}" width="${Math.max(.5, 50 * Math.abs(v) / max)}" height="12" fill="${v < 0 ? '#b83427' : '#2b5c8a'}"/><line x1="0" x2="0" y2="12" stroke="#5d6873"/></svg>`;
+  $('detail').innerHTML = `<button class="btn back">Back to list</button><h2>${esc(a.title)}</h2><p class="why">${esc(a.reason)} Change: ${pt(-d.change[0])} points, likely between ${pt(-d.change[2])} and ${pt(-d.change[1])}.</p>${buttons(open, 'Approve note')}
+  ${trend(S.so_far.quarters)}
+  <h3>Where the change happened</h3><div><div class="seg" role="group" aria-label="Split by">${Object.entries(d.names).map(([k, t]) => `<button data-c="${k}" aria-pressed="${k === cut}">${t}</button>`).join('')}</div></div>
+  <div class="scroll"><table class="moves"><thead><tr><th>${d.names[cut]}</th><th>Late lines, ${d.before}</th><th>Late lines, ${d.quarter}</th><th>Got better or worse</th><th>More or fewer lines</th><th>Total points</th><th></th></tr></thead><tbody>${top.map(r =>
+    `<tr><td>${esc(cut === 'supplier_id' ? name(r.name) : r.name)}</td><td>${of(r.late0, r.n0)}</td><td>${of(r.late1, r.n1)}</td><td>${pt(-r.rate)}</td><td>${pt(-r.mix)}</td><td><b>${pt(-r.points)}</b></td><td>${bar(-r.points)}</td></tr>`).join('')}${rest.length ? `<tr><td>${rest.length} others</td><td>${sum(rest, r => r.late0)} of ${sum(rest, r => r.n0)}</td><td>${sum(rest, r => r.late1)} of ${sum(rest, r => r.n1)}</td><td>${pt(left('rate'))}</td><td>${pt(left('mix'))}</td><td><b>${pt(left('points'))}</b></td><td></td></tr>` : ''}
+    <tr class="total"><td>Whole change</td><td>${d.counts[1]} of ${d.counts[0]}</td><td>${d.counts[3]} of ${d.counts[2]}</td><td>${pt(all('rate'))}</td><td>${pt(all('mix'))}</td><td><b>${pt(all('points'))}</b></td><td></td></tr></tbody></table></div>
+  <p class="mute">Points of the on-time rate. "Got better or worse" is the group's own late rate changing. "More or fewer lines" is its share of the lines changing. Together they add up to the whole change. They show where it happened, not why.</p>
+  ${theText(open)}`;
+  glide($('detail').querySelector('.seg'), 'cut', $('detail').querySelector('[data-c][aria-pressed=true]'));
+  $('detail').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const y = $('detail').scrollTop; cut = b.dataset.c; whyDetail(); $('detail').scrollTop = y; $('detail').querySelector(`[data-c="${cut}"]`).focus({preventScroll: true}); });
+  wire(open);
+}
+function trend(q) {
+  const W = 720, H = 150, lo = Math.min(.8, ...q.map(r => r[1])) - .02, x = i => 46 + (W - 76) * i / Math.max(1, q.length - 1), y = v => 14 + 104 * (1 - v) / (1 - lo);
+  const every = Math.ceil(q.length / 8);
+  return `<figure style="margin:0"><figcaption class="mute">Lines delivered on time, by quarter they were due</figcaption><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${q.map(r => r[0] + ' ' + pct(r[1])).join(', ')}">
+  ${[1, .9, .8].map(v => `<line x1="46" x2="${W - 20}" y1="${y(v)}" y2="${y(v)}" stroke="#e1e5ea"/><text x="40" y="${y(v) + 4}" text-anchor="end">${pct(v, 0)}</text>`).join('')}
+  <polyline points="${q.map((r, i) => x(i) + ',' + y(r[1])).join(' ')}" fill="none" stroke="#8fb0cf" stroke-width="2"/>
+  ${q.map((r, i) => `<circle cx="${x(i)}" cy="${y(r[1])}" r="${i === q.length - 1 ? 5 : 3.5}" fill="${i === q.length - 1 ? '#2b5c8a' : '#8fb0cf'}"><title>${r[0]}: ${pct(r[1])} of ${r[2]} lines</title></circle>${(q.length - 1 - i) % every ? '' : `<text x="${x(i)}" y="140" text-anchor="middle">${r[0]}</text>`}`).join('')}</svg></figure>`;
+}
+
+function watchResults() {
+  const t = S.test.test, g = t.gap, f = S.so_far, r = S.test.reader;
+  $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>${g[1] > 0 ? 'A supplier recalled before is more likely to be recalled again' : 'Earlier recalls did not clearly predict the next one'}</h2>
+  <p>From 2020 to ${date(S.test.test_to)}, ${t.repeat.again} of ${t.repeat.cases} repeat cases (${pct(t.repeat.share, 0)}) were followed by another recall within a year. For first-time suppliers it was ${t.first.again} of ${t.first.cases} (${pct(t.first.share, 0)}). The gap is ${num(100 * g[0])} points, likely between ${num(100 * g[1])} and ${num(100 * g[2])}.</p>
+  <p class="mute">This doesn't make a supplier unsafe. Large suppliers sell more products, so they have more to recall, and sales volumes are not public. A rough count over all years was seen first, so the test years were not completely new.</p></section>
+  <section class="panel card"><h2>It chose the right stock action on ${r.right} of ${r.of} test notices</h2><p>The action comes from the last month of sale, which is read from the notice's text. These notices were set aside while the reader was written. Claude made the answer key, and no second person has checked it.</p>
+  <p class="mute">Nobody outside Home Depot can see what stock was left, so the desk can't show that an action was needed or that it helped.</p></section>
+  <section class="panel card"><h2>Your months so far</h2><p>${f.recalls} ${f.recalls === 1 ? 'recall' : 'recalls'}, ${f.still_selling} of them still on sale when recalled.</p>${pastTable()}</section></div>`;
+}
+function whyResults() {
+  const r = S.test, t = r.test, used = t[r.rule], b = t['Biggest part of the change'];
+  $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>What moved the number is a poor guide to who will be late next</h2>
+  <p>So the desk uses the split to explain the change, and a simple rule to choose who to ask. Asking the ${r.ask} suppliers with the highest late rate found ${used.found} of the next quarter's ${used.late} late lines (${pct(used.share, 0)}). Asking the ${r.ask} biggest parts of the change found ${b.found} (${pct(b.share, 0)}).</p>
+  <div class="scroll"><table><thead><tr><th>Who to ask</th><th>Earlier quarters</th><th>Test quarters</th><th>Against most late lines, points</th></tr></thead><tbody>${Object.entries(t).map(([k, v]) => `<tr><td>${k === r.rule ? `<b>${esc(k)}</b>, used here` : esc(k)}</td><td>${pct(r.chosen_on[k].share, 0)}</td><td>${pct(v.share, 0)}</td><td>${v.gap[0] ? `${num(100 * v.gap[0])} (${num(100 * v.gap[1])} to ${num(100 * v.gap[2])})` : 'Same'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mute">Share of the next quarter's late lines that came from the suppliers asked, over ${r.quarters} quarters from Q3 2012. The rule was picked on 14 earlier quarters, by one late line, and the two simple rules tied on the test. Real USAID health-supply orders, not Home Depot orders.</p></section>
+  <section class="panel card"><h2>The parts add up to the whole change</h2><p>Checked for every quarter and all four ways to split it.</p></section>
+  <section class="panel card"><h2>Suppliers you asked about</h2><p>${S.past.length ? 'What they did the next quarter. Nobody was really asked, so this is not an effect of asking.' : 'Approve a message and finish the quarter to see what the supplier did next.'}</p>${pastTable()}</section></div>`;
+}
+
+const decide = approve => guard(async () => {
+  const qty = {};
+  if (msgs() && approve) {
+    const boxes = [...$('detail').querySelectorAll('td input')];
+    if (boxes.length && !boxes.some(i => i.checked)) return say('Keep at least one ticked, or skip it.');
+    boxes.filter(i => !i.checked).forEach(i => qty[i.dataset.row] = 0);
+    S = await api('decide', {id: D.id, approve, qty});
+    const n = firstWaiting(); picked = n ? n.id : D.id; return draw();
+  }
+  if (!msgs()) for (const i of $('detail').querySelectorAll('td input')) {
+    if (!/^\d+$/.test(i.value)) { i.focus(); return say('Quantities must be whole numbers, 0 or more.'); }
+    if (i.value !== i.defaultValue) qty[i.dataset.row] = +i.value;
+  }
+  S = await api('decide', {id: D.id, approve, qty});
+  const n = firstWaiting();
+  picked = n ? n.id : D.id;
+  draw();
+});
+
+const lines = (ls, open) => mine() ? myLines(ls, open) : `<div class="scroll"><table><thead><tr><th>Item</th><th>In stock</th><th>Likely to sell, 2 weeks</th><th>Stock needed</th><th>Order</th><th>Cost at shelf price</th></tr></thead><tbody>${ls.map(l =>
+  `<tr><td>${esc(l.item)}</td><td>${num(l.on_hand)}</td><td>${num(l.typical)}</td><td>${num(l.need)}</td><td>${open ? `<input inputmode="numeric" aria-label="Order quantity for ${esc(l.item)}" data-row="${l.row}" value="${l.qty}">` : num(l.qty)}</td><td>${usd(l.qty * l.price)}</td></tr>`).join('')}</tbody></table></div>`;
+
+const myLines = (ls, open) => {      // the order comes right after the item, so it is never the column that gets cut off
+  const mixed = new Set(ls.map(l => l.cover)).size > 1, coming = ls.some(l => l.coming);
+  const cols = [['Item', l => esc(l.item)],
+    ['Order', l => open ? `<input inputmode="numeric" aria-label="Order quantity for ${esc(l.item)}" data-row="${l.row}" value="${l.qty}">` : num(l.qty)],
+    ['On hand', l => num(l.on_hand)], ...(coming ? [['On order', l => num(l.coming)]] : []),
+    ...(mixed ? [['Must last', l => l.cover + ' days']] : []),
+    [mixed ? 'Likely to sell' : `Likely to sell, ${ls[0].cover} days`, l => num(l.typical)], ['Stock needed', l => num(l.need)],
+    ...(S.money ? [['Value', l => l.price == null ? 'No price' : usd(l.qty * l.price)]] : [])];
+  return `<div class="scroll"><table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${cols.map(c => `<td>${c[1](l)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
+
+function facts(c, a) {
+  if (mine()) return cells([['On hand', num(c.on_hand)], ['On order', num(c.on_the_way)], ['Days to restock', c.days_to_restock],
+    [`Same ${c.days_this_order_must_last} days last year`, c.same_period_last_year == null ? 'No data' : num(c.same_period_last_year)],
+    ...(c.price_now == null ? [] : [['Price', '$' + c.price_now.toFixed(2)]]),
+    ...(c.other_stores_units_last_4_weeks == null ? [] : [['Other stores, last 4 weeks', num(c.other_stores_units_last_4_weeks)], ['Other stores, 4 weeks before', num(c.other_stores_units_4_weeks_before)]])]);
+  const f = [['In stock', num(c.on_hand)], ['Same two weeks last year', num(c.same_two_weeks_last_year)],
+    ['Price now', '$' + c.price_now.toFixed(2)], ['Price 8 weeks ago', '$' + c.price_eight_weeks_ago.toFixed(2)],
+    ['Other stores, last 4 weeks', num(c.other_stores_units_last_4_weeks)], ['Other stores, 4 weeks before', num(c.other_stores_units_4_weeks_before)]];
+  return cells(f);
+}
+const cells = f => `<div class="facts">${f.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+
+function chart(c) {
+  const v = c.weekly_sales_last_26_weeks, W = 720, H = 170, top = Math.max(...v, 1), bw = (W - 40) / v.length;
+  const y = n => 140 - 118 * n / top;
+  return `<figure style="margin:0"><figcaption class="mute">Units sold per week, last 26 weeks</figcaption><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Weekly units: ${v.join(', ')}">
+  <line x1="40" x2="${W}" y1="${y(top)}" y2="${y(top)}" stroke="#e1e5ea"/><text x="34" y="${y(top) + 4}" text-anchor="end">${num(top)}</text><text x="34" y="144" text-anchor="end">0</text><line x1="40" x2="${W}" y1="140" y2="140" stroke="#ccd3da"/>
+  ${v.map((n, i) => `<rect x="${41 + i * bw}" y="${y(n)}" width="${bw - 3}" height="${140 - y(n)}" fill="${i === v.length - 1 ? '#2b5c8a' : '#8fb0cf'}"><title>${num(n)} units</title></rect>`).join('')}
+  <text x="41" y="160">26 weeks ago</text><text x="${W}" y="160" text-anchor="end">last week</text></svg></figure>`;
+}
+
+// ---------------------------------------------------------------- permissions
+function trust() {
+  const L = {off: 'Off', ask: 'Ask me first', auto: 'Do it alone'};
+  const intro = msgs() ? 'The agent never contacts anyone by itself. It writes the text and you decide.' : `Every kind of action starts at "Ask me first". It can move to "Do it alone" after 20 of your decisions with 90% approved unchanged, and 20 checked results with 90% good. If fewer than 8 of the last 10 go well, the agent goes back to asking by itself.`;
+  $('main').innerHTML = `<div class="cards"><p class="why">${intro}</p>${S.record.map(r => `<section class="panel card"><h2>${r.title}</h2><p>${
+    !r.can_earn_auto ? `Always asks. ${esc(r.why_not)}` :
+    `You approved ${r.agreed} of ${r.decided} without changes. ${r.good} of ${r.results} checked results went well.${r.level !== 'auto' ? (r.earned ? ' <b>It has earned the right to do this alone.</b>' : ' Not earned yet.') : ''}`}</p><div class="seg" role="group" aria-label="${r.title}">${Object.entries(L).filter(([k]) => k !== 'auto' || r.can_earn_auto).map(([k, t]) =>
+    `<button data-k="${r.kind}" data-l="${k}" aria-pressed="${r.level === k}" ${k === 'auto' && !r.earned && r.level !== 'auto' ? 'disabled' : ''}>${t}</button>`).join('')}</div></section>`).join('')}<p class="mute">A change applies from next ${UNIT()}'s list.${mine() ? ' "Do it alone" puts an order in the download without asking. Nothing is ever sent.' : ''}${msgs() ? '' : ' A store order with a data problem still comes to you, whatever the setting.'}</p></div>`;
+  $('main').querySelectorAll('.seg').forEach((b, i) => glide(b, mode + i, b.querySelector('[aria-pressed=true]')));
+  $('main').querySelectorAll('.seg button').forEach(b => b.onclick = () => guard(async () => { S = await api('level', {kind: b.dataset.k, level: b.dataset.l}); draw(); }));
+}
+
+// ---------------------------------------------------------------- results
+const pastTable = () => S.past.length ? `<div class="scroll"><table><thead><tr><th>Action</th><th>${Cap(UNIT())}</th><th>By</th><th>How it went</th></tr></thead><tbody>${S.past.map(p => `<tr><td>${esc(late() || why() ? name(p.title) : p.title)}</td><td>${p.step}</td><td>${p.decided_by === 'agent' ? 'Agent' : 'You'}</td><td>${esc(p.outcome)} ${p.good == null ? '' : p.good ? '<i class="tag ok">Good</i>' : '<i class="tag risk">Not good</i>'}</td></tr>`).join('')}</tbody></table></div>` : '';
+
+function myResults() {
+  const t = S.test;
+  $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>${t.past_weeks_tried ? `On your last ${t.past_weeks_tried} testable weeks, the forecast was enough ${pct(t.covered, 0)} of the time` : 'Not enough history to test yet'}</h2>
+  <p>${t.past_weeks_tried ? `The aim is ${pct(t.aim, 0)}. ${t.covered < t.aim - .05 ? 'It fell short, so expect more empty shelves than planned. ' : ''}Method: ${esc(t.method.toLowerCase())}. It was picked on earlier weeks, then checked on these.` : `Using ${esc(t.method.toLowerCase())} until there is more history to compare methods on.`}</p>
+  <p class="mute">Sales hide demand on days the shelf was already empty, so the real need can be higher. The learned forecast from the Walmart replay isn\'t used here, because it was only tested on Walmart sales.</p></section>
+  <section class="panel card"><h2>How your orders turned out</h2><p>${S.past.length ? '' : 'Load newer files once an order has had time to arrive and sell.'}</p>${pastTable()}</section></div>`;
+}
+
+function results() {
+  if (mine()) return myResults();
+  if (late()) return lateResults();
+  if (watch()) return watchResults();
+  if (why()) return whyResults();
+  const t = S.test, f = S.so_far, q = String(t.service);
+  const base = t.same_stock['Textbook safety stock'], best = t.test[t.chosen][q];
+  const rows = [[t.chosen, best.avg_stock, best.fill_rate, best.empty_share, best.lost_units], ...Object.entries(t.same_stock).map(([k, v]) => [k, v.avg_stock, v.fill_rate, v.empty_share, v.lost_units])];
+  const s = base.lost_sales_avoided;
+  $('main').innerHTML = `<div class="cards">
+  <section class="panel card"><h2>${s[1] > 0 ? `${pct(s[0], 0)} fewer lost sales than the textbook method, holding the same stock` : 'No clear gain over the textbook method'}</h2>
+  <p>Tested on ${t.items.toLocaleString()} item and store pairs from ${t.test_from} to ${t.test_to}, weeks the model had not seen. 95% range for the gain: ${pct(s[1], 0)} to ${pct(s[2], 0)}.</p>
+  <div class="scroll"><table><thead><tr><th>Method</th><th>Average stock per item</th><th>Wanted units sold</th><th>Time out of stock</th><th>Units lost</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1].toFixed(1)}</td><td>${pct(r[2])}</td><td>${pct(r[3])}</td><td>${num(r[4])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mute">Stock is worked out by replaying each method's own orders against real sales. It is not Walmart's stock. Sales can hide days when the shelf was already empty.</p></section>
+  <section class="panel card"><h2>Your weeks so far</h2><p>${f.fill_rate == null ? 'Finish two weeks to see how the orders are doing.' : `${pct(f.fill_rate)} of wanted units were in stock. ${num(f.lost)} of ${num(f.wanted)} were lost.`}</p>
+  ${pastTable()}</section></div>`;
+}
+
+// ---------------------------------------------------------------- questions and log
+function ask() {
+  $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>Ask about this ${UNIT()}</h2><p>Claude looks things up and answers. It can't approve anything. Each number is checked against what it looked up.</p>
+  ${S.claude ? `<form id="f"><input id="q" aria-label="Your question" maxlength="1000" value="${esc(asked ? asked.q : '')}" placeholder="${watch() ? 'Which recall is the most urgent?' : why() ? 'Why did on-time delivery change?' : late() ? 'Which supplier is most at risk?' : 'Which store needs the most attention?'}"><button class="btn main">Ask</button></form>` : '<p class="tag warn">Claude isn\'t set up on this computer. Everything else works without it.</p>'}
+  <div class="ans" aria-live="polite">${asked ? (asked.a ? esc(asked.a.text) : 'Looking it up') : ''}</div>
+  ${asked && asked.a && asked.a.unsupported.length ? `<p class="tag risk">Couldn't confirm these numbers: ${esc(asked.a.unsupported.join(', '))}</p>` : ''}</section></div>`;
+  if ($('f')) $('f').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (q) guard(async () => {
+    asked = {q}; ask();
+    try { asked.a = await progress($('f').querySelector('button'), () => api('ask', {question: q})); } catch (x) { asked = null; throw x; } finally { if (page === 'ask') ask(); }
+  }); };
+}
+const log = () => { $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>Everything that happened</h2><ul class="log">${S.log.map(l => `<li><span>${Cap(UNIT())} ${l.step}</span><span>${l.who === 'you' ? 'You' : 'Agent'}</span><div>${esc(late() || why() ? name(l.text) : l.text)}</div></li>`).join('')}</ul></section>${WEB ? '<section class="panel card"><h2>Start over</h2><p>Goes back to the first ' + UNIT() + ' and forgets what you decided here.</p><div><button class="btn" id="again">Hold to start over</button></div></section>' : ''}</div>`;
+  if (WEB) hold($('again'), () => guard(async () => { S = await progress($('again'), () => api('restart')); picked = null; page = 'work'; draw(); }), () => 'Start over and forget your decisions?');
+};
+
+$('dl').onclick = () => {
+  if (!WEB) return location.href = `/api/${mode}/messages.txt`;
+  guard(async () => {
+    const f = await api('messages.txt'), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([f.text], {type: 'text/plain'})); a.download = f.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+};
+if (WEB) {
+  document.body.classList.add('web');
+  document.querySelector('header h1').insertAdjacentHTML('beforebegin', '<a class="home" href="../">Findings</a>');
+  document.body.insertAdjacentHTML('beforeend', '<footer>Real public records from USAID and the Consumer Product Safety Commission. Runs in your browser: your choices stay here and nothing is sent. Not affiliated with The Home Depot.</footer>');
+}
+const undecided = () => { const n = waiting().length; return `${n} ${n === 1 ? 'action is' : 'actions are'} undecided. ${msgs() ? 'Nothing will be approved' : 'Nothing will be ordered'} for ${n === 1 ? 'it' : 'them'}.`; };
+hold($('next'), () => guard(async () => {
+  if (mine()) { location.href = '/api/own/orders.csv'; return; }
+  try { S = await progress($('next'), () => api('next', {})); picked = null; page = 'work'; } finally { draw(); }
+}), () => `${undecided()} Finish the ${UNIT()} anyway?`, () => !mine() && waiting().length > 0, () => `${undecided()} Keep holding to finish anyway.`);
+go(mode).then(() => S.missing && !WEB && go('own')).catch(e => { $('when').textContent = 'Could not load'; $('main').innerHTML = `<div class="cards"><section class="panel card"><h2>The desk could not start</h2><p>${esc(e.message)}</p></section></div>`; });
+</script>
+</body>
+</html>

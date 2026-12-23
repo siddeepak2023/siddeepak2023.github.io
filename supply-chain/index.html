@@ -54,6 +54,8 @@ main{overflow:auto;min-height:0;display:flex;flex-direction:column}
 .tag2.real{background:#dceee5;color:#1f6247}
 .head .nav2{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto;max-width:100%;padding-top:16px;align-items:center}
 .head .nav2 button{height:32px;border:1px solid var(--line2);background:#fff;border-radius:3px;padding:0 12px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.head .nav2 .desk{height:32px;display:inline-flex;align-items:center;border:1px solid var(--navon);border-radius:3px;padding:0 12px;color:var(--navon);background:#fff;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.head .nav2 .desk:hover{background:var(--nav)}
 .head .nav2 button.pri{background:var(--navon);border-color:var(--navon);color:#fff}
 .head .nav2 button:disabled{opacity:.4;cursor:default}
 
@@ -241,8 +243,8 @@ let redraw = () => {};
 const P = [];
 if (HD && HD.pm && HD.pm.length) P.push({nav: 'Port traffic peaked in May 2022', draw: ptPorts, src: 'Sources: BTS port statistics · NY Fed GSCPI'});
 if (HD) P.push({nav: `Inventory peaked ${HD.f.peak_gap_q} quarters later`, draw: ptInventory, src: 'Sources: Home Depot 10-Q/10-K via SEC EDGAR · NY Fed GSCPI'});
-if (HD && HD.rc) P.push({nav: 'Recalls surface years later', draw: ptRecalls, src: 'Source: U.S. Consumer Product Safety Commission recall notices'});
-if (HD && HD.rc) P.push({nav: 'Trace a supplier\'s recalls', draw: ptRipple, src: 'Source: U.S. Consumer Product Safety Commission recall notices'});
+if (HD && HD.rc) P.push({nav: 'Recalls surface years later', draw: ptRecalls, desk: 'watch', src: 'Source: U.S. Consumer Product Safety Commission recall notices'});
+if (HD && HD.rc) P.push({nav: 'Trace a supplier\'s recalls', draw: ptRipple, desk: 'watch', src: 'Source: U.S. Consumer Product Safety Commission recall notices'});
 if (BT.some(d => d.calls && d.calls.orders.length)) P.push({nav: 'Who to call, and who was late', draw: ptCalls, src: 'Sources: ' + BT.map(d => d.key === 'scms' ? 'USAID SCMS shipments 2006–2015' : d.key === 'olist' ? 'Olist e-commerce dataset, CC BY-NC-SA 4.0' : d.title).join(' · ')});
 if (BT.some(d => d.models)) P.push({nav: 'How well the model works', draw: ptModel, src: 'Sources: USAID SCMS shipments 2006–2015 · Olist e-commerce dataset, CC BY-NC-SA 4.0'});
 let cur = 0;
@@ -263,7 +265,7 @@ function show(i) {
   P[i].draw();
 }
 function head(h1, sub, extra = '') {
-  return `<div class="head"><div class="t"><p class="k">Finding ${cur + 1} of ${P.length} <span class="tag2 real">Real public data</span></p><h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="nav2">${extra}<button type="button" id="ck">Check it yourself</button><button type="button" id="bk" ${cur === 0 ? 'disabled' : ''}>Back</button><button type="button" class="pri" id="fw" ${cur === P.length - 1 ? 'disabled' : ''}>Next finding</button></div></div>`;
+  return `<div class="head"><div class="t"><p class="k">Finding ${cur + 1} of ${P.length} <span class="tag2 real">Real public data</span></p><h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="nav2">${extra}<a class="desk" href="desk/#${P[cur].desk || 'late'}">Try the desk</a><button type="button" id="ck">Check it yourself</button><button type="button" id="bk" ${cur === 0 ? 'disabled' : ''}>Back</button><button type="button" class="pri" id="fw" ${cur === P.length - 1 ? 'disabled' : ''}>Next finding</button></div></div>`;
 }
 const wireHead = () => { $('ck').onclick = openCheck; $('bk').onclick = () => go(cur - 1); $('fw').onclick = () => go(cur + 1); };
 
